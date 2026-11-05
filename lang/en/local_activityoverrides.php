@@ -1,0 +1,88 @@
+<?php
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
+/**
+ * Strings for component 'local_activityoverrides', language 'en'.
+ *
+ * @package    local_activityoverrides
+ * @copyright  2026 Didactika.org
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
+defined('MOODLE_INTERNAL') || die();
+
+$string['activitydate:opened'] = 'Opened:';
+$string['activitydate:opens'] = 'Opens:';
+$string['activityoverrides:manageoverrides'] = 'Manage activity overrides';
+$string['activityoverrides:viewoverrides'] = 'View activity overrides';
+$string['addnewgroupoverride'] = 'Add group override';
+$string['addnewuseroverride'] = 'Add user override';
+$string['allowpostingfrom'] = 'Allow posting from';
+$string['allowpostingfrom_help'] = 'If enabled, the extension applies from this date. Before it, the user or group follows the forum cut-off date.';
+$string['cutoffbeforestart'] = 'The cut-off date must be later than the date posting is allowed from.';
+$string['cutoffdate'] = 'Cut-off date';
+$string['cutoffdate_help'] = 'If enabled, the user or group can keep posting after the forum cut-off date until this date. If disabled, they can keep posting with no limit.';
+$string['duebeforestart'] = 'The due date cannot be earlier than the date posting is allowed from.';
+$string['duedate'] = 'Due date';
+$string['duedate_help'] = 'If enabled, the user or group sees this due date instead of the forum one. Like the forum due date, posting is still allowed after it: use the cut-off date to stop posting. If disabled, they have no due date.';
+$string['editoverride'] = 'Edit override';
+$string['eventoverridecreated'] = 'Activity override created';
+$string['eventoverridedeleted'] = 'Activity override deleted';
+$string['eventoverrideupdated'] = 'Activity override updated';
+$string['extendedroledescription'] = 'Assigned automatically by activity overrides while a user can act outside the activity dates, such as posting after the forum cut-off date. It can not be assigned manually.';
+$string['extendedrolename'] = 'Activity dates extended';
+$string['groupoverrides'] = 'Group overrides';
+$string['groupsnone'] = 'There are no groups you can access.';
+$string['inactiveoverridehelp'] = '* This user can not take part in this activity or is not affected by overrides, so the override has no effect.';
+$string['invalidoverrideid'] = 'Invalid override id';
+$string['nocutoffdate'] = 'No cut-off date';
+$string['nodate'] = 'No date';
+$string['noduedate'] = 'No due date';
+$string['nooverridedata'] = 'You must override at least one of the activity dates.';
+$string['nostartdate'] = 'No restriction';
+$string['override'] = 'Override';
+$string['overridecannotchange'] = 'The user or group can not be changed';
+$string['overridecannotsetbothgroupanduser'] = 'Both a user and a group can not be set at the same time';
+$string['overridedeletegroupsure'] = 'Are you sure you want to delete the override for group {$a}?';
+$string['overridedeleteusersure'] = 'Are you sure you want to delete the override for user {$a}?';
+$string['overridegroup'] = 'Override group';
+$string['overrideinvalidexistingid'] = 'Existing override does not exist';
+$string['overrideinvalidgroup'] = 'The group does not exist';
+$string['overrideinvaliduser'] = 'The user does not exist';
+$string['overridemissingdelete'] = 'Override ids {$a} could not be deleted because they do not exist or are not part of the given activity';
+$string['overridemultiplerecordsexist'] = 'Multiple overrides can not be made for the same user or group';
+$string['overridemustsetuserorgroup'] = 'A user or a group must be set';
+$string['overrides'] = 'Overrides';
+$string['overridesforactivity'] = 'Overrides for {$a}';
+$string['overridesnoneforgroups'] = 'No group overrides have been created for this activity.';
+$string['overridesnoneforusers'] = 'No user overrides have been created for this activity.';
+$string['overrideuser'] = 'Override user';
+$string['pluginname'] = 'Activity overrides';
+$string['privacy:metadata:core_calendar'] = 'Users with an override get their own calendar events with their dates.';
+$string['privacy:metadata:core_role'] = 'Users with an override get a role assigned in the activity, managed by this plugin, while they can act outside the activity dates.';
+$string['privacy:metadata:local_activityoverrides'] = 'The activity dates overridden for a user.';
+$string['privacy:metadata:local_activityoverrides:userid'] = 'The id of the user the override applies to.';
+$string['privacy:metadata:local_activityoverrides_date'] = 'The dates set by an override.';
+$string['privacy:metadata:local_activityoverrides_date:name'] = 'The date that is overridden, such as the cut-off date.';
+$string['privacy:metadata:local_activityoverrides_date:value'] = 'The date of the user.';
+$string['reverttodefaults'] = 'Revert to activity defaults';
+$string['save'] = 'Save';
+$string['saveoverrideandstay'] = 'Save and enter another override';
+$string['tasksyncoverrides'] = 'Apply activity overrides';
+$string['useroverrides'] = 'User overrides';
+$string['usersnone'] = 'No users can take part in this activity.';
+$string['workshopphaseswitchwarning'] = 'This workshop switches to the assessment phase automatically after the submissions deadline. From then on nobody can submit, so a later submissions deadline in an override has no effect. The workshop only lets a user submit in the submission phase and assess in the assessment phase.';
+$string['workshopphasewarning'] = 'The workshop only lets a user submit in the submission phase and assess in the assessment phase. These dates extend the user inside the current phase: once the workshop switches phase, they no longer apply. While extended, the user plan of the workshop tells them that the deadlines are ignored for them.';

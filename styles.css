@@ -1,0 +1,20 @@
+/*
+ * The forum shows its cut-off date notice, or in a discussion its due date notice, as the first information notice of the
+ * discussion list or the discussion. When it does not apply to the student, the plugin adds this body class and the page
+ * shows their own dates instead. The notice is found by its place in the page, so it works in every language.
+ */
+body.local-activityoverrides-hidenotice [id^="discussion-list-"] > .alert-info:not(.alert-info ~ .alert-info),
+body.local-activityoverrides-hidenotice [data-content="forum-discussion"] > .alert-info:not(.alert-info ~ .alert-info) {
+    display: none;
+}
+
+/*
+ * In the course page, the forum dates have no start date, so the plugin shows the dates of the student after the link.
+ * They are moved to the place of the activity dates, with the same look.
+ */
+.activity-grid .activity-afterlink:has(> .local-activityoverrides-dates:only-child) {
+    grid-area: dates;
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+}
