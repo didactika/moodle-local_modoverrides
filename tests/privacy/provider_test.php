@@ -83,8 +83,8 @@ final class provider_test extends provider_testcase {
 
         $data = writer::with_context($this->context)->get_data([get_string('pluginname', 'local_activityoverrides')]);
         $this->assertNotEmpty($data->cutoffdate);
-        $this->assertNull($data->allowpostingfrom);
-        $this->assertNull($data->duedate);
+        $this->assertObjectNotHasProperty('allowpostingfrom', $data);
+        $this->assertObjectNotHasProperty('duedate', $data);
     }
 
     /**
@@ -92,8 +92,9 @@ final class provider_test extends provider_testcase {
      */
     public function test_export_user_data_without_limit(): void {
         global $DB;
-        $DB->set_field(override_manager::TABLE, 'cutoffdate', 0, ['userid' => $this->student->id]);
-        $DB->set_field(override_manager::TABLE, 'duedate', 0, ['userid' => $this->student->id]);
+        $overrideid = $DB->get_field(override_manager::TABLE, 'id', ['userid' => $this->student->id]);
+        $DB->set_field(override_manager::DATES_TABLE, 'value', 0, ['overrideid' => $overrideid, 'name' => 'cutoffdate']);
+        $DB->insert_record(override_manager::DATES_TABLE, ['overrideid' => $overrideid, 'name' => 'duedate', 'value' => 0]);
         $contextlist = new approved_contextlist($this->student, 'local_activityoverrides', [$this->context->id]);
 
         provider::export_user_data($contextlist);

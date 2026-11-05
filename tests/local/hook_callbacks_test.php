@@ -309,12 +309,12 @@ final class hook_callbacks_test extends \advanced_testcase {
         $this->setUser($other);
         hook_callbacks::before_http_headers($hook);
         $this->assertEmpty(\core\notification::fetch());
-        $this->assertStringNotContainsString(hook_callbacks::HIDE_NOTICE_CLASS, $PAGE->bodyclasses);
+        $this->assertStringNotContainsString(adapter\forum::HIDE_NOTICE_CLASS, $PAGE->bodyclasses);
 
         $this->setUser($member);
         hook_callbacks::before_http_headers($hook);
         $this->assertEmpty(\core\notification::fetch());
-        $this->assertStringContainsString(hook_callbacks::HIDE_NOTICE_CLASS, $PAGE->bodyclasses);
+        $this->assertStringContainsString(adapter\forum::HIDE_NOTICE_CLASS, $PAGE->bodyclasses);
     }
 
     /**
@@ -352,7 +352,7 @@ final class hook_callbacks_test extends \advanced_testcase {
 
         $this->open_page_as($other, (int) $forum->cmid, 'mod-forum-discuss');
         $this->assertEmpty(\core\notification::fetch());
-        $this->assertStringNotContainsString(hook_callbacks::HIDE_NOTICE_CLASS, $PAGE->bodyclasses);
+        $this->assertStringNotContainsString(adapter\forum::HIDE_NOTICE_CLASS, $PAGE->bodyclasses);
 
         $this->open_page_as($student, (int) $forum->cmid, 'mod-forum-discuss');
         $notifications = \core\notification::fetch();
@@ -361,7 +361,7 @@ final class hook_callbacks_test extends \advanced_testcase {
             get_string('thisforumhasduedate', 'mod_forum', userdate(self::NOW + 2 * DAYSECS)),
             $notifications[0]->get_message()
         );
-        $this->assertStringContainsString(hook_callbacks::HIDE_NOTICE_CLASS, $PAGE->bodyclasses);
+        $this->assertStringContainsString(adapter\forum::HIDE_NOTICE_CLASS, $PAGE->bodyclasses);
     }
 
     /**
@@ -392,7 +392,7 @@ final class hook_callbacks_test extends \advanced_testcase {
         $this->assertStringContainsString(userdate(self::NOW + 2 * DAYSECS, $format), $header['description']);
         $this->assertStringNotContainsString(userdate(self::NOW + DAYSECS, $format), $header['description']);
         $this->assertStringContainsString('Forum description', $header['description']);
-        $this->assertStringNotContainsString(hook_callbacks::HIDE_NOTICE_CLASS, $PAGE->bodyclasses);
+        $this->assertStringNotContainsString(adapter\forum::HIDE_NOTICE_CLASS, $PAGE->bodyclasses);
     }
 
     /**
@@ -454,7 +454,7 @@ final class hook_callbacks_test extends \advanced_testcase {
         $cm = get_fast_modinfo($this->course)->get_cm($forum->cmid);
         $format = get_string('strftimedaydatetime', 'core_langconfig');
         $this->assertEmpty(\core\activity_dates::get_dates_for_module($cm, (int) $student->id));
-        $this->assertStringContainsString(hook_callbacks::DATES_CLASS, $cm->afterlink);
+        $this->assertStringContainsString(adapter\forum::DATES_CLASS, $cm->afterlink);
         $this->assertStringContainsString(get_string('activitydate:opened', 'local_activityoverrides'), $cm->afterlink);
         $this->assertStringContainsString(userdate(self::NOW - HOURSECS, $format), $cm->afterlink);
         $this->assertStringContainsString(userdate(self::NOW + 2 * DAYSECS, $format), $cm->afterlink);

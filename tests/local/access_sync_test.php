@@ -58,13 +58,19 @@ final class access_sync_test extends \advanced_testcase {
     }
 
     /**
-     * Inserts an override.
+     * Inserts an override, without applying it.
      *
-     * @param array $data Override fields.
+     * @param array $data The user or group id and the dates.
      */
     private function add_override(array $data): void {
         global $DB;
-        $DB->insert_record('local_activityoverrides', (object) array_merge(['cmid' => $this->forum->cmid], $data));
+        $record = array_intersect_key($data, array_flip(['userid', 'groupid']));
+        $id = $DB->insert_record(override_manager::TABLE, ['cmid' => $this->forum->cmid] + $record);
+        foreach (array_diff_key($data, $record) as $name => $value) {
+            if ($value !== null) {
+                $DB->insert_record(override_manager::DATES_TABLE, ['overrideid' => $id, 'name' => $name, 'value' => $value]);
+            }
+        }
     }
 
     /**

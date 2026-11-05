@@ -28,7 +28,7 @@ namespace local_activityoverrides\local;
  */
 final class roles_test extends \advanced_testcase {
     /**
-     * Tests the role exists after install, with its capability and no assignable context levels.
+     * Tests the role exists after install, with the capability of each supported module and no assignable context levels.
      */
     public function test_role_created_with_capability(): void {
         $this->resetAfterTest();
@@ -37,7 +37,8 @@ final class roles_test extends \advanced_testcase {
         $this->assertGreaterThan(0, $roleid);
 
         $capabilities = role_context_capabilities($roleid, \context_system::instance());
-        $this->assertEquals(CAP_ALLOW, $capabilities[roles::CUTOFF_CAPABILITY]);
+        $this->assertEquals(CAP_ALLOW, $capabilities['mod/forum:canoverridecutoff']);
+        $this->assertEquals(CAP_ALLOW, $capabilities['mod/workshop:ignoredeadlines']);
         $this->assertEmpty(get_role_contextlevels($roleid));
     }
 

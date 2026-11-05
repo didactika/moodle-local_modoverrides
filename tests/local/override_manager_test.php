@@ -182,7 +182,8 @@ final class override_manager_test extends \advanced_testcase {
         $events = $sink->get_events();
         $this->assertInstanceOf(user_override_created::class, $events[count($events) - 2] ?? null);
         $this->assertInstanceOf(user_override_updated::class, end($events));
-        $this->assertSame('0', $DB->get_field('local_activityoverrides', 'cutoffdate', ['id' => $id]));
+        $params = ['overrideid' => $id, 'name' => 'cutoffdate'];
+        $this->assertSame('0', $DB->get_field(override_manager::DATES_TABLE, 'value', $params));
         $this->assertTrue(user_has_role_assignment($student->id, roles::get_extended_roleid(), $this->manager->context->id));
     }
 

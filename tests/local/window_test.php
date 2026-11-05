@@ -14,28 +14,43 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-declare(strict_types=1);
-
 namespace local_activityoverrides\local;
 
 /**
- * Tests for the posting window calculation.
+ * Tests for the resolution of the dates of a user, with the forum dates.
  *
  * @package    local_activityoverrides
+ * @category   test
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers \local_activityoverrides\local\window
  */
 final class window_test extends \basic_testcase {
     /**
-     * Builds an override record.
+     * Builds an override record with the forum dates, null where it does not set them.
      *
      * @param int|null $from Allow posting from.
      * @param int|null $until Cut-off date.
+     * @param int|null $due Due date.
      * @return \stdClass
      */
-    private static function override(?int $from, ?int $until): \stdClass {
-        return (object) ['allowpostingfrom' => $from, 'cutoffdate' => $until];
+    private static function override(?int $from, ?int $until, ?int $due = null): \stdClass {
+        return (object) ['allowpostingfrom' => $from, 'duedate' => $due, 'cutoffdate' => $until];
+    }
+
+    /**
+     * Resolves the dates with the forum adapter.
+     *
+     * @param int $forumcutoff Forum cut-off date.
+     * @param int $forumduedate Forum due date.
+     * @param \stdClass|null $useroverride User override.
+     * @param array $groupoverrides Group overrides.
+     * @return array|null
+     */
+    private static function resolve(int $forumcutoff, int $forumduedate, ?\stdClass $useroverride, array $groupoverrides): ?array {
+        $adapter = adapters::get('forum');
+        $defaults = $adapter->get_defaults((object) ['duedate' => $forumduedate, 'cutoffdate' => $forumcutoff]);
+        return window::resolve($adapter->get_settings(), $defaults, $useroverride, $groupoverrides);
     }
 
     /**
@@ -50,52 +65,52 @@ final class window_test extends \basic_testcase {
                 500,
                 self::override(100, null),
                 [],
-                ['from' => 100, 'due' => 0, 'until' => 500],
+                ['allowpostingfrom' => 100, 'duedate' => 0, 'cutoffdate' => 500],
             ],
             'User override wins over groups' => [
                 500,
                 self::override(100, 900),
                 [self::override(50, 2000)],
-                ['from' => 100, 'due' => 0, 'until' => 900],
+                ['allowpostingfrom' => 100, 'duedate' => 0, 'cutoffdate' => 900],
             ],
             'Unset user fields are taken from groups' => [
                 500,
                 self::override(100, null),
                 [self::override(50, 2000)],
-                ['from' => 100, 'due' => 0, 'until' => 2000],
+                ['allowpostingfrom' => 100, 'duedate' => 0, 'cutoffdate' => 2000],
             ],
             'Earliest start and latest cut-off of the groups' => [
                 500,
                 null,
                 [self::override(300, 800), self::override(200, 1200), self::override(400, null)],
-                ['from' => 200, 'due' => 0, 'until' => 1200],
+                ['allowpostingfrom' => 200, 'duedate' => 0, 'cutoffdate' => 1200],
             ],
             'An empty group start counts as 0 and wins' => [
                 500,
                 null,
                 [self::override(null, 900), self::override(500, 2000)],
-                ['from' => 0, 'due' => 0, 'until' => 2000],
+                ['allowpostingfrom' => 0, 'duedate' => 0, 'cutoffdate' => 2000],
             ],
             'A group cut-off of zero means no limit and wins' => [
                 500,
                 null,
                 [self::override(null, 800), self::override(null, 0)],
-                ['from' => 0, 'due' => 0, 'until' => 0],
+                ['allowpostingfrom' => 0, 'duedate' => 0, 'cutoffdate' => 0],
             ],
         ];
     }
 
     /**
-     * Tests the resolution of the posting window.
+     * Tests the resolution of the posting dates.
      *
      * @param int $forumcutoff Forum cut-off date.
      * @param \stdClass|null $useroverride User override.
      * @param array $groupoverrides Group overrides.
-     * @param array|null $expected Expected window.
+     * @param array|null $expected Expected dates.
      * @dataProvider resolve_provider
      */
     public function test_resolve(int $forumcutoff, ?\stdClass $useroverride, array $groupoverrides, ?array $expected): void {
-        $this->assertSame($expected, window::resolve($forumcutoff, $useroverride, $groupoverrides));
+        $this->assertSame($expected, self::resolve($forumcutoff, 0, $useroverride, $groupoverrides));
     }
 
     /**
@@ -105,22 +120,27 @@ final class window_test extends \basic_testcase {
      */
     public static function resolve_due_date_provider(): array {
         return [
-            'Inherits the forum due date' => [700, (object) ['cutoffdate' => 900], [], 700],
-            'User due date wins over groups' => [700, (object) ['duedate' => 800], [(object) ['duedate' => 1500]], 800],
+            'Inherits the forum due date' => [700, self::override(null, 900), [], 700],
+            'User due date wins over groups' => [700, self::override(null, null, 800), [self::override(null, null, 1500)], 800],
             'User override without due date takes it from groups' => [
                 700,
-                (object) ['duedate' => null],
-                [(object) ['duedate' => 1500]],
+                self::override(null, 900),
+                [self::override(null, null, 1500)],
                 1500,
             ],
-            'Latest due date of the groups' => [700, null, [(object) ['duedate' => 1200], (object) ['duedate' => 1500]], 1500],
+            'Latest due date of the groups' => [
+                700,
+                null,
+                [self::override(null, null, 1200), self::override(null, null, 1500)],
+                1500,
+            ],
             'A group due date of zero means no due date and wins' => [
                 700,
                 null,
-                [(object) ['duedate' => 1200], (object) ['duedate' => 0]],
+                [self::override(null, null, 1200), self::override(null, null, 0)],
                 0,
             ],
-            'A user due date of zero means no due date' => [700, (object) ['duedate' => 0], [], 0],
+            'A user due date of zero means no due date' => [700, self::override(null, null, 0), [], 0],
         ];
     }
 
@@ -134,38 +154,20 @@ final class window_test extends \basic_testcase {
      * @dataProvider resolve_due_date_provider
      */
     public function test_resolve_due_date(int $forumduedate, ?\stdClass $useroverride, array $groupoverrides, int $expected): void {
-        $this->assertSame($expected, window::resolve(2000, $useroverride, $groupoverrides, $forumduedate)['due']);
+        $this->assertSame($expected, self::resolve(2000, $forumduedate, $useroverride, $groupoverrides)['duedate']);
     }
 
     /**
-     * Data provider for {@see test_is_extended}.
-     *
-     * @return array
+     * Tests an empty group start counts as the activity start, which is not always 0.
      */
-    public static function is_extended_provider(): array {
-        $window = ['from' => 600, 'due' => 0, 'until' => 1000];
-        return [
-            'No window' => [500, null, 700, false],
-            'Forum without cut-off date' => [0, $window, 700, false],
-            'Forum still open' => [500, ['from' => 0, 'due' => 0, 'until' => 1000], 500, false],
-            'Before the start' => [500, $window, 599, false],
-            'At the start' => [500, $window, 600, true],
-            'At the cut-off' => [500, $window, 1000, true],
-            'After the cut-off' => [500, $window, 1001, false],
-            'No limit' => [500, ['from' => 0, 'due' => 0, 'until' => 0], 99999, true],
-        ];
-    }
+    public function test_empty_group_start_counts_as_activity_start(): void {
+        $adapter = adapters::get('workshop');
+        $defaults = ['submissionstart' => 300, 'submissionend' => 900, 'assessmentstart' => 0, 'assessmentend' => 0];
+        $groups = [(object) ['submissionstart' => null, 'submissionend' => 1200], (object) ['submissionstart' => 500]];
 
-    /**
-     * Tests whether a window extends posting at a given time.
-     *
-     * @dataProvider is_extended_provider
-     * @param int $forumcutoff Forum cut-off date.
-     * @param array|null $window The window.
-     * @param int $now The time.
-     * @param bool $expected Expected result.
-     */
-    public function test_is_extended(int $forumcutoff, ?array $window, int $now, bool $expected): void {
-        $this->assertSame($expected, window::is_extended($forumcutoff, $window, $now));
+        $window = window::resolve($adapter->get_settings(), $defaults, null, $groups);
+
+        $this->assertSame(300, $window['submissionstart']);
+        $this->assertSame(1200, $window['submissionend']);
     }
 }

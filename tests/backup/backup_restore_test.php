@@ -110,9 +110,8 @@ final class backup_restore_test extends \advanced_testcase {
      * @return \stdClass[]
      */
     private function get_restored_overrides(int $courseid): array {
-        global $DB;
         $cm = get_fast_modinfo($courseid)->get_instances_of('forum');
-        return $DB->get_records(override_manager::TABLE, ['cmid' => reset($cm)->id]);
+        return override_manager::load_overrides((int) reset($cm)->id, ['allowpostingfrom', 'duedate', 'cutoffdate']);
     }
 
     /**
