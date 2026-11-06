@@ -71,6 +71,38 @@ a user act outside them, so they can not be supported without changing core.
 - The activity header, the course page and the calendar show the dates of the student. The user plan of the workshop
   still shows the workshop dates, and tells an extended student that the deadlines do not apply to them.
 
+## Web services
+
+Three functions create, update and delete user or group overrides, in the activities of this plugin (forum, workshop)
+and in quizzes and assignments, with their own core overrides:
+
+- `local_activityoverrides_create_overrides`
+- `local_activityoverrides_update_overrides`
+- `local_activityoverrides_delete_overrides`
+
+Each override is given by `courseid`, the activity by `cmid` or by its `idnumber` in the course, and `userid` or
+`groupid`. Create and update also take `settings`, a list of `name` and `value`:
+
+| Activity   | Settings                                                                  | Capability                                |
+|------------|---------------------------------------------------------------------------|-------------------------------------------|
+| Forum      | `allowpostingfrom`, `duedate`, `cutoffdate`                               | `local/activityoverrides:manageoverrides` |
+| Workshop   | `submissionstart`, `submissionend`, `assessmentstart`, `assessmentend`    | `local/activityoverrides:manageoverrides` |
+| Quiz       | `timeopen`, `timeclose`, `timelimit`, `attempts`, `password`              | `mod/quiz:manageoverrides`                |
+| Assignment | `allowsubmissionsfromdate`, `duedate`, `cutoffdate`, `timelimit`          | `mod/assign:manageoverrides`              |
+
+Dates are timestamps, and 0 means no date. The assignment time limit can only be given when time limits are enabled.
+
+- The overrides are saved as the override form of each activity does, with the same validation, calendar events and
+  logs. The quiz ones go through the quiz override manager. The assignment has none, so the plugin does the steps of
+  its override page.
+- As in the forms, a new override must be for an enrolled user or a group of the course, and the current user must be
+  able to access that user or group.
+- Update only changes the given settings. A setting given with the activity value is no longer overridden.
+- The overrides of a call are saved together: if one fails, none is saved. The error, `wsoverrideerror`, says which one
+  and why, such as `Error in overrides[1]: ...`, also when the debug info is not shown.
+- Each function returns the `cmid`, `modname` and `id` of each override, in the order given. The id is the one of the
+  overrides table of the activity.
+
 ## Requirements
 
 Moodle 4.5.

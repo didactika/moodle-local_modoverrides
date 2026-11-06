@@ -286,7 +286,8 @@ class override_manager {
 
         $errors = $this->validate_data($datatoset);
         if (!empty($errors)) {
-            throw new invalid_parameter_exception(implode(',', $errors));
+            // The same error can be on several dates, such as the overlap of the workshop phases.
+            throw new invalid_parameter_exception(implode(',', array_unique($errors)));
         }
 
         $record = array_intersect_key($datatoset, array_flip(['id', 'cmid', 'userid', 'groupid']));
