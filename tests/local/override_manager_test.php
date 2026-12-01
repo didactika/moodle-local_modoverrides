@@ -29,8 +29,8 @@ use local_modoverrides\event\user_override_updated;
  * @package    local_modoverrides
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers \local_modoverrides\local\override_manager
  */
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\local\override_manager::class)]
 final class override_manager_test extends \advanced_testcase {
     /** @var int Fixed current time. */
     private const NOW = 1800000000;
@@ -96,8 +96,8 @@ final class override_manager_test extends \advanced_testcase {
      *
      * @param array $data Override data, 'userid' and 'groupid' set to true are replaced by real ids.
      * @param string|null $expectederror The element expected to have an error, or null if valid.
-     * @dataProvider validate_data_provider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('validate_data_provider')]
     public function test_validate_data(array $data, ?string $expectederror): void {
         if (isset($data['userid'])) {
             $data['userid'] = $this->getDataGenerator()->create_and_enrol($this->course, 'student')->id;

@@ -36,9 +36,9 @@ require_once($CFG->dirroot . '/backup/util/includes/restore_includes.php');
  * @package    local_modoverrides
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers \backup_local_modoverrides_plugin
- * @covers \restore_local_modoverrides_plugin
  */
+#[\PHPUnit\Framework\Attributes\CoversClass(\backup_local_modoverrides_plugin::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\restore_local_modoverrides_plugin::class)]
 final class backup_restore_test extends \advanced_testcase {
     /**
      * Backs up a course and restores it into a new course.

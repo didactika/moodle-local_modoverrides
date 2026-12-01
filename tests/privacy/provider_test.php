@@ -31,8 +31,8 @@ use local_modoverrides\local\override_manager;
  * @package    local_modoverrides
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers \local_modoverrides\privacy\provider
  */
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\privacy\provider::class)]
 final class provider_test extends provider_testcase {
     /** @var \stdClass The student with an override. */
     private \stdClass $student;

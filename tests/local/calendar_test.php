@@ -26,11 +26,11 @@ use local_modoverrides\task\repair_events;
  * @category   test
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \local_modoverrides\local\calendar
- * @covers     \local_modoverrides\observer
- * @covers     \local_modoverrides\task\check_events
- * @covers     \local_modoverrides\task\repair_events
  */
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\local\calendar::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\observer::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\task\check_events::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\task\repair_events::class)]
 final class calendar_test extends \advanced_testcase {
     /** @var int Fixed current time. */
     private const NOW = 1800000000;

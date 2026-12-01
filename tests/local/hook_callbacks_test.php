@@ -24,9 +24,9 @@ namespace local_modoverrides\local;
  * @package    local_modoverrides
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers \local_modoverrides\local\hook_callbacks
- * @covers \local_modoverrides\observer
  */
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\local\hook_callbacks::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\observer::class)]
 final class hook_callbacks_test extends \advanced_testcase {
     /** @var int Fixed current time. */
     private const NOW = 1800000000;

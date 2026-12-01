@@ -23,8 +23,8 @@ namespace local_modoverrides\local\adapter;
  * @category   test
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers \local_modoverrides\local\adapter\forum
  */
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\local\adapter\forum::class)]
 final class forum_test extends \basic_testcase {
     /**
      * Data provider for {@see test_is_extended}.
@@ -47,12 +47,12 @@ final class forum_test extends \basic_testcase {
     /**
      * Tests whether the dates of a user extend posting at a given time.
      *
-     * @dataProvider is_extended_provider
      * @param int $forumcutoff Forum cut-off date.
      * @param array $window The dates of the user.
      * @param int $now The time.
      * @param bool $expected Expected result.
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('is_extended_provider')]
     public function test_is_extended(int $forumcutoff, array $window, int $now, bool $expected): void {
         $forum = (object) ['cutoffdate' => $forumcutoff];
         $this->assertSame($expected, (new forum())->is_extended($forum, $window, $now));
@@ -76,12 +76,12 @@ final class forum_test extends \basic_testcase {
     /**
      * Tests the validation of the dates, the same as the assignment overrides.
      *
-     * @dataProvider validate_provider
      * @param int $from Allow posting from.
      * @param int $due Due date.
      * @param int $until Cut-off date.
      * @param string[] $errors The dates with errors.
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('validate_provider')]
     public function test_validate(int $from, int $due, int $until, array $errors): void {
         $result = (new forum())->validate(['allowpostingfrom' => $from, 'duedate' => $due, 'cutoffdate' => $until]);
         $this->assertSame($errors, array_keys($result));

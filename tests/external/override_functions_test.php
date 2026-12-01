@@ -29,17 +29,17 @@ use local_modoverrides\local\roles;
  * @category   test
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers \local_modoverrides\external\override_function
- * @covers \local_modoverrides\external\create_overrides
- * @covers \local_modoverrides\external\update_overrides
- * @covers \local_modoverrides\external\delete_overrides
- * @covers \local_modoverrides\external\get_overrides
- * @covers \local_modoverrides\local\override_handler\base
- * @covers \local_modoverrides\local\override_handler\plugin
- * @covers \local_modoverrides\local\override_handler\quiz
- * @covers \local_modoverrides\local\override_handler\assign
- * @covers \local_modoverrides\local\override_handler\lesson
  */
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\external\override_function::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\external\create_overrides::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\external\update_overrides::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\external\delete_overrides::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\external\get_overrides::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\local\override_handler\base::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\local\override_handler\plugin::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\local\override_handler\quiz::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\local\override_handler\assign::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\local\override_handler\lesson::class)]
 final class override_functions_test extends \advanced_testcase {
     /** @var int Current time. */
     private int $now;
@@ -346,8 +346,8 @@ final class override_functions_test extends \advanced_testcase {
      *
      * @param array $changes Changes to a valid user override of a forum.
      * @param string|null $error The expected error string of the plugin, or null for any invalid parameter.
-     * @dataProvider invalid_overrides_provider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('invalid_overrides_provider')]
     public function test_invalid_overrides(array $changes, ?string $error): void {
         $forum = $this->create_forum(['idnumber' => 'FORUM-1']);
         $override = array_merge([
@@ -554,8 +554,8 @@ final class override_functions_test extends \advanced_testcase {
      * @param array $values The settings, with dates relative to now.
      * @param string $error The expected error string.
      * @param string $component The component of the error string.
-     * @dataProvider invalid_lesson_overrides_provider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('invalid_lesson_overrides_provider')]
     public function test_invalid_lesson_overrides(array $values, string $error, string $component): void {
         global $DB;
         $lesson = $this->create_lesson(['deadline' => 0]);

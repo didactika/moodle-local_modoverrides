@@ -23,8 +23,8 @@ namespace local_modoverrides\local;
  * @category   test
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers \local_modoverrides\local\window
  */
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\local\window::class)]
 final class window_test extends \basic_testcase {
     /**
      * Builds an override record with the forum dates, null where it does not set them.
@@ -107,8 +107,8 @@ final class window_test extends \basic_testcase {
      * @param \stdClass|null $useroverride User override.
      * @param array $groupoverrides Group overrides.
      * @param array|null $expected Expected dates.
-     * @dataProvider resolve_provider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('resolve_provider')]
     public function test_resolve(int $forumcutoff, ?\stdClass $useroverride, array $groupoverrides, ?array $expected): void {
         $this->assertSame($expected, self::resolve($forumcutoff, 0, $useroverride, $groupoverrides));
     }
@@ -151,8 +151,8 @@ final class window_test extends \basic_testcase {
      * @param \stdClass|null $useroverride User override.
      * @param array $groupoverrides Group overrides.
      * @param int $expected Expected due date.
-     * @dataProvider resolve_due_date_provider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('resolve_due_date_provider')]
     public function test_resolve_due_date(int $forumduedate, ?\stdClass $useroverride, array $groupoverrides, int $expected): void {
         $this->assertSame($expected, self::resolve(2000, $forumduedate, $useroverride, $groupoverrides)['duedate']);
     }

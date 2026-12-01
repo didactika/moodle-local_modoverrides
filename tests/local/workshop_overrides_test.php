@@ -23,11 +23,11 @@ namespace local_modoverrides\local;
  * @category   test
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers \local_modoverrides\local\adapter\workshop
- * @covers \local_modoverrides\local\access_sync
- * @covers \local_modoverrides\local\calendar
- * @covers \local_modoverrides\observer
  */
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\local\adapter\workshop::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\local\access_sync::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\local\calendar::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\observer::class)]
 final class workshop_overrides_test extends \advanced_testcase {
     /** @var int Current time, frozen in the clock. The workshop compares its dates with time(). */
     private int $now;
