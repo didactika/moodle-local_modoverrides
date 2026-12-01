@@ -16,7 +16,7 @@
 
 declare(strict_types=1);
 
-namespace local_activityoverrides;
+namespace local_modoverrides;
 
 use core\event\course_content_deleted;
 use core\event\course_module_deleted;
@@ -24,16 +24,16 @@ use core\event\course_module_updated;
 use core\event\course_reset_ended;
 use core\event\user_deleted;
 use core\event\user_enrolment_created;
-use local_activityoverrides\local\access_sync;
-use local_activityoverrides\local\adapters;
-use local_activityoverrides\local\calendar;
-use local_activityoverrides\local\override_manager;
-use local_activityoverrides\task\repair_events;
+use local_modoverrides\local\access_sync;
+use local_modoverrides\local\adapters;
+use local_modoverrides\local\calendar;
+use local_modoverrides\local\override_manager;
+use local_modoverrides\task\repair_events;
 
 /**
  * Event observers.
  *
- * @package    local_activityoverrides
+ * @package    local_modoverrides
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

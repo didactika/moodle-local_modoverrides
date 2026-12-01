@@ -16,10 +16,10 @@
 
 declare(strict_types=1);
 
-namespace local_activityoverrides\task;
+namespace local_modoverrides\task;
 
-use local_activityoverrides\local\calendar;
-use local_activityoverrides\local\override_manager;
+use local_modoverrides\local\calendar;
+use local_modoverrides\local\override_manager;
 
 /**
  * Checks the override events of every activity with overrides, and repairs the ones that are not right.
@@ -27,14 +27,14 @@ use local_activityoverrides\local\override_manager;
  * The events are repaired as soon as a module changes them through the calendar API, by {@see repair_events}. This
  * task covers any other way they can go wrong, such as a module writing to the events table directly.
  *
- * @package    local_activityoverrides
+ * @package    local_modoverrides
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class check_events extends \core\task\scheduled_task {
     #[\Override]
     public function get_name() {
-        return get_string('taskcheckevents', 'local_activityoverrides');
+        return get_string('taskcheckevents', 'local_modoverrides');
     }
 
     #[\Override]

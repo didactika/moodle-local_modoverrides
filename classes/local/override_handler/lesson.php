@@ -16,7 +16,7 @@
 
 declare(strict_types=1);
 
-namespace local_activityoverrides\local\override_handler;
+namespace local_modoverrides\local\override_handler;
 
 use invalid_parameter_exception;
 use mod_lesson\event\group_override_created;
@@ -31,7 +31,7 @@ use stdClass;
  * The lesson has no override manager: it saves its overrides in mod/lesson/overrideedit.php and validates them in
  * lesson_override_form. This class does the same steps, so the lesson behaves as if the override was saved there.
  *
- * @package    local_activityoverrides
+ * @package    local_modoverrides
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -166,18 +166,18 @@ class lesson extends base {
 
         // The form uses a duration, a yes or no for review and retake, and a list of 0 (unlimited) to 10 attempts.
         if ($effective['timelimit'] < 0) {
-            $errors['timelimit'] = get_string('invalidtimelimit', 'local_activityoverrides');
+            $errors['timelimit'] = get_string('invalidtimelimit', 'local_modoverrides');
         }
         foreach (['review', 'retake'] as $key) {
             if (!in_array((int) $effective[$key], [0, 1], true)) {
-                $errors[$key] = get_string('wsinvalidvalue', 'local_activityoverrides', $key);
+                $errors[$key] = get_string('wsinvalidvalue', 'local_modoverrides', $key);
             }
         }
         if ($effective['maxattempts'] < 0 || $effective['maxattempts'] > self::MAX_ATTEMPTS) {
-            $errors['maxattempts'] = get_string('wsinvalidvalue', 'local_activityoverrides', 'maxattempts');
+            $errors['maxattempts'] = get_string('wsinvalidvalue', 'local_modoverrides', 'maxattempts');
         }
         if (\core_text::strlen((string) $effective['password']) > self::PASSWORD_LENGTH) {
-            $errors['password'] = get_string('wsinvalidvalue', 'local_activityoverrides', 'password');
+            $errors['password'] = get_string('wsinvalidvalue', 'local_modoverrides', 'password');
         }
 
         return $errors;

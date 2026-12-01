@@ -16,7 +16,7 @@
 
 declare(strict_types=1);
 
-namespace local_activityoverrides\event;
+namespace local_modoverrides\event;
 
 /**
  * The activity group override updated event.
@@ -29,21 +29,21 @@ namespace local_activityoverrides\event;
  *      - int groupid: the id of the group.
  * }
  *
- * @package    local_activityoverrides
+ * @package    local_modoverrides
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class group_override_updated extends \core\event\base {
     #[\Override]
     protected function init() {
-        $this->data['objecttable'] = 'local_activityoverrides';
+        $this->data['objecttable'] = 'local_modoverrides';
         $this->data['crud'] = 'u';
         $this->data['edulevel'] = self::LEVEL_TEACHING;
     }
 
     #[\Override]
     public static function get_name() {
-        return get_string('eventoverrideupdated', 'local_activityoverrides');
+        return get_string('eventoverrideupdated', 'local_modoverrides');
     }
 
     #[\Override]
@@ -54,7 +54,7 @@ class group_override_updated extends \core\event\base {
 
     #[\Override]
     public function get_url() {
-        return new \moodle_url('/local/activityoverrides/overrides.php', ['cmid' => $this->contextinstanceid]);
+        return new \moodle_url('/local/modoverrides/overrides.php', ['cmid' => $this->contextinstanceid]);
     }
 
     #[\Override]
@@ -74,7 +74,7 @@ class group_override_updated extends \core\event\base {
 
     #[\Override]
     public static function get_objectid_mapping() {
-        return ['db' => 'local_activityoverrides', 'restore' => 'local_activityoverrides_override'];
+        return ['db' => 'local_modoverrides', 'restore' => 'local_modoverrides_override'];
     }
 
     #[\Override]

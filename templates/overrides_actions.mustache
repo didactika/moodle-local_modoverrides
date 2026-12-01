@@ -15,7 +15,7 @@
     along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 }}
 {{!
-    @template local_activityoverrides/overrides_actions
+    @template local_modoverrides/overrides_actions
 
     Actions bar at the top of the overrides page, the same as the quiz one.
 
@@ -32,8 +32,8 @@
             "sesskey": "sesskey",
             "label": "core/url_select",
             "options": [
-                {"name": "User overrides", "value": "/local/activityoverrides/overrides.php?cmid=71&mode=user"},
-                {"name": "Group overrides", "value": "/local/activityoverrides/overrides.php?cmid=71&mode=group"}
+                {"name": "User overrides", "value": "/local/modoverrides/overrides.php?cmid=71&mode=user"},
+                {"name": "Group overrides", "value": "/local/modoverrides/overrides.php?cmid=71&mode=group"}
             ],
             "disabled": false,
             "title": "Overrides"
@@ -42,7 +42,7 @@
             "id": "single_button1234",
             "type": "primary",
             "method": "get",
-            "url": "http://localhost/local/activityoverrides/overrideedit.php",
+            "url": "http://localhost/local/modoverrides/overrideedit.php",
             "label": "Add user override",
             "classes": "singlebutton",
             "disabled": false,

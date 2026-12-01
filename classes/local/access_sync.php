@@ -16,7 +16,7 @@
 
 declare(strict_types=1);
 
-namespace local_activityoverrides\local;
+namespace local_modoverrides\local;
 
 use context_course;
 use context_module;
@@ -26,15 +26,15 @@ use core\di;
 /**
  * Applies the overrides by assigning or unassigning the extended role in the activity context.
  *
- * @package    local_activityoverrides
+ * @package    local_modoverrides
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class access_sync {
     /** @var array Capabilities that make a user exempt from the overrides. */
     public const EXEMPT_CAPABILITIES = [
-        'local/activityoverrides:manageoverrides',
-        'local/activityoverrides:viewoverrides',
+        'local/modoverrides:manageoverrides',
+        'local/modoverrides:viewoverrides',
     ];
 
     /**
@@ -74,7 +74,7 @@ class access_sync {
             return null;
         }
         if (!roles::get_extended_roleid()) {
-            debugging('local_activityoverrides: the extended role is not configured, overrides are not applied.', DEBUG_DEVELOPER);
+            debugging('local_modoverrides: the extended role is not configured, overrides are not applied.', DEBUG_DEVELOPER);
             return null;
         }
 

@@ -15,9 +15,9 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Strings for component 'local_activityoverrides', language 'fr'.
+ * Strings for component 'local_modoverrides', language 'fr'.
  *
- * @package    local_activityoverrides
+ * @package    local_modoverrides
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -27,8 +27,6 @@ defined('MOODLE_INTERNAL') || die();
 $string['activitydate:opened'] = 'Ouvert :';
 $string['activitydate:opens'] = 'Ouverture :';
 $string['activitynotsupported'] = 'Cette activité ne permet pas de dérogations.';
-$string['activityoverrides:manageoverrides'] = 'Gérer les dérogations d\'activité';
-$string['activityoverrides:viewoverrides'] = 'Voir les dérogations d\'activité';
 $string['addnewgroupoverride'] = 'Ajouter une dérogation de groupe';
 $string['addnewuseroverride'] = 'Ajouter une dérogation utilisateur';
 $string['allowpostingfrom'] = 'Autoriser la publication à partir du';
@@ -50,6 +48,8 @@ $string['groupsnone'] = 'Il n\'y a aucun groupe auquel vous avez accès.';
 $string['inactiveoverridehelp'] = '* Cet utilisateur ne peut pas participer à cette activité ou n\'est pas concerné par les dérogations, la dérogation n\'a donc aucun effet.';
 $string['invalidoverrideid'] = 'Identifiant de dérogation non valide';
 $string['invalidtimelimit'] = 'La limite de temps ne peut pas être négative.';
+$string['modoverrides:manageoverrides'] = 'Gérer les dérogations d\'activité';
+$string['modoverrides:viewoverrides'] = 'Voir les dérogations d\'activité';
 $string['nocutoffdate'] = 'Pas de date limite';
 $string['nodate'] = 'Aucune date';
 $string['noduedate'] = 'Pas de date de remise';
@@ -76,11 +76,11 @@ $string['overrideuser'] = 'Utilisateur de la dérogation';
 $string['pluginname'] = 'Dérogations d\'activité';
 $string['privacy:metadata:core_calendar'] = 'Les utilisateurs ayant une dérogation reçoivent leurs propres événements de calendrier avec leurs dates.';
 $string['privacy:metadata:core_role'] = 'Les utilisateurs ayant une dérogation reçoivent un rôle dans l\'activité, géré par ce plugin, tant qu\'ils peuvent agir en dehors des dates de l\'activité.';
-$string['privacy:metadata:local_activityoverrides'] = 'Les dates de l\'activité modifiées pour un utilisateur.';
-$string['privacy:metadata:local_activityoverrides:userid'] = 'L\'identifiant de l\'utilisateur concerné par la dérogation.';
-$string['privacy:metadata:local_activityoverrides_date'] = 'Les dates fixées par une dérogation.';
-$string['privacy:metadata:local_activityoverrides_date:name'] = 'La date modifiée, par exemple la date limite.';
-$string['privacy:metadata:local_activityoverrides_date:value'] = 'La date de l\'utilisateur.';
+$string['privacy:metadata:local_modoverrides'] = 'Les dates de l\'activité modifiées pour un utilisateur.';
+$string['privacy:metadata:local_modoverrides:userid'] = 'L\'identifiant de l\'utilisateur concerné par la dérogation.';
+$string['privacy:metadata:local_modoverrides_date'] = 'Les dates fixées par une dérogation.';
+$string['privacy:metadata:local_modoverrides_date:name'] = 'La date modifiée, par exemple la date limite.';
+$string['privacy:metadata:local_modoverrides_date:value'] = 'La date de l\'utilisateur.';
 $string['reverttodefaults'] = 'Revenir aux valeurs de l\'activité';
 $string['save'] = 'Enregistrer';
 $string['saveoverrideandstay'] = 'Enregistrer et saisir une autre dérogation';

@@ -16,20 +16,20 @@
 
 declare(strict_types=1);
 
-namespace local_activityoverrides\local;
+namespace local_modoverrides\local;
 
 use cm_info;
 use coding_exception;
 use context_module;
 use invalid_parameter_exception;
 use lang_string;
-use local_activityoverrides\event\group_override_created;
-use local_activityoverrides\event\group_override_deleted;
-use local_activityoverrides\event\group_override_updated;
-use local_activityoverrides\event\user_override_created;
-use local_activityoverrides\event\user_override_deleted;
-use local_activityoverrides\event\user_override_updated;
-use local_activityoverrides\local\adapter\base;
+use local_modoverrides\event\group_override_created;
+use local_modoverrides\event\group_override_deleted;
+use local_modoverrides\event\group_override_updated;
+use local_modoverrides\event\user_override_created;
+use local_modoverrides\event\user_override_deleted;
+use local_modoverrides\event\user_override_updated;
+use local_modoverrides\local\adapter\base;
 use required_capability_exception;
 use stdClass;
 
@@ -39,16 +39,16 @@ use stdClass;
  * Each override is a row of the overrides table for a user or a group, and its dates are rows of the dates table, one
  * per date it sets. A date it does not set is inherited from the activity.
  *
- * @package    local_activityoverrides
+ * @package    local_modoverrides
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class override_manager {
     /** @var string The overrides table. */
-    public const TABLE = 'local_activityoverrides';
+    public const TABLE = 'local_modoverrides';
 
     /** @var string The table of the dates of the overrides. */
-    public const DATES_TABLE = 'local_activityoverrides_date';
+    public const DATES_TABLE = 'local_modoverrides_date';
 
     /** @var context_module The activity context. */
     public readonly context_module $context;
@@ -165,14 +165,14 @@ class override_manager {
             $hasvalues = $hasvalues || isset($formdata->$key);
         }
         if (!$hasvalues) {
-            $errors['general'][] = new lang_string('nooverridedata', 'local_activityoverrides');
+            $errors['general'][] = new lang_string('nooverridedata', 'local_modoverrides');
         }
 
         if (empty($formdata->userid) && empty($formdata->groupid)) {
-            $errors['general'][] = new lang_string('overridemustsetuserorgroup', 'local_activityoverrides');
+            $errors['general'][] = new lang_string('overridemustsetuserorgroup', 'local_modoverrides');
         }
         if (!empty($formdata->userid) && !empty($formdata->groupid)) {
-            $errors['general'][] = new lang_string('overridecannotsetbothgroupanduser', 'local_activityoverrides');
+            $errors['general'][] = new lang_string('overridecannotsetbothgroupanduser', 'local_modoverrides');
         }
 
         // A new override must be for a group or an enrolled user the current user can access, as the form lists, even
@@ -181,7 +181,7 @@ class override_manager {
         if (!empty($formdata->groupid)) {
             $group = groups_get_group($formdata->groupid);
             if (empty($group) || $group->courseid != $this->cm->course || ($isnew && !$this->can_view_override($formdata))) {
-                $errors['groupid'][] = new lang_string('overrideinvalidgroup', 'local_activityoverrides');
+                $errors['groupid'][] = new lang_string('overrideinvalidgroup', 'local_modoverrides');
             }
         }
         if (!empty($formdata->userid)) {
@@ -189,7 +189,7 @@ class override_manager {
                 !\core_user::is_real_user($formdata->userid, true)
                 || ($isnew && (!is_enrolled($this->context, $formdata->userid) || !$this->can_view_override($formdata)))
             ) {
-                $errors['userid'][] = new lang_string('overrideinvaliduser', 'local_activityoverrides');
+                $errors['userid'][] = new lang_string('overrideinvaliduser', 'local_modoverrides');
             }
         }
 
@@ -210,7 +210,7 @@ class override_manager {
                 unset($records[$formdata->id]);
             }
             if (!empty($records)) {
-                $errors['general'][] = new lang_string('overridemultiplerecordsexist', 'local_activityoverrides');
+                $errors['general'][] = new lang_string('overridemultiplerecordsexist', 'local_modoverrides');
             }
         }
 
@@ -237,15 +237,15 @@ class override_manager {
 
         $existing = $DB->get_record(self::TABLE, ['id' => $existingid, 'cmid' => $this->cm->id]);
         if (!$existing) {
-            return ['general' => [new lang_string('overrideinvalidexistingid', 'local_activityoverrides')]];
+            return ['general' => [new lang_string('overrideinvalidexistingid', 'local_modoverrides')]];
         }
 
         $errors = [];
         if (!empty($formdata->groupid) && $existing->groupid != $formdata->groupid) {
-            $errors['groupid'][] = new lang_string('overridecannotchange', 'local_activityoverrides');
+            $errors['groupid'][] = new lang_string('overridecannotchange', 'local_modoverrides');
         }
         if (!empty($formdata->userid) && $existing->userid != $formdata->userid) {
-            $errors['userid'][] = new lang_string('overridecannotchange', 'local_activityoverrides');
+            $errors['userid'][] = new lang_string('overridecannotchange', 'local_modoverrides');
         }
         return $errors;
     }
@@ -356,7 +356,7 @@ class override_manager {
         $missingids = array_diff($ids, array_keys($records));
         if (!empty($missingids)) {
             throw new invalid_parameter_exception(
-                get_string('overridemissingdelete', 'local_activityoverrides', implode(',', $missingids))
+                get_string('overridemissingdelete', 'local_modoverrides', implode(',', $missingids))
             );
         }
 
@@ -464,7 +464,7 @@ class override_manager {
         global $DB;
 
         $sql = "SELECT DISTINCT o.cmid
-                  FROM {local_activityoverrides} o
+                  FROM {local_modoverrides} o
                   JOIN {course_modules} cm ON cm.id = o.cmid
                  WHERE cm.course = :courseid";
 
@@ -487,16 +487,16 @@ class override_manager {
      * Requires the capability to manage overrides.
      */
     public function require_manage_capability(): void {
-        require_capability('local/activityoverrides:manageoverrides', $this->context);
+        require_capability('local/modoverrides:manageoverrides', $this->context);
     }
 
     /**
      * Requires the capability to view overrides. Managing them implies viewing them.
      */
     public function require_read_capability(): void {
-        $capabilities = ['local/activityoverrides:viewoverrides', 'local/activityoverrides:manageoverrides'];
+        $capabilities = ['local/modoverrides:viewoverrides', 'local/modoverrides:manageoverrides'];
         if (!has_any_capability($capabilities, $this->context)) {
-            throw new required_capability_exception($this->context, 'local/activityoverrides:viewoverrides', 'nopermissions', '');
+            throw new required_capability_exception($this->context, 'local/modoverrides:viewoverrides', 'nopermissions', '');
         }
     }
 

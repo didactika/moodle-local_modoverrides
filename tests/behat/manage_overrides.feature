@@ -1,4 +1,4 @@
-@local @local_activityoverrides
+@local @local_modoverrides
 Feature: Manage the overrides of an activity
   In order to give some students other dates
   As a teacher
@@ -57,7 +57,7 @@ Feature: Manage the overrides of an activity
 
   @javascript
   Scenario: The override form validates the dates as the forum does
-    Given I am on the "forum1" "local_activityoverrides > Overrides" page logged in as "teacher"
+    Given I am on the "forum1" "local_modoverrides > Overrides" page logged in as "teacher"
     And I press "Add user override"
     When I set the following fields to these values:
       | Override user             | Student Two                |
@@ -67,7 +67,7 @@ Feature: Manage the overrides of an activity
       | Cut-off date              | ## 1 January 2030 08:00 ## |
     And I press "Save"
     Then I should see "The cut-off date must be later than the date posting is allowed from."
-    And I am on the "forum1" "local_activityoverrides > Overrides" page
+    And I am on the "forum1" "local_modoverrides > Overrides" page
     And I should see "No user overrides have been created for this activity."
 
   @javascript
@@ -75,7 +75,7 @@ Feature: Manage the overrides of an activity
     Given I am on the "Test workshop" "workshop activity" page logged in as "teacher"
     When I navigate to "Overrides" in current page administration
     And I should see "User overrides"
-    And I am on the "workshop1" "local_activityoverrides > Group overrides" page
+    And I am on the "workshop1" "local_modoverrides > Group overrides" page
     And I press "Add group override"
     Then I should see "These dates extend the user inside the current phase"
     And I set the following fields to these values:
@@ -87,5 +87,5 @@ Feature: Manage the overrides of an activity
 
   # The error of the activities without overrides is tested in PHPUnit (adapters_test), as Behat fails on error pages.
   Scenario: The activities with their own overrides in Moodle go to their own page
-    Given I am on the "quiz1" "local_activityoverrides > Overrides" page logged in as "teacher"
+    Given I am on the "quiz1" "local_modoverrides > Overrides" page logged in as "teacher"
     Then I should see "No user settings overrides have been created for this quiz."

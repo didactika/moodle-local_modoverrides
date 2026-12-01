@@ -16,11 +16,11 @@
 
 declare(strict_types=1);
 
-namespace local_activityoverrides\backup;
+namespace local_modoverrides\backup;
 
 use backup;
 use backup_controller;
-use local_activityoverrides\local\override_manager;
+use local_modoverrides\local\override_manager;
 use restore_controller;
 use restore_dbops;
 
@@ -33,11 +33,11 @@ require_once($CFG->dirroot . '/backup/util/includes/restore_includes.php');
 /**
  * Tests for the backup and restore of the overrides.
  *
- * @package    local_activityoverrides
+ * @package    local_modoverrides
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers \backup_local_activityoverrides_plugin
- * @covers \restore_local_activityoverrides_plugin
+ * @covers \backup_local_modoverrides_plugin
+ * @covers \restore_local_modoverrides_plugin
  */
 final class backup_restore_test extends \advanced_testcase {
     /**
@@ -63,12 +63,12 @@ final class backup_restore_test extends \advanced_testcase {
         );
         $bc->execute_plan();
         $file = $bc->get_results()['backup_destination'];
-        $file->extract_to_pathname(get_file_packer('application/vnd.moodle.backup'), $CFG->tempdir . '/backup/activityoverrides');
+        $file->extract_to_pathname(get_file_packer('application/vnd.moodle.backup'), $CFG->tempdir . '/backup/modoverrides');
         $bc->destroy();
 
         $newcourseid = restore_dbops::create_new_course($course->fullname, $course->shortname . '_2', $course->category);
         $rc = new restore_controller(
-            'activityoverrides',
+            'modoverrides',
             $newcourseid,
             backup::INTERACTIVE_NO,
             backup::MODE_GENERAL,

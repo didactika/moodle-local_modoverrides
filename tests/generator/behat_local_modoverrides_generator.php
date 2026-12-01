@@ -15,21 +15,21 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Behat data generator of local_activityoverrides.
+ * Behat data generator of local_modoverrides.
  *
  * Overrides are given by the activity ID number and the username or the group ID number, with the dates they set,
  * such as:
  *
- *     And the following "local_activityoverrides > overrides" exist:
+ *     And the following "local_modoverrides > overrides" exist:
  *       | activity | user     | cutoffdate     |
  *       | forum1   | student1 | ##tomorrow##   |
  *
- * @package    local_activityoverrides
+ * @package    local_modoverrides
  * @category   test
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class behat_local_activityoverrides_generator extends behat_generator_base {
+class behat_local_modoverrides_generator extends behat_generator_base {
     #[\Override]
     protected function get_creatable_entities(): array {
         return [

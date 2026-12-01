@@ -14,16 +14,16 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace local_activityoverrides\local;
+namespace local_modoverrides\local;
 
 /**
  * Tests for the resolution of the dates of a user, with the forum dates.
  *
- * @package    local_activityoverrides
+ * @package    local_modoverrides
  * @category   test
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers \local_activityoverrides\local\window
+ * @covers \local_modoverrides\local\window
  */
 final class window_test extends \basic_testcase {
     /**

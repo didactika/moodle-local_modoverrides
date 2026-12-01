@@ -16,16 +16,16 @@
 
 declare(strict_types=1);
 
-namespace local_activityoverrides\local;
+namespace local_modoverrides\local;
 
 /**
  * Tests the check of the activities the override pages are opened for (QA-01).
  *
- * @package    local_activityoverrides
+ * @package    local_modoverrides
  * @category   test
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \local_activityoverrides\local\adapters
+ * @covers     \local_modoverrides\local\adapters
  */
 final class adapters_test extends \advanced_testcase {
     /**
@@ -40,7 +40,7 @@ final class adapters_test extends \advanced_testcase {
             'Quiz, sent to its own page' => ['quiz', 'redirecterrordetected', 'error'],
             'Assignment, sent to its own page' => ['assign', 'redirecterrordetected', 'error'],
             'Lesson, sent to its own page' => ['lesson', 'redirecterrordetected', 'error'],
-            'Page, without overrides' => ['page', 'activitynotsupported', 'local_activityoverrides'],
+            'Page, without overrides' => ['page', 'activitynotsupported', 'local_modoverrides'],
         ];
     }
 

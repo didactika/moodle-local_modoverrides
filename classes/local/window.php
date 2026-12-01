@@ -16,9 +16,9 @@
 
 declare(strict_types=1);
 
-namespace local_activityoverrides\local;
+namespace local_modoverrides\local;
 
-use local_activityoverrides\local\adapter\base;
+use local_modoverrides\local\adapter\base;
 use stdClass;
 
 /**
@@ -28,7 +28,7 @@ use stdClass;
  * overrides, using the earliest start (an empty start counts as the activity one) and the latest end (a date of 0 means
  * no date or no limit and wins).
  *
- * @package    local_activityoverrides
+ * @package    local_modoverrides
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

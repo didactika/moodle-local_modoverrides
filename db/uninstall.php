@@ -17,7 +17,7 @@
 /**
  * Uninstall procedure.
  *
- * @package    local_activityoverrides
+ * @package    local_modoverrides
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -27,8 +27,8 @@
  *
  * @return bool
  */
-function xmldb_local_activityoverrides_uninstall(): bool {
-    \local_activityoverrides\local\roles::delete();
-    \local_activityoverrides\local\calendar::delete_all_events();
+function xmldb_local_modoverrides_uninstall(): bool {
+    \local_modoverrides\local\roles::delete();
+    \local_modoverrides\local\calendar::delete_all_events();
     return true;
 }

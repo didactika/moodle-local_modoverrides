@@ -14,17 +14,17 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-use local_activityoverrides\local\override_manager;
+use local_modoverrides\local\override_manager;
 
 /**
- * Data generator of local_activityoverrides.
+ * Data generator of local_modoverrides.
  *
- * @package    local_activityoverrides
+ * @package    local_modoverrides
  * @category   test
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class local_activityoverrides_generator extends component_generator_base {
+class local_modoverrides_generator extends component_generator_base {
     /**
      * Creates an override, as the override form saves it, with its roles and calendar events.
      *

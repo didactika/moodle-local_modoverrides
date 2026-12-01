@@ -19,14 +19,14 @@
 require_once(__DIR__ . '/../../../../lib/behat/behat_base.php');
 
 /**
- * Behat steps and pages of local_activityoverrides.
+ * Behat steps and pages of local_modoverrides.
  *
- * @package    local_activityoverrides
+ * @package    local_modoverrides
  * @category   test
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class behat_local_activityoverrides extends behat_base {
+class behat_local_modoverrides extends behat_base {
     /**
      * Returns the URL of a page of the plugin for an activity, given by its ID number.
      *
@@ -46,9 +46,9 @@ class behat_local_activityoverrides extends behat_base {
         }
 
         return match (core_text::strtolower($type)) {
-            'overrides' => new moodle_url('/local/activityoverrides/overrides.php', ['cmid' => $cm->id, 'mode' => 'user']),
-            'group overrides' => new moodle_url('/local/activityoverrides/overrides.php', ['cmid' => $cm->id, 'mode' => 'group']),
-            default => throw new Exception('Unrecognised local_activityoverrides page type "' . $type . '"'),
+            'overrides' => new moodle_url('/local/modoverrides/overrides.php', ['cmid' => $cm->id, 'mode' => 'user']),
+            'group overrides' => new moodle_url('/local/modoverrides/overrides.php', ['cmid' => $cm->id, 'mode' => 'group']),
+            default => throw new Exception('Unrecognised local_modoverrides page type "' . $type . '"'),
         };
     }
 }

@@ -17,7 +17,7 @@
 /**
  * Library callbacks.
  *
- * @package    local_activityoverrides
+ * @package    local_modoverrides
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -31,14 +31,14 @@
  * @param bool|null $setwantsurltome Whether the wanted URL is set to the current page.
  * @param bool|null $preventredirect Whether redirects are prevented.
  */
-function local_activityoverrides_after_require_login(
+function local_modoverrides_after_require_login(
     $courseorid,
     $autologinguest,
     $cm,
     $setwantsurltome,
     $preventredirect
 ): void {
-    \local_activityoverrides\local\hook_callbacks::after_require_login($cm);
+    \local_modoverrides\local\hook_callbacks::after_require_login($cm);
 }
 
 /**
@@ -49,25 +49,25 @@ function local_activityoverrides_after_require_login(
  * @param settings_navigation $settingsnav The settings navigation.
  * @param context $context The current context.
  */
-function local_activityoverrides_extend_settings_navigation(settings_navigation $settingsnav, context $context): void {
+function local_modoverrides_extend_settings_navigation(settings_navigation $settingsnav, context $context): void {
     $cm = $settingsnav->get_page()->cm;
     if (
         !$cm
-        || !\local_activityoverrides\local\adapters::is_supported($cm->modname)
+        || !\local_modoverrides\local\adapters::is_supported($cm->modname)
         || !$context instanceof context_module
     ) {
         return;
     }
 
-    $capabilities = ['local/activityoverrides:manageoverrides', 'local/activityoverrides:viewoverrides'];
+    $capabilities = ['local/modoverrides:manageoverrides', 'local/modoverrides:viewoverrides'];
     $modulenode = $settingsnav->find('modulesettings', navigation_node::TYPE_SETTING);
     if (!$modulenode || !has_any_capability($capabilities, $context)) {
         return;
     }
 
-    $url = new moodle_url('/local/activityoverrides/overrides.php', ['cmid' => $cm->id, 'mode' => 'user']);
+    $url = new moodle_url('/local/modoverrides/overrides.php', ['cmid' => $cm->id, 'mode' => 'user']);
     $node = navigation_node::create(
-        get_string('overrides', 'local_activityoverrides'),
+        get_string('overrides', 'local_modoverrides'),
         $url,
         navigation_node::TYPE_SETTING,
         null,

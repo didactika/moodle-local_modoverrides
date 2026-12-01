@@ -16,22 +16,22 @@
 
 declare(strict_types=1);
 
-namespace local_activityoverrides\privacy;
+namespace local_modoverrides\privacy;
 
 use core_privacy\local\request\approved_contextlist;
 use core_privacy\local\request\approved_userlist;
 use core_privacy\local\request\userlist;
 use core_privacy\local\request\writer;
 use core_privacy\tests\provider_testcase;
-use local_activityoverrides\local\override_manager;
+use local_modoverrides\local\override_manager;
 
 /**
  * Tests for the privacy provider.
  *
- * @package    local_activityoverrides
+ * @package    local_modoverrides
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers \local_activityoverrides\privacy\provider
+ * @covers \local_modoverrides\privacy\provider
  */
 final class provider_test extends provider_testcase {
     /** @var \stdClass The student with an override. */
@@ -68,7 +68,7 @@ final class provider_test extends provider_testcase {
     public function test_get_contexts_and_users(): void {
         $this->assertEquals([$this->context->id], provider::get_contexts_for_userid((int) $this->student->id)->get_contextids());
 
-        $userlist = new userlist($this->context, 'local_activityoverrides');
+        $userlist = new userlist($this->context, 'local_modoverrides');
         provider::get_users_in_context($userlist);
         $this->assertEqualsCanonicalizing([$this->student->id, $this->other->id], $userlist->get_userids());
     }
@@ -77,11 +77,11 @@ final class provider_test extends provider_testcase {
      * Tests the export of the user data.
      */
     public function test_export_user_data(): void {
-        $contextlist = new approved_contextlist($this->student, 'local_activityoverrides', [$this->context->id]);
+        $contextlist = new approved_contextlist($this->student, 'local_modoverrides', [$this->context->id]);
 
         provider::export_user_data($contextlist);
 
-        $data = writer::with_context($this->context)->get_data([get_string('pluginname', 'local_activityoverrides')]);
+        $data = writer::with_context($this->context)->get_data([get_string('pluginname', 'local_modoverrides')]);
         $this->assertNotEmpty($data->cutoffdate);
         $this->assertObjectNotHasProperty('allowpostingfrom', $data);
         $this->assertObjectNotHasProperty('duedate', $data);
@@ -95,13 +95,13 @@ final class provider_test extends provider_testcase {
         $overrideid = $DB->get_field(override_manager::TABLE, 'id', ['userid' => $this->student->id]);
         $DB->set_field(override_manager::DATES_TABLE, 'value', 0, ['overrideid' => $overrideid, 'name' => 'cutoffdate']);
         $DB->insert_record(override_manager::DATES_TABLE, ['overrideid' => $overrideid, 'name' => 'duedate', 'value' => 0]);
-        $contextlist = new approved_contextlist($this->student, 'local_activityoverrides', [$this->context->id]);
+        $contextlist = new approved_contextlist($this->student, 'local_modoverrides', [$this->context->id]);
 
         provider::export_user_data($contextlist);
 
-        $data = writer::with_context($this->context)->get_data([get_string('pluginname', 'local_activityoverrides')]);
-        $this->assertSame(get_string('nocutoffdate', 'local_activityoverrides'), $data->cutoffdate);
-        $this->assertSame(get_string('noduedate', 'local_activityoverrides'), $data->duedate);
+        $data = writer::with_context($this->context)->get_data([get_string('pluginname', 'local_modoverrides')]);
+        $this->assertSame(get_string('nocutoffdate', 'local_modoverrides'), $data->cutoffdate);
+        $this->assertSame(get_string('noduedate', 'local_modoverrides'), $data->duedate);
     }
 
     /**
@@ -109,7 +109,7 @@ final class provider_test extends provider_testcase {
      */
     public function test_delete_data_for_user(): void {
         global $DB;
-        $contextlist = new approved_contextlist($this->student, 'local_activityoverrides', [$this->context->id]);
+        $contextlist = new approved_contextlist($this->student, 'local_modoverrides', [$this->context->id]);
 
         provider::delete_data_for_user($contextlist);
 
@@ -122,7 +122,7 @@ final class provider_test extends provider_testcase {
      */
     public function test_delete_data_for_users(): void {
         global $DB;
-        $userlist = new approved_userlist($this->context, 'local_activityoverrides', [$this->other->id]);
+        $userlist = new approved_userlist($this->context, 'local_modoverrides', [$this->other->id]);
 
         provider::delete_data_for_users($userlist);
 

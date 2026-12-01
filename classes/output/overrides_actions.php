@@ -16,7 +16,7 @@
 
 declare(strict_types=1);
 
-namespace local_activityoverrides\output;
+namespace local_modoverrides\output;
 
 use core\output\renderable;
 use core\output\renderer_base;
@@ -28,7 +28,7 @@ use moodle_url;
 /**
  * Tertiary navigation of the overrides page, the same as the quiz one.
  *
- * @package    local_activityoverrides
+ * @package    local_modoverrides
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -55,22 +55,22 @@ class overrides_actions implements renderable, templatable {
 
     #[\Override]
     public function export_for_template(renderer_base $output): array {
-        $useroverridesurl = new moodle_url('/local/activityoverrides/overrides.php', ['cmid' => $this->cmid, 'mode' => 'user']);
-        $groupoverridesurl = new moodle_url('/local/activityoverrides/overrides.php', ['cmid' => $this->cmid, 'mode' => 'group']);
+        $useroverridesurl = new moodle_url('/local/modoverrides/overrides.php', ['cmid' => $this->cmid, 'mode' => 'user']);
+        $groupoverridesurl = new moodle_url('/local/modoverrides/overrides.php', ['cmid' => $this->cmid, 'mode' => 'group']);
         $currenturl = $this->mode === 'user' ? $useroverridesurl : $groupoverridesurl;
 
         $menu = [
-            $useroverridesurl->out(false) => get_string('useroverrides', 'local_activityoverrides'),
-            $groupoverridesurl->out(false) => get_string('groupoverrides', 'local_activityoverrides'),
+            $useroverridesurl->out(false) => get_string('useroverrides', 'local_modoverrides'),
+            $groupoverridesurl->out(false) => get_string('groupoverrides', 'local_modoverrides'),
         ];
-        $overridesnav = new url_select($menu, $currenturl->out(false), null, 'activityoverrides');
+        $overridesnav = new url_select($menu, $currenturl->out(false), null, 'modoverrides');
 
         $templatecontext = ['overridesnav' => $overridesnav->export_for_template($output)];
 
         if ($this->canedit) {
             $params = ['cmid' => $this->cmid, 'action' => 'add' . $this->mode];
-            $addurl = new moodle_url('/local/activityoverrides/overrideedit.php', $params);
-            $label = get_string($this->mode === 'group' ? 'addnewgroupoverride' : 'addnewuseroverride', 'local_activityoverrides');
+            $addurl = new moodle_url('/local/modoverrides/overrideedit.php', $params);
+            $label = get_string($this->mode === 'group' ? 'addnewgroupoverride' : 'addnewuseroverride', 'local_modoverrides');
             $button = new single_button($addurl, $label, 'get', single_button::BUTTON_PRIMARY);
             $button->disabled = !$this->addenabled;
             $templatecontext['addoverridebutton'] = $button->export_for_template($output);

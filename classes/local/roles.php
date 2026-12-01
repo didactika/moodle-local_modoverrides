@@ -16,7 +16,7 @@
 
 declare(strict_types=1);
 
-namespace local_activityoverrides\local;
+namespace local_modoverrides\local;
 
 use context_system;
 
@@ -27,16 +27,16 @@ use context_system;
  * such as posting after the forum cut-off date. It is assigned only by this plugin, in the activity context, and can not
  * be assigned manually. Blocking is done by the activity dates themselves.
  *
- * @package    local_activityoverrides
+ * @package    local_modoverrides
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class roles {
     /** @var string Component that owns the role assignments. */
-    public const COMPONENT = 'local_activityoverrides';
+    public const COMPONENT = 'local_modoverrides';
 
     /** @var string Short name of the extended role. */
-    public const EXTENDED_SHORTNAME = 'activityoverridesextended';
+    public const EXTENDED_SHORTNAME = 'modoverridesextended';
 
     /**
      * Creates the extended role, or reuses it if it already exists. It can not be assigned manually in any context.

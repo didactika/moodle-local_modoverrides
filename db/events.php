@@ -17,7 +17,7 @@
 /**
  * Event observers.
  *
- * @package    local_activityoverrides
+ * @package    local_modoverrides
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -27,42 +27,42 @@ defined('MOODLE_INTERNAL') || die();
 $observers = [
     [
         'eventname' => '\core\event\course_module_updated',
-        'callback' => '\local_activityoverrides\observer::course_module_updated',
+        'callback' => '\local_modoverrides\observer::course_module_updated',
     ],
     [
         'eventname' => '\core\event\course_module_deleted',
-        'callback' => '\local_activityoverrides\observer::course_module_deleted',
+        'callback' => '\local_modoverrides\observer::course_module_deleted',
     ],
     [
         'eventname' => '\core\event\course_content_deleted',
-        'callback' => '\local_activityoverrides\observer::course_content_deleted',
+        'callback' => '\local_modoverrides\observer::course_content_deleted',
     ],
     [
         'eventname' => '\core\event\user_enrolment_created',
-        'callback' => '\local_activityoverrides\observer::user_enrolment_created',
+        'callback' => '\local_modoverrides\observer::user_enrolment_created',
     ],
     [
         'eventname' => '\core\event\user_deleted',
-        'callback' => '\local_activityoverrides\observer::user_deleted',
+        'callback' => '\local_modoverrides\observer::user_deleted',
     ],
     [
         'eventname' => '\core\event\course_reset_ended',
-        'callback' => '\local_activityoverrides\observer::course_reset_ended',
+        'callback' => '\local_modoverrides\observer::course_reset_ended',
     ],
     [
         'eventname' => '\mod_workshop\event\phase_switched',
-        'callback' => '\local_activityoverrides\observer::workshop_phase_switched',
+        'callback' => '\local_modoverrides\observer::workshop_phase_switched',
     ],
     [
         'eventname' => '\core\event\calendar_event_created',
-        'callback' => '\local_activityoverrides\observer::calendar_event_changed',
+        'callback' => '\local_modoverrides\observer::calendar_event_changed',
     ],
     [
         'eventname' => '\core\event\calendar_event_updated',
-        'callback' => '\local_activityoverrides\observer::calendar_event_changed',
+        'callback' => '\local_modoverrides\observer::calendar_event_changed',
     ],
     [
         'eventname' => '\core\event\calendar_event_deleted',
-        'callback' => '\local_activityoverrides\observer::calendar_event_changed',
+        'callback' => '\local_modoverrides\observer::calendar_event_changed',
     ],
 ];

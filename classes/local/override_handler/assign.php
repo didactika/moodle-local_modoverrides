@@ -16,7 +16,7 @@
 
 declare(strict_types=1);
 
-namespace local_activityoverrides\local\override_handler;
+namespace local_modoverrides\local\override_handler;
 
 use invalid_parameter_exception;
 use mod_assign\event\group_override_created;
@@ -31,7 +31,7 @@ use stdClass;
  * The assignment has no override manager: it saves its overrides in mod/assign/overrideedit.php and validates them in
  * assign_override_form. This class does the same steps, so the assignment behaves as if the override was saved there.
  *
- * @package    local_activityoverrides
+ * @package    local_modoverrides
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -205,7 +205,7 @@ class assign extends base {
 
         // The form uses a duration, that can not be negative.
         if ($effective['timelimit'] < 0) {
-            $errors['timelimit'] = get_string('invalidtimelimit', 'local_activityoverrides');
+            $errors['timelimit'] = get_string('invalidtimelimit', 'local_modoverrides');
         }
 
         return $errors;

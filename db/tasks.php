@@ -17,7 +17,7 @@
 /**
  * Scheduled tasks.
  *
- * @package    local_activityoverrides
+ * @package    local_modoverrides
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -26,7 +26,7 @@ defined('MOODLE_INTERNAL') || die();
 
 $tasks = [
     [
-        'classname' => 'local_activityoverrides\task\sync_overrides',
+        'classname' => 'local_modoverrides\task\sync_overrides',
         'blocking' => 0,
         'minute' => '*',
         'hour' => '*',
@@ -35,7 +35,7 @@ $tasks = [
         'month' => '*',
     ],
     [
-        'classname' => 'local_activityoverrides\task\check_events',
+        'classname' => 'local_modoverrides\task\check_events',
         'blocking' => 0,
         'minute' => 'R',
         'hour' => '*',

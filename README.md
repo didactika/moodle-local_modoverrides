@@ -1,4 +1,4 @@
-# Activity overrides (local_activityoverrides)
+# Activity overrides (local_modoverrides)
 
 User and group overrides of activity dates, like the quiz and assignment overrides, for activities that do not have
 them. It replaces `local_forumoverrides`: uninstall that plugin before installing this one, never use both.
@@ -44,7 +44,7 @@ a user act outside them, so they can not be supported without changing core.
   events again and lets the activity update its own ones, so both end up right.
 - Moodle also creates the events of the activities again outside their forms, such as when it refreshes the events of
   the modules after a restore. The plugin listens to the calendar events of the supported activities: when one of
-  them changes events of an activity with overrides, an ad hoc task (`local_activityoverrides\task\repair_events`) runs
+  them changes events of an activity with overrides, an ad hoc task (`local_modoverrides\task\repair_events`) runs
   on the next cron and repairs them if they are not right. It runs later, not while the activity is still going
   through its events, and the plugin ignores its own changes. The scheduled task **Check the calendar events of
   activity overrides** checks every activity with overrides once an hour, for any other way the events can go wrong.
@@ -55,7 +55,7 @@ a user act outside them, so they can not be supported without changing core.
 - An error in the plugin never stops a user from opening an activity or a teacher from changing groups. It is reported
   with `debugging()`, like core does with event observers, and the change is applied on the next visit of the user or
   by the scheduled task.
-- Teachers and managers (`local/activityoverrides:manageoverrides` or `:viewoverrides`) are never affected.
+- Teachers and managers (`local/modoverrides:manageoverrides` or `:viewoverrides`) are never affected.
 
 ### Forum
 
@@ -84,18 +84,18 @@ a user act outside them, so they can not be supported without changing core.
 Four functions get, create, update and delete user or group overrides, in the activities of this plugin (forum,
 workshop) and in quizzes, assignments and lessons, with their own core overrides:
 
-- `local_activityoverrides_get_overrides`
-- `local_activityoverrides_create_overrides`
-- `local_activityoverrides_update_overrides`
-- `local_activityoverrides_delete_overrides`
+- `local_modoverrides_get_overrides`
+- `local_modoverrides_create_overrides`
+- `local_modoverrides_update_overrides`
+- `local_modoverrides_delete_overrides`
 
 Each override is given by `courseid`, the activity by `cmid` or by its `idnumber` in the course, and `userid` or
 `groupid`. Create and update also take `settings`, a list of `name` and `value`:
 
 | Activity   | Settings                                                                            | Capability                                |
 |------------|-------------------------------------------------------------------------------------|-------------------------------------------|
-| Forum      | `allowpostingfrom`, `duedate`, `cutoffdate`                                         | `local/activityoverrides:manageoverrides` |
-| Workshop   | `submissionstart`, `submissionend`, `assessmentstart`, `assessmentend`              | `local/activityoverrides:manageoverrides` |
+| Forum      | `allowpostingfrom`, `duedate`, `cutoffdate`                                         | `local/modoverrides:manageoverrides` |
+| Workshop   | `submissionstart`, `submissionend`, `assessmentstart`, `assessmentend`              | `local/modoverrides:manageoverrides` |
 | Quiz       | `timeopen`, `timeclose`, `timelimit`, `attempts`, `password`                        | `mod/quiz:manageoverrides`                |
 | Assignment | `allowsubmissionsfromdate`, `duedate`, `cutoffdate`, `timelimit`                    | `mod/assign:manageoverrides`              |
 | Lesson     | `available`, `deadline`, `timelimit`, `review`, `maxattempts`, `retake`, `password` | `mod/lesson:manageoverrides`              |
@@ -122,21 +122,21 @@ an empty `password` lets the user or group in without the lesson password.
 - Each function returns the `cmid`, `modname` and `id` of each override, in the order given. The id is the one of the
   overrides table of the activity.
 
-`local_activityoverrides_get_overrides` takes `courseid`, the activity by `cmid` or `idnumber`, and optionally a
+`local_modoverrides_get_overrides` takes `courseid`, the activity by `cmid` or `idnumber`, and optionally a
 `userid` or a `groupid` to get only their override. It returns the overrides of the users and groups the current user
 can access, each with its `cmid`, `modname`, `id`, `userid` (0 for a group), `groupid` (0 for a user) and every setting
 that can be overridden in the activity, with the `value` that applies and whether it is `inherited` from the activity.
-It needs the capability to view the overrides (`local/activityoverrides:viewoverrides` or `mod/quiz:viewoverrides`) or
+It needs the capability to view the overrides (`local/modoverrides:viewoverrides` or `mod/quiz:viewoverrides`) or
 to manage them. The passwords of the overrides are returned, as `mod_quiz_get_overrides` does, but the activity
 password, when inherited, is only returned to those who can manage the overrides.
 
 ## Tests
 
-- PHPUnit: `vendor/bin/phpunit --testsuite local_activityoverrides_testsuite`.
-- Behat: `vendor/bin/behat --tags=@local_activityoverrides`. The scenarios check the overrides tab, the form and the
+- PHPUnit: `vendor/bin/phpunit --testsuite local_modoverrides_testsuite`.
+- Behat: `vendor/bin/behat --tags=@local_modoverrides`. The scenarios check the overrides tab, the form and the
   list, the pages of the activities without overrides of the plugin, and that a student with an override sees their
   own dates and can post or submit after the activity dates, with the forum notice hidden only for them.
-- Overrides can be created in Behat with `the following "local_activityoverrides > overrides" exist`, by `activity`
+- Overrides can be created in Behat with `the following "local_modoverrides > overrides" exist`, by `activity`
   (ID number), `user` (username) or `group` (ID number), and the dates they set.
 
 ## Requirements

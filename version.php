@@ -17,14 +17,14 @@
 /**
  * Version details.
  *
- * @package    local_activityoverrides
+ * @package    local_modoverrides
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 defined('MOODLE_INTERNAL') || die();
 
-$plugin->component = 'local_activityoverrides';
+$plugin->component = 'local_modoverrides';
 $plugin->version = 2026110901;
 $plugin->requires = 2024100700;
 $plugin->supported = [405, 405];

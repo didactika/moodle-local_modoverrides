@@ -16,7 +16,7 @@
 
 declare(strict_types=1);
 
-namespace local_activityoverrides\external;
+namespace local_modoverrides\external;
 
 use core_external\external_function_parameters;
 use core_external\external_multiple_structure;
@@ -32,7 +32,7 @@ use stdClass;
  * the activity value, marked as inherited, where it does not. Only the overrides of the users and groups the current
  * user can access are returned, as the override pages of the activities list.
  *
- * @package    local_activityoverrides
+ * @package    local_modoverrides
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -71,7 +71,7 @@ class get_overrides extends override_function {
             'groupid' => $groupid,
         ]);
         if (!empty($params['userid']) && !empty($params['groupid'])) {
-            throw new invalid_parameter_exception(get_string('overridecannotsetbothgroupanduser', 'local_activityoverrides'));
+            throw new invalid_parameter_exception(get_string('overridecannotsetbothgroupanduser', 'local_modoverrides'));
         }
 
         $handler = self::get_handler($params, false);

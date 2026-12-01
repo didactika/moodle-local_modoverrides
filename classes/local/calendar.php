@@ -16,10 +16,10 @@
 
 declare(strict_types=1);
 
-namespace local_activityoverrides\local;
+namespace local_modoverrides\local;
 
 use calendar_event;
-use local_activityoverrides\local\adapter\base;
+use local_modoverrides\local\adapter\base;
 use stdClass;
 
 /**
@@ -32,7 +32,7 @@ use stdClass;
  * The activity modules never give their own events a priority, so the events of the plugin are the events of the
  * supported modules and event types with a priority.
  *
- * @package    local_activityoverrides
+ * @package    local_modoverrides
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

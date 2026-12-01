@@ -16,15 +16,15 @@
 
 declare(strict_types=1);
 
-namespace local_activityoverrides\local;
+namespace local_modoverrides\local;
 
 /**
  * Tests for the role synchronisation.
  *
- * @package    local_activityoverrides
+ * @package    local_modoverrides
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers \local_activityoverrides\local\access_sync
+ * @covers \local_modoverrides\local\access_sync
  */
 final class access_sync_test extends \advanced_testcase {
     /** @var int Current time, the forum checks its cut-off date against the real time. */
@@ -186,7 +186,7 @@ final class access_sync_test extends \advanced_testcase {
         $this->add_override(['userid' => $student->id, 'cutoffdate' => $this->now + DAYSECS]);
         access_sync::sync_cm($this->forum->cmid);
 
-        $DB->delete_records('local_activityoverrides', ['cmid' => $this->forum->cmid]);
+        $DB->delete_records('local_modoverrides', ['cmid' => $this->forum->cmid]);
         access_sync::sync_cm($this->forum->cmid);
 
         $this->assertSame([], $this->get_plugin_roleids((int) $student->id));
@@ -223,7 +223,7 @@ final class access_sync_test extends \advanced_testcase {
         $cm = get_fast_modinfo($this->course)->get_cm($this->forum->cmid);
 
         // Loads the table metadata first, Moodle caches it and it is not part of the check.
-        $DB->get_columns('local_activityoverrides');
+        $DB->get_columns('local_modoverrides');
         $reads = $DB->perf_get_reads();
         $this->assertNull(access_sync::check_current_user($cm));
         $this->assertSame(1, $DB->perf_get_reads() - $reads);

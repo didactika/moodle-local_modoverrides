@@ -16,15 +16,15 @@
 
 declare(strict_types=1);
 
-namespace local_activityoverrides\local\override_handler;
+namespace local_modoverrides\local\override_handler;
 
-use local_activityoverrides\local\override_manager;
+use local_modoverrides\local\override_manager;
 use stdClass;
 
 /**
  * Handles the overrides of this plugin, in the activities supported by an adapter.
  *
- * @package    local_activityoverrides
+ * @package    local_modoverrides
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -44,7 +44,7 @@ class plugin extends base {
 
     #[\Override]
     public function get_capability(): string {
-        return 'local/activityoverrides:manageoverrides';
+        return 'local/modoverrides:manageoverrides';
     }
 
     #[\Override]
@@ -90,7 +90,7 @@ class plugin extends base {
 
     #[\Override]
     public function get_view_capabilities(): array {
-        return ['local/activityoverrides:viewoverrides', 'local/activityoverrides:manageoverrides'];
+        return ['local/modoverrides:viewoverrides', 'local/modoverrides:manageoverrides'];
     }
 
     #[\Override]

@@ -17,7 +17,7 @@
 /**
  * Capability definitions.
  *
- * @package    local_activityoverrides
+ * @package    local_modoverrides
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -26,7 +26,7 @@ defined('MOODLE_INTERNAL') || die();
 
 $capabilities = [
     // Ability to create, edit and delete activity overrides. Users with it are never affected by overrides.
-    'local/activityoverrides:manageoverrides' => [
+    'local/modoverrides:manageoverrides' => [
         'captype' => 'write',
         'contextlevel' => CONTEXT_MODULE,
         'archetypes' => [
@@ -37,7 +37,7 @@ $capabilities = [
     ],
 
     // Ability to view activity overrides.
-    'local/activityoverrides:viewoverrides' => [
+    'local/modoverrides:viewoverrides' => [
         'captype' => 'read',
         'contextlevel' => CONTEXT_MODULE,
         'archetypes' => [

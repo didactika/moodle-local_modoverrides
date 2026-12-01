@@ -17,7 +17,7 @@
 /**
  * Restore of the activity overrides.
  *
- * @package    local_activityoverrides
+ * @package    local_modoverrides
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -25,11 +25,11 @@
 /**
  * Restores the overrides of an activity, with their dates, from the module backup.
  *
- * @package    local_activityoverrides
+ * @package    local_modoverrides
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class restore_local_activityoverrides_plugin extends restore_local_plugin {
+class restore_local_modoverrides_plugin extends restore_local_plugin {
     /**
      * Defines the paths at module level.
      *
@@ -37,8 +37,8 @@ class restore_local_activityoverrides_plugin extends restore_local_plugin {
      */
     protected function define_module_plugin_structure() {
         return [
-            new restore_path_element('local_activityoverrides_override', $this->get_pathfor('/overrides/override')),
-            new restore_path_element('local_activityoverrides_date', $this->get_pathfor('/overrides/override/dates/date')),
+            new restore_path_element('local_modoverrides_override', $this->get_pathfor('/overrides/override')),
+            new restore_path_element('local_modoverrides_date', $this->get_pathfor('/overrides/override/dates/date')),
         ];
     }
 
@@ -47,7 +47,7 @@ class restore_local_activityoverrides_plugin extends restore_local_plugin {
      *
      * @param array $data The override data.
      */
-    public function process_local_activityoverrides_override($data) {
+    public function process_local_modoverrides_override($data) {
         global $DB;
 
         $data = (object) $data;
@@ -71,8 +71,8 @@ class restore_local_activityoverrides_plugin extends restore_local_plugin {
             }
         }
 
-        $newid = $DB->insert_record('local_activityoverrides', $data);
-        $this->set_mapping('local_activityoverrides_override', $oldid, $newid);
+        $newid = $DB->insert_record('local_modoverrides', $data);
+        $this->set_mapping('local_modoverrides_override', $oldid, $newid);
     }
 
     /**
@@ -80,24 +80,24 @@ class restore_local_activityoverrides_plugin extends restore_local_plugin {
      *
      * @param array $data The date data.
      */
-    public function process_local_activityoverrides_date($data) {
+    public function process_local_modoverrides_date($data) {
         global $DB;
 
         $data = (object) $data;
-        $data->overrideid = $this->get_new_parentid('local_activityoverrides_override');
+        $data->overrideid = $this->get_new_parentid('local_modoverrides_override');
         if (!$data->overrideid) {
             return;
         }
         $data->value = $this->apply_date_offset($data->value);
 
-        $DB->insert_record('local_activityoverrides_date', $data);
+        $DB->insert_record('local_modoverrides_date', $data);
     }
 
     /**
      * Applies the restored overrides and creates their calendar events once the whole course has been restored.
      */
     public function after_restore_module() {
-        \local_activityoverrides\local\access_sync::sync_cm((int) $this->task->get_moduleid());
-        \local_activityoverrides\local\calendar::update_events((int) $this->task->get_moduleid());
+        \local_modoverrides\local\access_sync::sync_cm((int) $this->task->get_moduleid());
+        \local_modoverrides\local\calendar::update_events((int) $this->task->get_moduleid());
     }
 }

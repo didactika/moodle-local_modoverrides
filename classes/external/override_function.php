@@ -16,7 +16,7 @@
 
 declare(strict_types=1);
 
-namespace local_activityoverrides\external;
+namespace local_modoverrides\external;
 
 use cm_info;
 use core_external\external_api;
@@ -24,7 +24,7 @@ use core_external\external_multiple_structure;
 use core_external\external_single_structure;
 use core_external\external_value;
 use invalid_parameter_exception;
-use local_activityoverrides\local\override_handler\base;
+use local_modoverrides\local\override_handler\base;
 use moodle_exception;
 use required_capability_exception;
 
@@ -34,7 +34,7 @@ use required_capability_exception;
  * Each override is given by the course, the activity, by course module id or ID number, and the user or the group. The
  * overrides of a call are saved together: if one fails, none is saved.
  *
- * @package    local_activityoverrides
+ * @package    local_modoverrides
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -102,7 +102,7 @@ abstract class override_function extends external_api {
         global $DB;
 
         if (count($overrides) > self::MAX_OVERRIDES) {
-            throw new moodle_exception('wstoomanyoverrides', 'local_activityoverrides', '', self::MAX_OVERRIDES);
+            throw new moodle_exception('wstoomanyoverrides', 'local_modoverrides', '', self::MAX_OVERRIDES);
         }
 
         $transaction = $DB->start_delegated_transaction();
@@ -156,7 +156,7 @@ abstract class override_function extends external_api {
         $errorcode = $e instanceof moodle_exception ? $e->errorcode : (new \ReflectionClass($e))->getShortName();
         $debuginfo = $e instanceof moodle_exception ? $e->debuginfo : null;
 
-        return new moodle_exception('wsoverrideerror', 'local_activityoverrides', '', [
+        return new moodle_exception('wsoverrideerror', 'local_modoverrides', '', [
             'index' => $index,
             'errorcode' => $errorcode,
             'error' => $error,
@@ -174,7 +174,7 @@ abstract class override_function extends external_api {
         $cm = self::get_cm($override['courseid'], $override['cmid'], $override['idnumber']);
         $handler = base::get($cm);
         if (!$handler) {
-            throw new invalid_parameter_exception(get_string('wsmodulenotsupported', 'local_activityoverrides', $cm->modname));
+            throw new invalid_parameter_exception(get_string('wsmodulenotsupported', 'local_modoverrides', $cm->modname));
         }
 
         self::validate_context($handler->context);
@@ -202,7 +202,7 @@ abstract class override_function extends external_api {
         global $DB;
 
         if (empty($cmid) === ($idnumber === '')) {
-            throw new invalid_parameter_exception(get_string('wscmidoridnumber', 'local_activityoverrides'));
+            throw new invalid_parameter_exception(get_string('wscmidoridnumber', 'local_modoverrides'));
         }
 
         $modinfo = get_fast_modinfo(get_course($courseid));
@@ -214,7 +214,7 @@ abstract class override_function extends external_api {
                 ['courseid' => $courseid, 'idnumber' => $idnumber],
             );
             if (count($cmids) !== 1) {
-                throw new invalid_parameter_exception(get_string('wsinvalididnumber', 'local_activityoverrides', $idnumber));
+                throw new invalid_parameter_exception(get_string('wsinvalididnumber', 'local_modoverrides', $idnumber));
             }
             $cmid = (int) reset($cmids);
         }
@@ -231,7 +231,7 @@ abstract class override_function extends external_api {
         $values = [];
         foreach ($settings as $setting) {
             if (array_key_exists($setting['name'], $values)) {
-                throw new invalid_parameter_exception(get_string('wssettingrepeated', 'local_activityoverrides', $setting['name']));
+                throw new invalid_parameter_exception(get_string('wssettingrepeated', 'local_modoverrides', $setting['name']));
             }
             $values[$setting['name']] = $setting['value'];
         }

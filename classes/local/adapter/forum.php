@@ -16,7 +16,7 @@
 
 declare(strict_types=1);
 
-namespace local_activityoverrides\local\adapter;
+namespace local_modoverrides\local\adapter;
 
 use cm_info;
 use core\clock;
@@ -33,16 +33,16 @@ use stdClass;
  * The forum cut-off date blocks posting for everyone, and mod/forum:canoverridecutoff lets a user post after it, so a
  * user with an extension gets it while they are inside their own posting dates and the forum cut-off date has passed.
  *
- * @package    local_activityoverrides
+ * @package    local_modoverrides
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class forum extends base {
     /** @var string Body class that hides the first information notice of the forum, see styles.css. */
-    public const HIDE_NOTICE_CLASS = 'local-activityoverrides-hidenotice';
+    public const HIDE_NOTICE_CLASS = 'local-modoverrides-hidenotice';
 
     /** @var string Class of the dates of the user in the course page, see styles.css. */
-    public const DATES_CLASS = 'local-activityoverrides-dates';
+    public const DATES_CLASS = 'local-modoverrides-dates';
 
     #[\Override]
     public function get_modname(): string {
@@ -64,24 +64,24 @@ class forum extends base {
         return [
             'allowpostingfrom' => [
                 'type' => self::START,
-                'label' => new lang_string('allowpostingfrom', 'local_activityoverrides'),
-                'help' => ['allowpostingfrom', 'local_activityoverrides'],
+                'label' => new lang_string('allowpostingfrom', 'local_modoverrides'),
+                'help' => ['allowpostingfrom', 'local_modoverrides'],
                 'field' => null,
-                'none' => new lang_string('nostartdate', 'local_activityoverrides'),
+                'none' => new lang_string('nostartdate', 'local_modoverrides'),
             ],
             'duedate' => [
                 'type' => self::END,
-                'label' => new lang_string('duedate', 'local_activityoverrides'),
-                'help' => ['duedate', 'local_activityoverrides'],
+                'label' => new lang_string('duedate', 'local_modoverrides'),
+                'help' => ['duedate', 'local_modoverrides'],
                 'field' => 'duedate',
-                'none' => new lang_string('noduedate', 'local_activityoverrides'),
+                'none' => new lang_string('noduedate', 'local_modoverrides'),
             ],
             'cutoffdate' => [
                 'type' => self::END,
-                'label' => new lang_string('cutoffdate', 'local_activityoverrides'),
-                'help' => ['cutoffdate', 'local_activityoverrides'],
+                'label' => new lang_string('cutoffdate', 'local_modoverrides'),
+                'help' => ['cutoffdate', 'local_modoverrides'],
                 'field' => 'cutoffdate',
-                'none' => new lang_string('nocutoffdate', 'local_activityoverrides'),
+                'none' => new lang_string('nocutoffdate', 'local_modoverrides'),
             ],
         ];
     }
@@ -92,10 +92,10 @@ class forum extends base {
         $errors = [];
         ['allowpostingfrom' => $from, 'duedate' => $due, 'cutoffdate' => $until] = $dates;
         if ($from > 0 && $due > 0 && $due < $from) {
-            $errors['duedate'] = new lang_string('duebeforestart', 'local_activityoverrides');
+            $errors['duedate'] = new lang_string('duebeforestart', 'local_modoverrides');
         }
         if ($from > 0 && $until > 0 && $until <= $from) {
-            $errors['cutoffdate'] = new lang_string('cutoffbeforestart', 'local_activityoverrides');
+            $errors['cutoffdate'] = new lang_string('cutoffbeforestart', 'local_modoverrides');
         } else if ($due > 0 && $until > 0 && $until < $due) {
             $errors['cutoffdate'] = new lang_string('cutoffdatevalidation', 'mod_forum');
         }
@@ -276,7 +276,7 @@ class forum extends base {
             $identifier = $window['allowpostingfrom'] > $now ? 'activitydate:opens' : 'activitydate:opened';
             $dates[] = [
                 'dataid' => 'allowpostingfrom',
-                'label' => get_string($identifier, 'local_activityoverrides'),
+                'label' => get_string($identifier, 'local_modoverrides'),
                 'timestamp' => $window['allowpostingfrom'],
             ];
         }

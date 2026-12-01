@@ -15,9 +15,9 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Strings for component 'local_activityoverrides', language 'pt'.
+ * Strings for component 'local_modoverrides', language 'pt'.
  *
- * @package    local_activityoverrides
+ * @package    local_modoverrides
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -27,8 +27,6 @@ defined('MOODLE_INTERNAL') || die();
 $string['activitydate:opened'] = 'Aberto:';
 $string['activitydate:opens'] = 'Abertura:';
 $string['activitynotsupported'] = 'Esta atividade não admite exceções.';
-$string['activityoverrides:manageoverrides'] = 'Gerir exceções de atividade';
-$string['activityoverrides:viewoverrides'] = 'Ver exceções de atividade';
 $string['addnewgroupoverride'] = 'Adicionar exceção de grupo';
 $string['addnewuseroverride'] = 'Adicionar exceção de utilizador';
 $string['allowpostingfrom'] = 'Permitir publicar a partir de';
@@ -50,6 +48,8 @@ $string['groupsnone'] = 'Não existem grupos a que tenha acesso.';
 $string['inactiveoverridehelp'] = '* Este utilizador não pode participar nesta atividade ou não é afetado pelas exceções, pelo que a exceção não tem efeito.';
 $string['invalidoverrideid'] = 'Id de exceção inválido';
 $string['invalidtimelimit'] = 'O limite de tempo não pode ser negativo.';
+$string['modoverrides:manageoverrides'] = 'Gerir exceções de atividade';
+$string['modoverrides:viewoverrides'] = 'Ver exceções de atividade';
 $string['nocutoffdate'] = 'Sem data limite';
 $string['nodate'] = 'Sem data';
 $string['noduedate'] = 'Sem data de entrega';
@@ -76,11 +76,11 @@ $string['overrideuser'] = 'Utilizador da exceção';
 $string['pluginname'] = 'Exceções de atividade';
 $string['privacy:metadata:core_calendar'] = 'Os utilizadores com uma exceção recebem os seus próprios eventos de calendário com as suas datas.';
 $string['privacy:metadata:core_role'] = 'Os utilizadores com uma exceção recebem um papel na atividade, gerido por este plugin, enquanto podem agir fora das datas da atividade.';
-$string['privacy:metadata:local_activityoverrides'] = 'As datas da atividade alteradas para um utilizador.';
-$string['privacy:metadata:local_activityoverrides:userid'] = 'O id do utilizador ao qual a exceção se aplica.';
-$string['privacy:metadata:local_activityoverrides_date'] = 'As datas definidas por uma exceção.';
-$string['privacy:metadata:local_activityoverrides_date:name'] = 'A data alterada, como a data limite.';
-$string['privacy:metadata:local_activityoverrides_date:value'] = 'A data do utilizador.';
+$string['privacy:metadata:local_modoverrides'] = 'As datas da atividade alteradas para um utilizador.';
+$string['privacy:metadata:local_modoverrides:userid'] = 'O id do utilizador ao qual a exceção se aplica.';
+$string['privacy:metadata:local_modoverrides_date'] = 'As datas definidas por uma exceção.';
+$string['privacy:metadata:local_modoverrides_date:name'] = 'A data alterada, como a data limite.';
+$string['privacy:metadata:local_modoverrides_date:value'] = 'A data do utilizador.';
 $string['reverttodefaults'] = 'Repor os valores da atividade';
 $string['save'] = 'Guardar';
 $string['saveoverrideandstay'] = 'Guardar e introduzir outra exceção';

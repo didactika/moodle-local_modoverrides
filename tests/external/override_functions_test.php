@@ -16,29 +16,29 @@
 
 declare(strict_types=1);
 
-namespace local_activityoverrides\external;
+namespace local_modoverrides\external;
 
 use core_external\external_api;
-use local_activityoverrides\local\override_manager;
-use local_activityoverrides\local\roles;
+use local_modoverrides\local\override_manager;
+use local_modoverrides\local\roles;
 
 /**
  * Tests the web services that create, update and delete overrides.
  *
- * @package    local_activityoverrides
+ * @package    local_modoverrides
  * @category   test
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers \local_activityoverrides\external\override_function
- * @covers \local_activityoverrides\external\create_overrides
- * @covers \local_activityoverrides\external\update_overrides
- * @covers \local_activityoverrides\external\delete_overrides
- * @covers \local_activityoverrides\external\get_overrides
- * @covers \local_activityoverrides\local\override_handler\base
- * @covers \local_activityoverrides\local\override_handler\plugin
- * @covers \local_activityoverrides\local\override_handler\quiz
- * @covers \local_activityoverrides\local\override_handler\assign
- * @covers \local_activityoverrides\local\override_handler\lesson
+ * @covers \local_modoverrides\external\override_function
+ * @covers \local_modoverrides\external\create_overrides
+ * @covers \local_modoverrides\external\update_overrides
+ * @covers \local_modoverrides\external\delete_overrides
+ * @covers \local_modoverrides\external\get_overrides
+ * @covers \local_modoverrides\local\override_handler\base
+ * @covers \local_modoverrides\local\override_handler\plugin
+ * @covers \local_modoverrides\local\override_handler\quiz
+ * @covers \local_modoverrides\local\override_handler\assign
+ * @covers \local_modoverrides\local\override_handler\lesson
  */
 final class override_functions_test extends \advanced_testcase {
     /** @var int Current time. */
@@ -313,7 +313,7 @@ final class override_functions_test extends \advanced_testcase {
             $this->fail('The second override should fail');
         } catch (\moodle_exception $e) {
             $this->assertStringContainsString('overrides[1]', $e->getMessage());
-            $message = get_string('wsinvalidsetting', 'local_activityoverrides', 'timeclose');
+            $message = get_string('wsinvalidsetting', 'local_modoverrides', 'timeclose');
             $this->assertStringContainsString($message, $e->getMessage());
         }
 
@@ -368,7 +368,7 @@ final class override_functions_test extends \advanced_testcase {
 
         $this->expectException(\moodle_exception::class);
         if ($error) {
-            $this->expectExceptionMessage(get_string($error, 'local_activityoverrides', $changes['idnumber'] ?? 'cutoffdate'));
+            $this->expectExceptionMessage(get_string($error, 'local_modoverrides', $changes['idnumber'] ?? 'cutoffdate'));
         }
         $this->call(create_overrides::class, [$override]);
     }
@@ -389,7 +389,7 @@ final class override_functions_test extends \advanced_testcase {
             $this->call(update_overrides::class, [$override]);
             $this->fail('There is no override to update');
         } catch (\moodle_exception $e) {
-            $this->assertStringContainsString(get_string('overridenotfound', 'local_activityoverrides'), $e->getMessage());
+            $this->assertStringContainsString(get_string('overridenotfound', 'local_modoverrides'), $e->getMessage());
         }
 
         $this->call(create_overrides::class, [$override]);
@@ -397,7 +397,7 @@ final class override_functions_test extends \advanced_testcase {
             $this->call(create_overrides::class, [$override]);
             $this->fail('The override already exists');
         } catch (\moodle_exception $e) {
-            $message = get_string('overridemultiplerecordsexist', 'local_activityoverrides');
+            $message = get_string('overridemultiplerecordsexist', 'local_modoverrides');
             $this->assertStringContainsString($message, $e->getMessage());
         }
 
@@ -540,11 +540,11 @@ final class override_functions_test extends \advanced_testcase {
         return [
             'Deadline before available' => [['available' => 2 * DAYSECS, 'deadline' => DAYSECS], 'closebeforeopen', 'lesson'],
             'Only the lesson values' => [['deadline' => 0], 'nooverridedata', 'lesson'],
-            'Negative time limit' => [['timelimit' => -1], 'invalidtimelimit', 'local_activityoverrides'],
-            'Too many attempts' => [['maxattempts' => 11], 'wsinvalidvalue', 'local_activityoverrides'],
-            'Review not yes or no' => [['review' => 2], 'wsinvalidvalue', 'local_activityoverrides'],
-            'Retake not yes or no' => [['retake' => -1], 'wsinvalidvalue', 'local_activityoverrides'],
-            'Password too long' => [['password' => str_repeat('a', 33)], 'wsinvalidvalue', 'local_activityoverrides'],
+            'Negative time limit' => [['timelimit' => -1], 'invalidtimelimit', 'local_modoverrides'],
+            'Too many attempts' => [['maxattempts' => 11], 'wsinvalidvalue', 'local_modoverrides'],
+            'Review not yes or no' => [['review' => 2], 'wsinvalidvalue', 'local_modoverrides'],
+            'Retake not yes or no' => [['retake' => -1], 'wsinvalidvalue', 'local_modoverrides'],
+            'Password too long' => [['password' => str_repeat('a', 33)], 'wsinvalidvalue', 'local_modoverrides'],
         ];
     }
 
@@ -739,7 +739,7 @@ final class override_functions_test extends \advanced_testcase {
         }
 
         $this->expectException(\moodle_exception::class);
-        $this->expectExceptionMessage(get_string('nooverridedata', 'local_activityoverrides'));
+        $this->expectExceptionMessage(get_string('nooverridedata', 'local_modoverrides'));
         $this->call(update_overrides::class, [
             $target + ['cmid' => $forum->cmid, 'settings' => self::settings(['cutoffdate' => 'inherit'])],
         ]);
@@ -822,7 +822,7 @@ final class override_functions_test extends \advanced_testcase {
         $page = $this->getDataGenerator()->create_module('page', ['course' => $this->course->id]);
 
         $this->expectException(\moodle_exception::class);
-        $this->expectExceptionMessage(get_string('wsmodulenotsupported', 'local_activityoverrides', 'page'));
+        $this->expectExceptionMessage(get_string('wsmodulenotsupported', 'local_modoverrides', 'page'));
         $this->call(create_overrides::class, [[
             'courseid' => $this->course->id,
             'cmid' => $page->cmid,
@@ -877,7 +877,7 @@ final class override_functions_test extends \advanced_testcase {
 
         $this->assertCount(1, $this->call(create_overrides::class, [$override + ['groupid' => $othergroup->id]]));
         $this->expectException(\moodle_exception::class);
-        $this->expectExceptionMessage(get_string('overrideinvalidgroup', 'local_activityoverrides'));
+        $this->expectExceptionMessage(get_string('overrideinvalidgroup', 'local_modoverrides'));
         $this->call(create_overrides::class, [$override + ['groupid' => $this->group->id]]);
     }
 }

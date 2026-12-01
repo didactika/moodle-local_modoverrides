@@ -16,7 +16,7 @@
 
 declare(strict_types=1);
 
-namespace local_activityoverrides\local\override_handler;
+namespace local_modoverrides\local\override_handler;
 
 use mod_quiz\local\override_cache;
 use mod_quiz\local\override_manager;
@@ -26,7 +26,7 @@ use stdClass;
 /**
  * Handles the core overrides of a quiz, through the quiz override manager.
  *
- * @package    local_activityoverrides
+ * @package    local_modoverrides
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

@@ -14,22 +14,22 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace local_activityoverrides\local;
+namespace local_modoverrides\local;
 
-use local_activityoverrides\task\check_events;
-use local_activityoverrides\task\repair_events;
+use local_modoverrides\task\check_events;
+use local_modoverrides\task\repair_events;
 
 /**
  * Tests for the calendar events of the override due dates.
  *
- * @package    local_activityoverrides
+ * @package    local_modoverrides
  * @category   test
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \local_activityoverrides\local\calendar
- * @covers     \local_activityoverrides\observer
- * @covers     \local_activityoverrides\task\check_events
- * @covers     \local_activityoverrides\task\repair_events
+ * @covers     \local_modoverrides\local\calendar
+ * @covers     \local_modoverrides\observer
+ * @covers     \local_modoverrides\task\check_events
+ * @covers     \local_modoverrides\task\repair_events
  */
 final class calendar_test extends \advanced_testcase {
     /** @var int Fixed current time. */

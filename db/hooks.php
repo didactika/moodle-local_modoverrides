@@ -17,7 +17,7 @@
 /**
  * Hook callbacks.
  *
- * @package    local_activityoverrides
+ * @package    local_modoverrides
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -27,18 +27,18 @@ defined('MOODLE_INTERNAL') || die();
 $callbacks = [
     [
         'hook' => \core_group\hook\after_group_membership_added::class,
-        'callback' => [\local_activityoverrides\local\hook_callbacks::class, 'after_group_membership_added'],
+        'callback' => [\local_modoverrides\local\hook_callbacks::class, 'after_group_membership_added'],
     ],
     [
         'hook' => \core_group\hook\after_group_membership_removed::class,
-        'callback' => [\local_activityoverrides\local\hook_callbacks::class, 'after_group_membership_removed'],
+        'callback' => [\local_modoverrides\local\hook_callbacks::class, 'after_group_membership_removed'],
     ],
     [
         'hook' => \core_group\hook\after_group_deleted::class,
-        'callback' => [\local_activityoverrides\local\hook_callbacks::class, 'after_group_deleted'],
+        'callback' => [\local_modoverrides\local\hook_callbacks::class, 'after_group_deleted'],
     ],
     [
         'hook' => \core\hook\output\before_http_headers::class,
-        'callback' => [\local_activityoverrides\local\hook_callbacks::class, 'before_http_headers'],
+        'callback' => [\local_modoverrides\local\hook_callbacks::class, 'before_http_headers'],
     ],
 ];

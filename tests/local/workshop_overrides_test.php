@@ -14,19 +14,19 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace local_activityoverrides\local;
+namespace local_modoverrides\local;
 
 /**
  * Tests the overrides applied to a real workshop.
  *
- * @package    local_activityoverrides
+ * @package    local_modoverrides
  * @category   test
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers \local_activityoverrides\local\adapter\workshop
- * @covers \local_activityoverrides\local\access_sync
- * @covers \local_activityoverrides\local\calendar
- * @covers \local_activityoverrides\observer
+ * @covers \local_modoverrides\local\adapter\workshop
+ * @covers \local_modoverrides\local\access_sync
+ * @covers \local_modoverrides\local\calendar
+ * @covers \local_modoverrides\observer
  */
 final class workshop_overrides_test extends \advanced_testcase {
     /** @var int Current time, frozen in the clock. The workshop compares its dates with time(). */
@@ -165,13 +165,13 @@ final class workshop_overrides_test extends \advanced_testcase {
         groups_add_member($group->id, $this->other->id);
         $this->get_manager()->save_override(['userid' => $this->student->id, 'submissionend' => $this->now + DAYSECS]);
         $this->get_manager()->save_override(['groupid' => $group->id, 'submissionend' => $this->now + 2 * DAYSECS]);
-        $this->assertEmpty(\core\task\manager::get_adhoc_tasks(\local_activityoverrides\task\repair_events::class));
+        $this->assertEmpty(\core\task\manager::get_adhoc_tasks(\local_modoverrides\task\repair_events::class));
 
         $cm = get_coursemodule_from_id('workshop', $this->workshop->cmid);
         workshop_refresh_events(0, $DB->get_record('workshop', ['id' => $this->workshop->id]), $cm);
         $this->assertTrue(calendar::needs_repair((int) $this->workshop->cmid));
 
-        $this->runAdhocTasks(\local_activityoverrides\task\repair_events::class);
+        $this->runAdhocTasks(\local_modoverrides\task\repair_events::class);
 
         $this->assertFalse(calendar::needs_repair((int) $this->workshop->cmid));
         $params = ['modulename' => 'workshop', 'instance' => $this->workshop->id, 'eventtype' => 'closesubmission'];
@@ -218,8 +218,8 @@ final class workshop_overrides_test extends \advanced_testcase {
         $record = $DB->get_record('workshop', ['id' => $this->workshop->id]);
 
         $record->phaseswitchassessment = 0;
-        $this->assertSame(get_string('workshopphasewarning', 'local_activityoverrides'), $adapter->get_form_warning($record));
+        $this->assertSame(get_string('workshopphasewarning', 'local_modoverrides'), $adapter->get_form_warning($record));
         $record->phaseswitchassessment = 1;
-        $this->assertSame(get_string('workshopphaseswitchwarning', 'local_activityoverrides'), $adapter->get_form_warning($record));
+        $this->assertSame(get_string('workshopphaseswitchwarning', 'local_modoverrides'), $adapter->get_form_warning($record));
     }
 }

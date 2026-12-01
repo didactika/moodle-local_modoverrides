@@ -16,20 +16,20 @@
 
 declare(strict_types=1);
 
-namespace local_activityoverrides\local;
+namespace local_modoverrides\local;
 
-use local_activityoverrides\event\group_override_created;
-use local_activityoverrides\event\user_override_created;
-use local_activityoverrides\event\user_override_deleted;
-use local_activityoverrides\event\user_override_updated;
+use local_modoverrides\event\group_override_created;
+use local_modoverrides\event\user_override_created;
+use local_modoverrides\event\user_override_deleted;
+use local_modoverrides\event\user_override_updated;
 
 /**
  * Tests for the override manager.
  *
- * @package    local_activityoverrides
+ * @package    local_modoverrides
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers \local_activityoverrides\local\override_manager
+ * @covers \local_modoverrides\local\override_manager
  */
 final class override_manager_test extends \advanced_testcase {
     /** @var int Fixed current time. */

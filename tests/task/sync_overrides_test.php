@@ -16,18 +16,18 @@
 
 declare(strict_types=1);
 
-namespace local_activityoverrides\task;
+namespace local_modoverrides\task;
 
-use local_activityoverrides\local\override_manager;
-use local_activityoverrides\local\roles;
+use local_modoverrides\local\override_manager;
+use local_modoverrides\local\roles;
 
 /**
  * Tests for the scheduled task.
  *
- * @package    local_activityoverrides
+ * @package    local_modoverrides
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers \local_activityoverrides\task\sync_overrides
+ * @covers \local_modoverrides\task\sync_overrides
  */
 final class sync_overrides_test extends \advanced_testcase {
     /** @var int Fixed current time. */
@@ -73,12 +73,12 @@ final class sync_overrides_test extends \advanced_testcase {
         );
         $this->assertFalse(user_has_role_assignment($student->id, roles::get_extended_roleid(), $context->id));
 
-        set_config(sync_overrides::LAST_SYNC_CONFIG, self::NOW, 'local_activityoverrides');
+        set_config(sync_overrides::LAST_SYNC_CONFIG, self::NOW, 'local_modoverrides');
         $clock->bump(MINSECS);
         (new sync_overrides())->execute();
 
         $this->assertTrue(user_has_role_assignment($student->id, roles::get_extended_roleid(), $context->id));
-        $this->assertEquals(self::NOW + MINSECS, get_config('local_activityoverrides', sync_overrides::LAST_SYNC_CONFIG));
+        $this->assertEquals(self::NOW + MINSECS, get_config('local_modoverrides', sync_overrides::LAST_SYNC_CONFIG));
     }
 
     /**
@@ -98,7 +98,7 @@ final class sync_overrides_test extends \advanced_testcase {
         (new override_manager(get_fast_modinfo($course)->get_cm($forum->cmid)))->save_override(
             ['userid' => $student->id, 'cutoffdate' => self::NOW + MINSECS]
         );
-        set_config(sync_overrides::LAST_SYNC_CONFIG, self::NOW, 'local_activityoverrides');
+        set_config(sync_overrides::LAST_SYNC_CONFIG, self::NOW, 'local_modoverrides');
 
         $clock->bump(MINSECS);
         (new sync_overrides())->execute();

@@ -16,9 +16,9 @@
 
 declare(strict_types=1);
 
-namespace local_activityoverrides\local;
+namespace local_modoverrides\local;
 
-use local_activityoverrides\local\adapter\base;
+use local_modoverrides\local\adapter\base;
 
 /**
  * The activity modules the plugin supports, each with its adapter.
@@ -26,7 +26,7 @@ use local_activityoverrides\local\adapter\base;
  * Supporting another module means adding its adapter here, and to db/events.php if it needs an extra event to apply
  * the overrides on time.
  *
- * @package    local_activityoverrides
+ * @package    local_modoverrides
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -85,7 +85,7 @@ class adapters {
         }
         throw new \moodle_exception(
             'activitynotsupported',
-            'local_activityoverrides',
+            'local_modoverrides',
             new \moodle_url('/course/view.php', ['id' => $cm->course])
         );
     }

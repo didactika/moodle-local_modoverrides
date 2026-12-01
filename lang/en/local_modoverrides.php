@@ -15,9 +15,9 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Strings for component 'local_activityoverrides', language 'en'.
+ * Strings for component 'local_modoverrides', language 'en'.
  *
- * @package    local_activityoverrides
+ * @package    local_modoverrides
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -27,8 +27,6 @@ defined('MOODLE_INTERNAL') || die();
 $string['activitydate:opened'] = 'Opened:';
 $string['activitydate:opens'] = 'Opens:';
 $string['activitynotsupported'] = 'This activity does not support overrides.';
-$string['activityoverrides:manageoverrides'] = 'Manage activity overrides';
-$string['activityoverrides:viewoverrides'] = 'View activity overrides';
 $string['addnewgroupoverride'] = 'Add group override';
 $string['addnewuseroverride'] = 'Add user override';
 $string['allowpostingfrom'] = 'Allow posting from';
@@ -50,6 +48,8 @@ $string['groupsnone'] = 'There are no groups you can access.';
 $string['inactiveoverridehelp'] = '* This user can not take part in this activity or is not affected by overrides, so the override has no effect.';
 $string['invalidoverrideid'] = 'Invalid override id';
 $string['invalidtimelimit'] = 'The time limit can not be negative.';
+$string['modoverrides:manageoverrides'] = 'Manage activity overrides';
+$string['modoverrides:viewoverrides'] = 'View activity overrides';
 $string['nocutoffdate'] = 'No cut-off date';
 $string['nodate'] = 'No date';
 $string['noduedate'] = 'No due date';
@@ -76,11 +76,11 @@ $string['overrideuser'] = 'Override user';
 $string['pluginname'] = 'Activity overrides';
 $string['privacy:metadata:core_calendar'] = 'Users with an override get their own calendar events with their dates.';
 $string['privacy:metadata:core_role'] = 'Users with an override get a role assigned in the activity, managed by this plugin, while they can act outside the activity dates.';
-$string['privacy:metadata:local_activityoverrides'] = 'The activity dates overridden for a user.';
-$string['privacy:metadata:local_activityoverrides:userid'] = 'The id of the user the override applies to.';
-$string['privacy:metadata:local_activityoverrides_date'] = 'The dates set by an override.';
-$string['privacy:metadata:local_activityoverrides_date:name'] = 'The date that is overridden, such as the cut-off date.';
-$string['privacy:metadata:local_activityoverrides_date:value'] = 'The date of the user.';
+$string['privacy:metadata:local_modoverrides'] = 'The activity dates overridden for a user.';
+$string['privacy:metadata:local_modoverrides:userid'] = 'The id of the user the override applies to.';
+$string['privacy:metadata:local_modoverrides_date'] = 'The dates set by an override.';
+$string['privacy:metadata:local_modoverrides_date:name'] = 'The date that is overridden, such as the cut-off date.';
+$string['privacy:metadata:local_modoverrides_date:value'] = 'The date of the user.';
 $string['reverttodefaults'] = 'Revert to activity defaults';
 $string['save'] = 'Save';
 $string['saveoverrideandstay'] = 'Save and enter another override';

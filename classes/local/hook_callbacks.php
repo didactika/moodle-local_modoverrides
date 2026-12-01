@@ -16,7 +16,7 @@
 
 declare(strict_types=1);
 
-namespace local_activityoverrides\local;
+namespace local_modoverrides\local;
 
 use cm_info;
 use core\hook\output\before_http_headers;
@@ -27,7 +27,7 @@ use core_group\hook\after_group_membership_removed;
 /**
  * Hook callbacks that keep the overrides applied when groups change, and show students their own dates.
  *
- * @package    local_activityoverrides
+ * @package    local_modoverrides
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -150,7 +150,7 @@ class hook_callbacks {
     private static function check_current_user(\cm_info $cm): ?array {
         global $USER;
 
-        $cache = \cache::make_from_params(\cache_store::MODE_REQUEST, 'local_activityoverrides', 'currentuser');
+        $cache = \cache::make_from_params(\cache_store::MODE_REQUEST, 'local_modoverrides', 'currentuser');
         $key = $USER->id . '_' . $cm->id;
         $checked = $cache->get($key);
         if ($checked === false) {
@@ -173,7 +173,7 @@ class hook_callbacks {
      * @param \Throwable $e The error.
      */
     private static function report_error(\Throwable $e): void {
-        debugging('local_activityoverrides: ' . $e->getMessage(), DEBUG_DEVELOPER, $e->getTrace());
+        debugging('local_modoverrides: ' . $e->getMessage(), DEBUG_DEVELOPER, $e->getTrace());
     }
 
     /**

@@ -16,7 +16,7 @@
 
 declare(strict_types=1);
 
-namespace local_activityoverrides\local\adapter;
+namespace local_modoverrides\local\adapter;
 
 use cm_info;
 use lang_string;
@@ -31,7 +31,7 @@ use stdClass;
  * by the teacher, or automatically after the submissions deadline if the workshop is set to, and once it changes nobody
  * can submit, whatever their dates.
  *
- * @package    local_activityoverrides
+ * @package    local_modoverrides
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -69,7 +69,7 @@ class workshop extends base {
                 'label' => new lang_string($name, 'mod_workshop'),
                 'help' => null,
                 'field' => $name,
-                'none' => new lang_string('nodate', 'local_activityoverrides'),
+                'none' => new lang_string('nodate', 'local_modoverrides'),
             ];
         }
         return $settings;
@@ -195,8 +195,8 @@ class workshop extends base {
     #[\Override]
     public function get_form_warning(stdClass $instance): ?string {
         if (!empty($instance->phaseswitchassessment)) {
-            return get_string('workshopphaseswitchwarning', 'local_activityoverrides');
+            return get_string('workshopphaseswitchwarning', 'local_modoverrides');
         }
-        return get_string('workshopphasewarning', 'local_activityoverrides');
+        return get_string('workshopphasewarning', 'local_modoverrides');
     }
 }

@@ -16,16 +16,16 @@
 
 declare(strict_types=1);
 
-namespace local_activityoverrides\external;
+namespace local_modoverrides\external;
 
 use core_external\external_function_parameters;
 use core_external\external_multiple_structure;
-use local_activityoverrides\local\override_handler\base;
+use local_modoverrides\local\override_handler\base;
 
 /**
  * Deletes user or group overrides in forums, workshops, quizzes, assignments and lessons.
  *
- * @package    local_activityoverrides
+ * @package    local_modoverrides
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

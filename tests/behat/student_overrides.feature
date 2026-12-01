@@ -1,4 +1,4 @@
-@local @local_activityoverrides
+@local @local_modoverrides
 Feature: Students with an override use their own dates
   In order to post or submit after the activity dates
   As a student with an override
@@ -21,7 +21,7 @@ Feature: Students with an override use their own dates
     And the following "activities" exist:
       | activity | name       | course | idnumber | duedate       | cutoffdate    |
       | forum    | Test forum | C1     | forum1   | ##yesterday## | ##yesterday## |
-    And the following "local_activityoverrides > overrides" exist:
+    And the following "local_modoverrides > overrides" exist:
       | activity | user     | duedate      | cutoffdate   |
       | forum1   | student1 | ##+2 days##  | ##+3 days##  |
 
@@ -53,7 +53,7 @@ Feature: Students with an override use their own dates
     Given the following "activities" exist:
       | activity | name          | course | idnumber  | submissionstart | submissionend |
       | workshop | Test workshop | C1     | workshop1 | ##-3 days##     | ##yesterday## |
-    And the following "local_activityoverrides > overrides" exist:
+    And the following "local_modoverrides > overrides" exist:
       | activity  | user     | submissionend |
       | workshop1 | student1 | ##+3 days##   |
     And I am on the "Test workshop" "workshop activity" page logged in as "teacher"

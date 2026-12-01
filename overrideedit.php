@@ -17,14 +17,14 @@
 /**
  * Adds or edits an activity override, the same as the quiz override page.
  *
- * @package    local_activityoverrides
+ * @package    local_modoverrides
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-use local_activityoverrides\form\edit_override_form;
-use local_activityoverrides\local\adapters;
-use local_activityoverrides\local\override_manager;
+use local_modoverrides\form\edit_override_form;
+use local_modoverrides\local\adapters;
+use local_modoverrides\local\override_manager;
 
 require_once(__DIR__ . '/../../config.php');
 
@@ -40,7 +40,7 @@ if ($overrideid) {
 }
 [$course, $cm] = get_course_and_cm_from_cmid($cmid);
 
-$url = new moodle_url('/local/activityoverrides/overrideedit.php');
+$url = new moodle_url('/local/modoverrides/overrideedit.php');
 if ($action) {
     $url->param('action', $action);
 }
@@ -60,7 +60,7 @@ $context = $manager->context;
 $manager->require_manage_capability();
 
 if ($override && !$manager->can_view_override($override)) {
-    throw new moodle_exception('invalidoverrideid', 'local_activityoverrides');
+    throw new moodle_exception('invalidoverrideid', 'local_modoverrides');
 }
 if ($override) {
     override_manager::add_dates([$override->id => $override], $manager->get_setting_names());
@@ -84,7 +84,7 @@ if ($action === 'duplicate') {
 $groupmode = !empty($data->groupid) || ($action === 'addgroup' && empty($overrideid));
 
 $listparams = ['cmid' => $cm->id, 'mode' => $groupmode ? 'group' : 'user'];
-$overridelisturl = new moodle_url('/local/activityoverrides/overrides.php', $listparams);
+$overridelisturl = new moodle_url('/local/modoverrides/overrides.php', $listparams);
 
 $mform = new edit_override_form($url, $manager, $groupmode, $override);
 $mform->set_data($data);
@@ -113,7 +113,7 @@ if ($mform->is_cancelled()) {
     redirect($url);
 }
 
-$pagetitle = get_string('editoverride', 'local_activityoverrides');
+$pagetitle = get_string('editoverride', 'local_modoverrides');
 $PAGE->navbar->add($pagetitle);
 $PAGE->set_pagelayout('admin');
 $PAGE->add_body_class('limitedwidth');

@@ -17,15 +17,15 @@
 /**
  * Lists the overrides of an activity, the same as the quiz overrides page.
  *
- * @package    local_activityoverrides
+ * @package    local_modoverrides
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-use local_activityoverrides\local\access_sync;
-use local_activityoverrides\local\adapters;
-use local_activityoverrides\local\override_manager;
-use local_activityoverrides\output\overrides_actions;
+use local_modoverrides\local\access_sync;
+use local_modoverrides\local\adapters;
+use local_modoverrides\local\override_manager;
+use local_modoverrides\output\overrides_actions;
 
 require_once(__DIR__ . '/../../config.php');
 
@@ -39,7 +39,7 @@ adapters::require_supported($cm, 'overrides.php', array_filter(['cmid' => $cm->i
 $manager = new override_manager($cm);
 $context = $manager->context;
 $manager->require_read_capability();
-$canedit = has_capability('local/activityoverrides:manageoverrides', $context);
+$canedit = has_capability('local/modoverrides:manageoverrides', $context);
 
 $showallgroups = groups_get_activity_groupmode($cm) == NOGROUPS || has_capability('moodle/site:accessallgroups', $context);
 $groups = $showallgroups ? groups_get_all_groups($cm->course) : groups_get_activity_allowed_groups($cm);
@@ -50,8 +50,8 @@ if ($mode !== 'user' && $mode !== 'group') {
 }
 $groupmode = $mode === 'group';
 
-$url = new moodle_url('/local/activityoverrides/overrides.php', ['cmid' => $cm->id, 'mode' => $mode]);
-$title = get_string('overridesforactivity', 'local_activityoverrides', format_string($cm->name, true, ['context' => $context]));
+$url = new moodle_url('/local/modoverrides/overrides.php', ['cmid' => $cm->id, 'mode' => $mode]);
+$title = get_string('overridesforactivity', 'local_modoverrides', format_string($cm->name, true, ['context' => $context]));
 $PAGE->set_url($url);
 $PAGE->set_pagelayout('admin');
 $PAGE->add_body_class('limitedwidth');
@@ -72,7 +72,7 @@ if ($groupmode) {
         $params['cmid'] = $cm->id;
         $overrides = $DB->get_records_sql(
             "SELECT o.*, g.name
-               FROM {local_activityoverrides} o
+               FROM {local_modoverrides} o
                JOIN {groups} g ON o.groupid = g.id
               WHERE o.cmid = :cmid AND g.id $insql
            ORDER BY g.name",
@@ -108,7 +108,7 @@ if ($groupmode) {
 
     $overrides = $DB->get_records_sql(
         "SELECT o.*, {$userfieldssql->selects}
-           FROM {local_activityoverrides} o
+           FROM {local_modoverrides} o
            JOIN {user} u ON o.userid = u.id
                 {$userfieldssql->joins}
           WHERE o.cmid = :cmid
@@ -122,7 +122,7 @@ $table = new html_table();
 $table->head = $headers;
 $table->colclasses = $colclasses;
 $table->headspan = array_fill(0, count($headers), 1);
-$table->head[] = get_string('overrides', 'local_activityoverrides');
+$table->head[] = get_string('overrides', 'local_modoverrides');
 $table->colclasses[] = 'colsetting';
 $table->colclasses[] = 'colvalue';
 $table->headspan[] = 2;
@@ -134,8 +134,8 @@ if ($canedit) {
 
 $userurl = new moodle_url('/user/view.php', ['course' => $course->id]);
 $groupurl = new moodle_url('/group/overview.php', ['id' => $course->id]);
-$overrideediturl = new moodle_url('/local/activityoverrides/overrideedit.php');
-$overridedeleteurl = new moodle_url('/local/activityoverrides/overridedelete.php');
+$overrideediturl = new moodle_url('/local/modoverrides/overrideedit.php');
+$overridedeleteurl = new moodle_url('/local/modoverrides/overridedelete.php');
 $hasinactive = false;
 $settings = $manager->adapter->get_settings();
 override_manager::add_dates($overrides, array_keys($settings));
@@ -225,7 +225,7 @@ $warningmessage = '';
 if ($canedit) {
     if ($groupmode) {
         if (empty($groups)) {
-            $warningmessage = get_string('groupsnone', 'local_activityoverrides');
+            $warningmessage = get_string('groupsnone', 'local_modoverrides');
             $addenabled = false;
         }
     } else {
@@ -237,7 +237,7 @@ if ($canedit) {
             $users = (new \core_availability\info_module($cm))->filter_user_list($users);
         }
         if (empty($users)) {
-            $warningmessage = get_string($showallgroups || $groups ? 'usersnone' : 'groupsnone', 'local_activityoverrides');
+            $warningmessage = get_string($showallgroups || $groups ? 'usersnone' : 'groupsnone', 'local_modoverrides');
             $addenabled = false;
         }
     }
@@ -245,17 +245,17 @@ if ($canedit) {
 
 echo $OUTPUT->header();
 echo $OUTPUT->render(new overrides_actions($cm->id, $mode, $canedit, $addenabled));
-echo $OUTPUT->heading(get_string($groupmode ? 'groupoverrides' : 'useroverrides', 'local_activityoverrides'));
+echo $OUTPUT->heading(get_string($groupmode ? 'groupoverrides' : 'useroverrides', 'local_modoverrides'));
 
-echo html_writer::start_div('', ['id' => 'activityoverrides']);
+echo html_writer::start_div('', ['id' => 'modoverrides']);
 if (count($table->data)) {
     echo html_writer::table($table);
 } else {
     $nonestring = $groupmode ? 'overridesnoneforgroups' : 'overridesnoneforusers';
-    echo $OUTPUT->notification(get_string($nonestring, 'local_activityoverrides'), 'info', false);
+    echo $OUTPUT->notification(get_string($nonestring, 'local_modoverrides'), 'info', false);
 }
 if ($hasinactive) {
-    echo $OUTPUT->notification(get_string('inactiveoverridehelp', 'local_activityoverrides'), 'info', false);
+    echo $OUTPUT->notification(get_string('inactiveoverridehelp', 'local_modoverrides'), 'info', false);
 }
 if ($warningmessage) {
     echo $OUTPUT->notification($warningmessage, 'error');

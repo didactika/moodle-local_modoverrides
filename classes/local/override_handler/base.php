@@ -16,12 +16,12 @@
 
 declare(strict_types=1);
 
-namespace local_activityoverrides\local\override_handler;
+namespace local_modoverrides\local\override_handler;
 
 use cm_info;
 use context_module;
 use invalid_parameter_exception;
-use local_activityoverrides\local\adapters;
+use local_modoverrides\local\adapters;
 use stdClass;
 
 /**
@@ -30,7 +30,7 @@ use stdClass;
  * Each activity type keeps its overrides in its own table: the ones of this plugin for the supported modules, and the
  * core ones for quizzes, assignments and lessons. An override is found by its user or group, as there is at most one for each.
  *
- * @package    local_activityoverrides
+ * @package    local_modoverrides
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -176,7 +176,7 @@ abstract class base {
         $this->check_target($userid, $groupid, true);
         $settings = array_filter($this->clean_settings($settings), fn($value): bool => $value !== null);
         if ($this->get_override($userid, $groupid)) {
-            throw new invalid_parameter_exception(get_string('overridemultiplerecordsexist', 'local_activityoverrides'));
+            throw new invalid_parameter_exception(get_string('overridemultiplerecordsexist', 'local_modoverrides'));
         }
         return $this->save(null, $userid, $groupid, $settings);
     }
@@ -232,7 +232,7 @@ abstract class base {
     private function get_existing(?int $userid, ?int $groupid): stdClass {
         $existing = $this->get_override($userid, $groupid);
         if (!$existing) {
-            throw new invalid_parameter_exception(get_string('overridenotfound', 'local_activityoverrides'));
+            throw new invalid_parameter_exception(get_string('overridenotfound', 'local_modoverrides'));
         }
         return $existing;
     }
@@ -247,17 +247,17 @@ abstract class base {
      */
     private function check_target(?int $userid, ?int $groupid, bool $isnew): void {
         if (empty($userid) && empty($groupid)) {
-            throw new invalid_parameter_exception(get_string('overridemustsetuserorgroup', 'local_activityoverrides'));
+            throw new invalid_parameter_exception(get_string('overridemustsetuserorgroup', 'local_modoverrides'));
         }
         if (!empty($userid) && !empty($groupid)) {
-            throw new invalid_parameter_exception(get_string('overridecannotsetbothgroupanduser', 'local_activityoverrides'));
+            throw new invalid_parameter_exception(get_string('overridecannotsetbothgroupanduser', 'local_modoverrides'));
         }
 
         $course = $this->cm->get_course();
         if (!empty($groupid)) {
             $group = groups_get_group($groupid);
             if (empty($group) || $group->courseid != $course->id || !groups_group_visible($groupid, $course, $this->cm)) {
-                throw new invalid_parameter_exception(get_string('overrideinvalidgroup', 'local_activityoverrides'));
+                throw new invalid_parameter_exception(get_string('overrideinvalidgroup', 'local_modoverrides'));
             }
             return;
         }
@@ -266,7 +266,7 @@ abstract class base {
             || ($isnew && !is_enrolled($this->context, $userid))
             || !groups_user_groups_visible($course, $userid, $this->cm)
         ) {
-            throw new invalid_parameter_exception(get_string('overrideinvaliduser', 'local_activityoverrides'));
+            throw new invalid_parameter_exception(get_string('overrideinvaliduser', 'local_modoverrides'));
         }
     }
 
@@ -283,7 +283,7 @@ abstract class base {
         $clean = [];
         foreach ($settings as $name => $value) {
             if (!isset($types[$name])) {
-                throw new invalid_parameter_exception(get_string('wsinvalidsetting', 'local_activityoverrides', $name));
+                throw new invalid_parameter_exception(get_string('wsinvalidsetting', 'local_modoverrides', $name));
             }
             if ($value === self::INHERIT) {
                 $clean[$name] = null;

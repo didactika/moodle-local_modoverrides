@@ -17,7 +17,7 @@
 /**
  * Backup of the activity overrides.
  *
- * @package    local_activityoverrides
+ * @package    local_modoverrides
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -25,11 +25,11 @@
 /**
  * Adds the overrides of an activity, with their dates, to the module backup.
  *
- * @package    local_activityoverrides
+ * @package    local_modoverrides
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class backup_local_activityoverrides_plugin extends backup_local_plugin {
+class backup_local_modoverrides_plugin extends backup_local_plugin {
     /**
      * Defines the structure at module level.
      *
@@ -38,7 +38,7 @@ class backup_local_activityoverrides_plugin extends backup_local_plugin {
     protected function define_module_plugin_structure() {
         $plugin = $this->get_plugin_element();
 
-        if (!\local_activityoverrides\local\adapters::is_supported($this->task->get_modulename())) {
+        if (!\local_modoverrides\local\adapters::is_supported($this->task->get_modulename())) {
             return $plugin;
         }
 
@@ -56,14 +56,14 @@ class backup_local_activityoverrides_plugin extends backup_local_plugin {
 
         // User overrides are user data, group overrides are always included.
         if ($this->get_setting_value('userinfo')) {
-            $override->set_source_table('local_activityoverrides', ['cmid' => backup::VAR_MODID]);
+            $override->set_source_table('local_modoverrides', ['cmid' => backup::VAR_MODID]);
         } else {
             $override->set_source_sql(
-                'SELECT * FROM {local_activityoverrides} WHERE cmid = ? AND groupid IS NOT NULL',
+                'SELECT * FROM {local_modoverrides} WHERE cmid = ? AND groupid IS NOT NULL',
                 [backup::VAR_MODID]
             );
         }
-        $date->set_source_table('local_activityoverrides_date', ['overrideid' => backup::VAR_PARENTID]);
+        $date->set_source_table('local_modoverrides_date', ['overrideid' => backup::VAR_PARENTID]);
 
         $override->annotate_ids('user', 'userid');
         $override->annotate_ids('group', 'groupid');

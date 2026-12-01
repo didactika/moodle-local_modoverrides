@@ -14,9 +14,9 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace local_activityoverrides\form;
+namespace local_modoverrides\form;
 
-use local_activityoverrides\local\override_manager;
+use local_modoverrides\local\override_manager;
 use moodle_exception;
 use moodle_url;
 use moodleform;
@@ -29,7 +29,7 @@ require_once($CFG->libdir . '/formslib.php');
 /**
  * Form to edit an activity override, the same as the quiz one.
  *
- * @package    local_activityoverrides
+ * @package    local_modoverrides
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -71,7 +71,7 @@ class edit_override_form extends moodleform {
     protected function definition() {
         $mform = $this->_form;
 
-        $mform->addElement('header', 'override', get_string('override', 'local_activityoverrides'));
+        $mform->addElement('header', 'override', get_string('override', 'local_modoverrides'));
 
         if ($this->groupmode) {
             $this->add_group_selector();
@@ -92,14 +92,14 @@ class edit_override_form extends moodleform {
             }
         }
 
-        $mform->addElement('submit', 'resetbutton', get_string('reverttodefaults', 'local_activityoverrides'));
+        $mform->addElement('submit', 'resetbutton', get_string('reverttodefaults', 'local_modoverrides'));
 
         $buttonarray = [];
-        $buttonarray[] = $mform->createElement('submit', 'submitbutton', get_string('save', 'local_activityoverrides'));
+        $buttonarray[] = $mform->createElement('submit', 'submitbutton', get_string('save', 'local_modoverrides'));
         $buttonarray[] = $mform->createElement(
             'submit',
             'againbutton',
-            get_string('saveoverrideandstay', 'local_activityoverrides')
+            get_string('saveoverrideandstay', 'local_modoverrides')
         );
         $buttonarray[] = $mform->createElement('cancel');
         $mform->addGroup($buttonarray, 'buttonbar', '', [' '], false);
@@ -126,7 +126,7 @@ class edit_override_form extends moodleform {
 
         if ($this->groupid) {
             $groupchoices = [$this->groupid => format_string(groups_get_group_name($this->groupid), true, ['context' => $context])];
-            $mform->addElement('select', 'groupid', get_string('overridegroup', 'local_activityoverrides'), $groupchoices);
+            $mform->addElement('select', 'groupid', get_string('overridegroup', 'local_modoverrides'), $groupchoices);
             $mform->freeze('groupid');
             return;
         }
@@ -139,11 +139,11 @@ class edit_override_form extends moodleform {
             }
         }
         if (empty($groupchoices)) {
-            $link = new moodle_url('/local/activityoverrides/overrides.php', ['cmid' => $cm->id]);
-            throw new moodle_exception('groupsnone', 'local_activityoverrides', $link);
+            $link = new moodle_url('/local/modoverrides/overrides.php', ['cmid' => $cm->id]);
+            throw new moodle_exception('groupsnone', 'local_modoverrides', $link);
         }
 
-        $mform->addElement('select', 'groupid', get_string('overridegroup', 'local_activityoverrides'), $groupchoices);
+        $mform->addElement('select', 'groupid', get_string('overridegroup', 'local_modoverrides'), $groupchoices);
         $mform->addRule('groupid', get_string('required'), 'required', null, 'client');
     }
 
@@ -163,7 +163,7 @@ class edit_override_form extends moodleform {
             $user = $DB->get_record('user', ['id' => $this->userid]);
             profile_load_custom_fields($user);
             $userchoices = [$this->userid => self::display_user_name($user, $extrauserfields)];
-            $mform->addElement('select', 'userid', get_string('overrideuser', 'local_activityoverrides'), $userchoices);
+            $mform->addElement('select', 'userid', get_string('overrideuser', 'local_modoverrides'), $userchoices);
             $mform->freeze('userid');
             return;
         }
@@ -172,8 +172,8 @@ class edit_override_form extends moodleform {
         $groupids = $this->can_access_all_groups() ? 0 : array_keys(groups_get_activity_allowed_groups($cm));
         if ($groupids === []) {
             // An empty list would mean no group filter, so a teacher without groups would see every user.
-            $link = new moodle_url('/local/activityoverrides/overrides.php', ['cmid' => $cm->id, 'mode' => 'user']);
-            throw new moodle_exception('groupsnone', 'local_activityoverrides', $link);
+            $link = new moodle_url('/local/modoverrides/overrides.php', ['cmid' => $cm->id, 'mode' => 'user']);
+            throw new moodle_exception('groupsnone', 'local_modoverrides', $link);
         }
         $enrolledjoin = get_enrolled_with_capabilities_join(
             $context,
@@ -191,7 +191,7 @@ class edit_override_form extends moodleform {
                   FROM {user} u
                   $enrolledjoin->joins
                   $userfieldsql->joins
-             LEFT JOIN {local_activityoverrides} existingoverride
+             LEFT JOIN {local_modoverrides} existingoverride
                        ON existingoverride.userid = u.id AND existingoverride.cmid = :cmid
                  WHERE existingoverride.id IS NULL
                    AND $enrolledjoin->wheres
@@ -202,8 +202,8 @@ class edit_override_form extends moodleform {
         $info = new \core_availability\info_module($cm);
         $users = $info->filter_user_list($users);
         if (empty($users)) {
-            $link = new moodle_url('/local/activityoverrides/overrides.php', ['cmid' => $cm->id, 'mode' => 'user']);
-            throw new moodle_exception('usersnone', 'local_activityoverrides', $link);
+            $link = new moodle_url('/local/modoverrides/overrides.php', ['cmid' => $cm->id, 'mode' => 'user']);
+            throw new moodle_exception('usersnone', 'local_modoverrides', $link);
         }
 
         $userchoices = [];
@@ -211,7 +211,7 @@ class edit_override_form extends moodleform {
             $userchoices[$id] = self::display_user_name($user, $extrauserfields);
         }
 
-        $mform->addElement('searchableselector', 'userid', get_string('overrideuser', 'local_activityoverrides'), $userchoices);
+        $mform->addElement('searchableselector', 'userid', get_string('overrideuser', 'local_modoverrides'), $userchoices);
         $mform->addRule('userid', get_string('required'), 'required', null, 'client');
     }
 

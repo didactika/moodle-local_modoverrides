@@ -15,9 +15,9 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Upgrade steps for local_activityoverrides.
+ * Upgrade steps for local_modoverrides.
  *
- * @package    local_activityoverrides
+ * @package    local_modoverrides
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -28,9 +28,9 @@
  * @param int $oldversion The version we are upgrading from.
  * @return bool
  */
-function xmldb_local_activityoverrides_upgrade($oldversion) {
+function xmldb_local_modoverrides_upgrade($oldversion) {
     // The role gets the capabilities of the supported modules again, in case a module was added.
-    \local_activityoverrides\local\roles::create();
+    \local_modoverrides\local\roles::create();
 
     return true;
 }

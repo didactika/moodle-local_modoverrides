@@ -16,12 +16,12 @@
 
 declare(strict_types=1);
 
-namespace local_activityoverrides\task;
+namespace local_modoverrides\task;
 
 use core\clock;
 use core\di;
-use local_activityoverrides\local\access_sync;
-use local_activityoverrides\local\adapters;
+use local_modoverrides\local\access_sync;
+use local_modoverrides\local\adapters;
 
 /**
  * Applies the overrides of the activities whose dates have been reached since the last sync.
@@ -29,7 +29,7 @@ use local_activityoverrides\local\adapters;
  * The task keeps its own sync time instead of the task last run time, because Moodle stores the last run time when the
  * task ends, so dates reached while it runs would be missed.
  *
- * @package    local_activityoverrides
+ * @package    local_modoverrides
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -39,12 +39,12 @@ class sync_overrides extends \core\task\scheduled_task {
 
     #[\Override]
     public function get_name() {
-        return get_string('tasksyncoverrides', 'local_activityoverrides');
+        return get_string('tasksyncoverrides', 'local_modoverrides');
     }
 
     #[\Override]
     public function execute() {
-        $from = (int) get_config('local_activityoverrides', self::LAST_SYNC_CONFIG);
+        $from = (int) get_config('local_modoverrides', self::LAST_SYNC_CONFIG);
         $to = di::get(clock::class)->time();
 
         foreach ($this->get_cmids_to_sync($from, $to) as $cmid) {
@@ -52,7 +52,7 @@ class sync_overrides extends \core\task\scheduled_task {
         }
 
         // Only saved once every activity is synced, so a failed run is covered by the next one.
-        set_config(self::LAST_SYNC_CONFIG, $to, 'local_activityoverrides');
+        set_config(self::LAST_SYNC_CONFIG, $to, 'local_modoverrides');
     }
 
     /**
@@ -69,8 +69,8 @@ class sync_overrides extends \core\task\scheduled_task {
         global $DB;
 
         $sql = "SELECT DISTINCT o.cmid
-                  FROM {local_activityoverrides} o
-                  JOIN {local_activityoverrides_date} d ON d.overrideid = o.id
+                  FROM {local_modoverrides} o
+                  JOIN {local_modoverrides_date} d ON d.overrideid = o.id
                  WHERE d.value >= :from AND d.value <= :to";
         $cmids = $DB->get_fieldset_sql($sql, ['from' => $from, 'to' => $to]);
 
@@ -82,7 +82,7 @@ class sync_overrides extends \core\task\scheduled_task {
                 $params += ["from$i" => $from, "to$i" => $to];
             }
             $sql = "SELECT DISTINCT o.cmid
-                      FROM {local_activityoverrides} o
+                      FROM {local_modoverrides} o
                       JOIN {course_modules} cm ON cm.id = o.cmid
                       JOIN {modules} m ON m.id = cm.module AND m.name = :modname
                       JOIN {{$modname}} i ON i.id = cm.instance

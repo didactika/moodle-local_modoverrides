@@ -17,14 +17,14 @@
 /**
  * Deletes an activity override, the same as the quiz override page.
  *
- * @package    local_activityoverrides
+ * @package    local_modoverrides
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-use local_activityoverrides\form\edit_override_form;
-use local_activityoverrides\local\adapters;
-use local_activityoverrides\local\override_manager;
+use local_modoverrides\form\edit_override_form;
+use local_modoverrides\local\adapters;
+use local_modoverrides\local\override_manager;
 
 require_once(__DIR__ . '/../../config.php');
 
@@ -41,13 +41,13 @@ $manager = new override_manager($cm);
 $context = $manager->context;
 $manager->require_manage_capability();
 if (!$manager->can_view_override($override)) {
-    throw new moodle_exception('invalidoverrideid', 'local_activityoverrides');
+    throw new moodle_exception('invalidoverrideid', 'local_modoverrides');
 }
 
-$url = new moodle_url('/local/activityoverrides/overridedelete.php', ['id' => $override->id]);
+$url = new moodle_url('/local/modoverrides/overridedelete.php', ['id' => $override->id]);
 $confirmurl = new moodle_url($url, ['confirm' => 1]);
 $cancelurl = new moodle_url(
-    '/local/activityoverrides/overrides.php',
+    '/local/modoverrides/overrides.php',
     ['cmid' => $cm->id, 'mode' => empty($override->userid) ? 'group' : 'user']
 );
 
@@ -57,7 +57,7 @@ if ($confirm) {
     redirect($cancelurl);
 }
 
-$title = get_string('deletecheck', null, get_string('override', 'local_activityoverrides'));
+$title = get_string('deletecheck', null, get_string('override', 'local_modoverrides'));
 $PAGE->set_url($url);
 $PAGE->set_secondary_active_tab('mod_' . $cm->modname . '_useroverrides');
 $PAGE->set_pagelayout('admin');
@@ -75,12 +75,12 @@ echo $OUTPUT->header();
 
 if ($override->groupid) {
     $groupname = format_string(groups_get_group_name($override->groupid), true, ['context' => $context]);
-    $confirmstr = get_string('overridedeletegroupsure', 'local_activityoverrides', $groupname);
+    $confirmstr = get_string('overridedeletegroupsure', 'local_modoverrides', $groupname);
 } else {
     $user = $DB->get_record('user', ['id' => $override->userid]);
     profile_load_custom_fields($user);
     $username = edit_override_form::display_user_name($user, \core_user\fields::get_identity_fields($context));
-    $confirmstr = get_string('overridedeleteusersure', 'local_activityoverrides', $username);
+    $confirmstr = get_string('overridedeleteusersure', 'local_modoverrides', $username);
 }
 
 echo $OUTPUT->confirm($confirmstr, $confirmurl, $cancelurl);

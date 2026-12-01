@@ -16,16 +16,16 @@
 
 declare(strict_types=1);
 
-namespace local_activityoverrides\local;
+namespace local_modoverrides\local;
 
 /**
  * Tests for the group hooks and the course module observers.
  *
- * @package    local_activityoverrides
+ * @package    local_modoverrides
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers \local_activityoverrides\local\hook_callbacks
- * @covers \local_activityoverrides\observer
+ * @covers \local_modoverrides\local\hook_callbacks
+ * @covers \local_modoverrides\observer
  */
 final class hook_callbacks_test extends \advanced_testcase {
     /** @var int Fixed current time. */
@@ -387,7 +387,7 @@ final class hook_callbacks_test extends \advanced_testcase {
         $header = $PAGE->activityheader->export_for_template($OUTPUT);
         $format = get_string('strftimedaydatetime', 'core_langconfig');
         $this->assertNull($header['completion']);
-        $this->assertStringContainsString(get_string('activitydate:opens', 'local_activityoverrides'), $header['description']);
+        $this->assertStringContainsString(get_string('activitydate:opens', 'local_modoverrides'), $header['description']);
         $this->assertStringContainsString(userdate(self::NOW + HOURSECS, $format), $header['description']);
         $this->assertStringContainsString(userdate(self::NOW + 2 * DAYSECS, $format), $header['description']);
         $this->assertStringNotContainsString(userdate(self::NOW + DAYSECS, $format), $header['description']);
@@ -455,7 +455,7 @@ final class hook_callbacks_test extends \advanced_testcase {
         $format = get_string('strftimedaydatetime', 'core_langconfig');
         $this->assertEmpty(\core\activity_dates::get_dates_for_module($cm, (int) $student->id));
         $this->assertStringContainsString(adapter\forum::DATES_CLASS, $cm->afterlink);
-        $this->assertStringContainsString(get_string('activitydate:opened', 'local_activityoverrides'), $cm->afterlink);
+        $this->assertStringContainsString(get_string('activitydate:opened', 'local_modoverrides'), $cm->afterlink);
         $this->assertStringContainsString(userdate(self::NOW - HOURSECS, $format), $cm->afterlink);
         $this->assertStringContainsString(userdate(self::NOW + 2 * DAYSECS, $format), $cm->afterlink);
     }

@@ -16,15 +16,15 @@
 
 declare(strict_types=1);
 
-namespace local_activityoverrides\local;
+namespace local_modoverrides\local;
 
 /**
  * Tests for the role created by the plugin.
  *
- * @package    local_activityoverrides
+ * @package    local_modoverrides
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \local_activityoverrides\local\roles
+ * @covers     \local_modoverrides\local\roles
  */
 final class roles_test extends \advanced_testcase {
     /**

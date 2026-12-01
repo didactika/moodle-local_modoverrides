@@ -17,7 +17,7 @@
 /**
  * Post installation procedure.
  *
- * @package    local_activityoverrides
+ * @package    local_modoverrides
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -27,7 +27,7 @@
  *
  * @return bool
  */
-function xmldb_local_activityoverrides_install(): bool {
-    \local_activityoverrides\local\roles::create();
+function xmldb_local_modoverrides_install(): bool {
+    \local_modoverrides\local\roles::create();
     return true;
 }

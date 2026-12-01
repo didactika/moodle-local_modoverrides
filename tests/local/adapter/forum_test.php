@@ -14,16 +14,16 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace local_activityoverrides\local\adapter;
+namespace local_modoverrides\local\adapter;
 
 /**
  * Tests for the forum adapter.
  *
- * @package    local_activityoverrides
+ * @package    local_modoverrides
  * @category   test
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers \local_activityoverrides\local\adapter\forum
+ * @covers \local_modoverrides\local\adapter\forum
  */
 final class forum_test extends \basic_testcase {
     /**

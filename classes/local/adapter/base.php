@@ -16,7 +16,7 @@
 
 declare(strict_types=1);
 
-namespace local_activityoverrides\local\adapter;
+namespace local_modoverrides\local\adapter;
 
 use cm_info;
 use lang_string;
@@ -32,7 +32,7 @@ use stdClass;
  * An override only extends: the module dates still block everyone, and the plugin gives the bypass capability, through
  * its own role in the module context, to the users whose own dates allow them to act when the module ones do not.
  *
- * @package    local_activityoverrides
+ * @package    local_modoverrides
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -112,7 +112,7 @@ abstract class base {
      * Returns whether the module dates block the user now and their own dates allow them, so they need the bypass.
      *
      * @param stdClass $instance The module record.
-     * @param array $window The dates of the user, see {@see \local_activityoverrides\local\window::resolve()}.
+     * @param array $window The dates of the user, see {@see \local_modoverrides\local\window::resolve()}.
      * @param int $now The current time.
      * @return bool
      */

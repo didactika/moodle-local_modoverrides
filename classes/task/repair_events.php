@@ -16,9 +16,9 @@
 
 declare(strict_types=1);
 
-namespace local_activityoverrides\task;
+namespace local_modoverrides\task;
 
-use local_activityoverrides\local\calendar;
+use local_modoverrides\local\calendar;
 
 /**
  * Repairs the override events of an activity after its module changed its own events.
@@ -27,7 +27,7 @@ use local_activityoverrides\local\calendar;
  * after a restore. It runs later, and not when the change happens, because the module is still going through its own
  * events and would find them changed under it. The events are only created again if they are not right.
  *
- * @package    local_activityoverrides
+ * @package    local_modoverrides
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

@@ -16,7 +16,7 @@
 
 declare(strict_types=1);
 
-namespace local_activityoverrides\privacy;
+namespace local_modoverrides\privacy;
 
 use context;
 use context_module;
@@ -27,15 +27,15 @@ use core_privacy\local\request\contextlist;
 use core_privacy\local\request\transform;
 use core_privacy\local\request\userlist;
 use core_privacy\local\request\writer;
-use local_activityoverrides\local\access_sync;
-use local_activityoverrides\local\adapters;
-use local_activityoverrides\local\calendar;
-use local_activityoverrides\local\override_manager;
+use local_modoverrides\local\access_sync;
+use local_modoverrides\local\adapters;
+use local_modoverrides\local\calendar;
+use local_modoverrides\local\override_manager;
 
 /**
  * Privacy provider.
  *
- * @package    local_activityoverrides
+ * @package    local_modoverrides
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -45,13 +45,13 @@ class provider implements
     \core_privacy\local\request\plugin\provider {
     #[\Override]
     public static function get_metadata(collection $collection): collection {
-        $collection->add_database_table('local_activityoverrides', [
-            'userid' => 'privacy:metadata:local_activityoverrides:userid',
-        ], 'privacy:metadata:local_activityoverrides');
-        $collection->add_database_table('local_activityoverrides_date', [
-            'name' => 'privacy:metadata:local_activityoverrides_date:name',
-            'value' => 'privacy:metadata:local_activityoverrides_date:value',
-        ], 'privacy:metadata:local_activityoverrides_date');
+        $collection->add_database_table('local_modoverrides', [
+            'userid' => 'privacy:metadata:local_modoverrides:userid',
+        ], 'privacy:metadata:local_modoverrides');
+        $collection->add_database_table('local_modoverrides_date', [
+            'name' => 'privacy:metadata:local_modoverrides_date:name',
+            'value' => 'privacy:metadata:local_modoverrides_date:value',
+        ], 'privacy:metadata:local_modoverrides_date');
         $collection->add_subsystem_link('core_role', [], 'privacy:metadata:core_role');
         $collection->add_subsystem_link('core_calendar', [], 'privacy:metadata:core_calendar');
 
@@ -61,7 +61,7 @@ class provider implements
     #[\Override]
     public static function get_contexts_for_userid(int $userid): contextlist {
         $sql = "SELECT ctx.id
-                  FROM {local_activityoverrides} o
+                  FROM {local_modoverrides} o
                   JOIN {context} ctx ON ctx.instanceid = o.cmid AND ctx.contextlevel = :contextlevel
                  WHERE o.userid = :userid";
 
@@ -79,7 +79,7 @@ class provider implements
         }
 
         $sql = "SELECT userid
-                  FROM {local_activityoverrides}
+                  FROM {local_modoverrides}
                  WHERE cmid = :cmid AND userid IS NOT NULL";
         $userlist->add_from_sql('userid', $sql, ['cmid' => $context->instanceid]);
     }
@@ -107,7 +107,7 @@ class provider implements
                     $data[$name] = $override->$name ? transform::datetime($override->$name) : (string) $setting['none'];
                 }
             }
-            writer::with_context($context)->export_data([get_string('pluginname', 'local_activityoverrides')], (object) $data);
+            writer::with_context($context)->export_data([get_string('pluginname', 'local_modoverrides')], (object) $data);
         }
     }
 
