@@ -384,13 +384,15 @@ final class hook_callbacks_test extends \advanced_testcase {
 
         $this->open_page_as($student, (int) $forum->cmid, 'mod-forum-view');
 
+        // Moodle 5.3 shows the activity dates in the page header, not in the activity information.
         $header = $PAGE->activityheader->export_for_template($OUTPUT);
+        $extras = implode('', $PAGE->get_header_extras());
         $format = get_string('strftimedaydatetime', 'core_langconfig');
-        $this->assertNull($header['completion']);
-        $this->assertStringContainsString(get_string('activitydate:opens', 'local_modoverrides'), $header['description']);
-        $this->assertStringContainsString(userdate(self::NOW + HOURSECS, $format), $header['description']);
-        $this->assertStringContainsString(userdate(self::NOW + 2 * DAYSECS, $format), $header['description']);
-        $this->assertStringNotContainsString(userdate(self::NOW + DAYSECS, $format), $header['description']);
+        $this->assertFalse($header['activitydates']['hasdates']);
+        $this->assertStringContainsString(get_string('activitydate:opens', 'local_modoverrides'), $extras);
+        $this->assertStringContainsString(userdate(self::NOW + HOURSECS, $format), $extras);
+        $this->assertStringContainsString(userdate(self::NOW + 2 * DAYSECS, $format), $extras);
+        $this->assertStringNotContainsString(userdate(self::NOW + DAYSECS, $format), $extras);
         $this->assertStringContainsString('Forum description', $header['description']);
         $this->assertStringNotContainsString(adapter\forum::HIDE_NOTICE_CLASS, $PAGE->bodyclasses);
     }
