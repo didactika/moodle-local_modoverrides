@@ -18,7 +18,7 @@ declare(strict_types=1);
 
 namespace local_modoverrides\local\override_handler;
 
-use mod_quiz\local\override_cache;
+use mod_quiz\local\quiz_overrides_cache_manager;
 use mod_quiz\local\override_manager;
 use mod_quiz\quiz_settings;
 use stdClass;
@@ -104,7 +104,13 @@ class quiz extends base {
 
     #[\Override]
     public function purge_cache(?int $userid, ?int $groupid): void {
-        (new override_cache((int) $this->cm->instance))->clear_for($userid, $groupid);
+        // Moodle 5.3 caches the overrides of each user, so a group override is cleared for every member.
+        $quizid = (int) $this->cm->instance;
+        if ($groupid) {
+            quiz_overrides_cache_manager::purge_for_group($quizid, $groupid);
+        } else if ($userid) {
+            quiz_overrides_cache_manager::purge_for_user($quizid, $userid);
+        }
     }
 
     #[\Override]
