@@ -124,7 +124,7 @@ final class hook_callbacks_test extends \advanced_testcase {
     public function test_forum_deleted(): void {
         global $DB;
 
-        course_delete_module($this->forum->cmid);
+        \core_courseformat\formatactions::cm($this->course->id)->delete((int) $this->forum->cmid);
 
         $this->assertFalse($DB->record_exists(override_manager::TABLE, ['cmid' => $this->forum->cmid]));
     }
