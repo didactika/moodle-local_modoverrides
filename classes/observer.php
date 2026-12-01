@@ -28,6 +28,7 @@ use local_activityoverrides\local\access_sync;
 use local_activityoverrides\local\adapters;
 use local_activityoverrides\local\calendar;
 use local_activityoverrides\local\override_manager;
+use local_activityoverrides\task\repair_events;
 
 /**
  * Event observers.
@@ -47,6 +48,32 @@ class observer {
         if (adapters::is_supported($event->other['modulename'])) {
             access_sync::sync_cm((int) $event->objectid);
             calendar::update_events((int) $event->objectid, true);
+        }
+    }
+
+    /**
+     * Queues the repair of the override events when a supported module changes its own events outside the plugin.
+     *
+     * The modules find their events by activity only, so when they create them again, such as when the events of the
+     * modules are refreshed after a restore, they also update or delete the override events. Saving the activity and
+     * resetting the course are repaired straight away by their own observers. The changes made by the plugin itself are
+     * ignored, or the repair would trigger itself.
+     *
+     * @param \core\event\base $event A calendar event created, updated or deleted.
+     */
+    public static function calendar_event_changed(\core\event\base $event): void {
+        global $DB;
+
+        if (calendar::is_updating()) {
+            return;
+        }
+        $record = $event->get_record_snapshot('event', $event->objectid);
+        if (!$record || empty($record->modulename) || empty($record->instance) || !adapters::is_supported($record->modulename)) {
+            return;
+        }
+        $cm = get_coursemodule_from_instance($record->modulename, $record->instance);
+        if ($cm && $DB->record_exists(override_manager::TABLE, ['cmid' => $cm->id])) {
+            repair_events::queue((int) $cm->id);
         }
     }
 

@@ -100,7 +100,8 @@ class assign extends base {
             $effective[$key] = $value ?? $instance->$key;
         }
 
-        $errors = $this->validate($override, $effective, $instance);
+        $extensionduedate = $this->get_extension_duedate($userid, $groupid, (int) $instance->id);
+        $errors = $this->validate($override, $effective, $extensionduedate);
         if (!empty($errors)) {
             throw new invalid_parameter_exception(implode(',', $errors));
         }
@@ -140,14 +141,39 @@ class assign extends base {
     }
 
     /**
+     * Returns the latest extension granted to the user, or to any member of the group, as assign_override_form does.
+     *
+     * @param int|null $userid The user of the override.
+     * @param int|null $groupid The group of the override.
+     * @param int $assignid The assignment id.
+     * @return int The extension due date, or 0 if there is none.
+     */
+    private function get_extension_duedate(?int $userid, ?int $groupid, int $assignid): int {
+        global $DB;
+
+        $userids = $groupid ? $DB->get_fieldset('groups_members', 'userid', ['groupid' => $groupid]) : [$userid];
+        if (empty($userids)) {
+            return 0;
+        }
+
+        [$insql, $params] = $DB->get_in_or_equal($userids, SQL_PARAMS_NAMED);
+        $params['assignment'] = $assignid;
+        $sql = "SELECT MAX(extensionduedate)
+                  FROM {assign_user_flags}
+                 WHERE assignment = :assignment AND userid $insql";
+
+        return (int) $DB->get_field_sql($sql, $params);
+    }
+
+    /**
      * Validates an override the same as assign_override_form.
      *
      * @param stdClass $override The override, with null where it does not override a setting.
      * @param array $effective The values of the settings for the user or group, indexed by setting name.
-     * @param stdClass $instance The assignment instance.
+     * @param int $extensionduedate The latest extension of the user or the group members, 0 if none.
      * @return string[] The errors.
      */
-    private function validate(stdClass $override, array $effective, stdClass $instance): array {
+    private function validate(stdClass $override, array $effective, int $extensionduedate): array {
         $errors = [];
 
         $changed = false;
@@ -170,10 +196,10 @@ class assign extends base {
         if (!empty($cutoff) && !empty($due) && $cutoff < $due) {
             $errors['cutoffdate'] = get_string('cutoffdatevalidation', 'assign');
         }
-        if (!empty($instance->extensionduedate) && !empty($due) && $instance->extensionduedate < $due) {
+        if (!empty($extensionduedate) && !empty($due) && $extensionduedate < $due) {
             $errors['duedate'] = get_string('extensionnotafterduedate', 'assign');
         }
-        if (!empty($instance->extensionduedate) && !empty($from) && $instance->extensionduedate < $from) {
+        if (!empty($extensionduedate) && !empty($from) && $extensionduedate < $from) {
             $errors['allowsubmissionsfromdate'] = get_string('extensionnotafterfromdate', 'assign');
         }
 
@@ -183,6 +209,30 @@ class assign extends base {
         }
 
         return $errors;
+    }
+
+    #[\Override]
+    public function get_all_overrides(): array {
+        global $DB;
+        return array_values($DB->get_records('assign_overrides', ['assignid' => $this->cm->instance], 'id'));
+    }
+
+    #[\Override]
+    public function get_defaults(): array {
+        global $DB;
+
+        $assign = $DB->get_record('assign', ['id' => $this->cm->instance], '*', MUST_EXIST);
+        $defaults = [];
+        foreach (array_keys($this->get_settings()) as $name) {
+            $defaults[$name] = $assign->$name;
+        }
+        return $defaults;
+    }
+
+    #[\Override]
+    public function purge_cache(?int $userid, ?int $groupid): void {
+        $key = $groupid ? "{$this->cm->instance}_g_{$groupid}" : "{$this->cm->instance}_u_{$userid}";
+        \cache::make('mod_assign', 'overrides')->delete($key);
     }
 
     #[\Override]

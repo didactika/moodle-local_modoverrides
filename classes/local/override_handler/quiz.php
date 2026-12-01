@@ -18,6 +18,7 @@ declare(strict_types=1);
 
 namespace local_activityoverrides\local\override_handler;
 
+use mod_quiz\local\override_cache;
 use mod_quiz\local\override_manager;
 use mod_quiz\quiz_settings;
 use stdClass;
@@ -77,6 +78,33 @@ class quiz extends base {
             $data['id'] = $existing->id;
         }
         return $this->get_manager()->save_override($data);
+    }
+
+    #[\Override]
+    public function get_all_overrides(): array {
+        return array_values($this->get_manager()->get_all_overrides());
+    }
+
+    #[\Override]
+    public function get_defaults(): array {
+        global $DB;
+
+        $quiz = $DB->get_record('quiz', ['id' => $this->cm->instance], '*', MUST_EXIST);
+        $defaults = [];
+        foreach (array_keys(self::SETTINGS) as $name) {
+            $defaults[$name] = $quiz->$name;
+        }
+        return $defaults;
+    }
+
+    #[\Override]
+    public function get_view_capabilities(): array {
+        return ['mod/quiz:viewoverrides', 'mod/quiz:manageoverrides'];
+    }
+
+    #[\Override]
+    public function purge_cache(?int $userid, ?int $groupid): void {
+        (new override_cache((int) $this->cm->instance))->clear_for($userid, $groupid);
     }
 
     #[\Override]

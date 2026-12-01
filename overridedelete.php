@@ -23,6 +23,7 @@
  */
 
 use local_activityoverrides\form\edit_override_form;
+use local_activityoverrides\local\adapters;
 use local_activityoverrides\local\override_manager;
 
 require_once(__DIR__ . '/../../config.php');
@@ -34,6 +35,7 @@ $override = $DB->get_record(override_manager::TABLE, ['id' => $overrideid], '*',
 [$course, $cm] = get_course_and_cm_from_cmid($override->cmid);
 
 require_login($course, false, $cm);
+adapters::require_supported($cm, 'overrides.php', ['cmid' => $cm->id]);
 
 $manager = new override_manager($cm);
 $context = $manager->context;

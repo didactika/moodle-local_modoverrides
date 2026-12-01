@@ -156,6 +156,39 @@ final class workshop_overrides_test extends \advanced_testcase {
     }
 
     /**
+     * Tests the override events are repaired when the workshop creates its events again outside its form, such as after
+     * a restore (QA-08). The workshop reuses any event of the activity for its own dates, and deletes the rest.
+     */
+    public function test_calendar_events_refreshed(): void {
+        global $DB;
+        $group = $this->getDataGenerator()->create_group(['courseid' => $this->course->id]);
+        groups_add_member($group->id, $this->other->id);
+        $this->get_manager()->save_override(['userid' => $this->student->id, 'submissionend' => $this->now + DAYSECS]);
+        $this->get_manager()->save_override(['groupid' => $group->id, 'submissionend' => $this->now + 2 * DAYSECS]);
+        $this->assertEmpty(\core\task\manager::get_adhoc_tasks(\local_activityoverrides\task\repair_events::class));
+
+        $cm = get_coursemodule_from_id('workshop', $this->workshop->cmid);
+        workshop_refresh_events(0, $DB->get_record('workshop', ['id' => $this->workshop->id]), $cm);
+        $this->assertTrue(calendar::needs_repair((int) $this->workshop->cmid));
+
+        $this->runAdhocTasks(\local_activityoverrides\task\repair_events::class);
+
+        $this->assertFalse(calendar::needs_repair((int) $this->workshop->cmid));
+        $params = ['modulename' => 'workshop', 'instance' => $this->workshop->id, 'eventtype' => 'closesubmission'];
+        $events = $DB->get_records('event', $params, 'id');
+        $this->assertCount(3, $events);
+        $workshopevents = array_filter($events, fn($event): bool => $event->priority === null);
+        $this->assertCount(1, $workshopevents);
+        $this->assertEquals($this->now - DAYSECS, current($workshopevents)->timestart);
+        $this->assertEquals($this->course->id, current($workshopevents)->courseid);
+        $this->assertEquals(0, current($workshopevents)->groupid);
+        $userevent = current(array_filter($events, fn($event): bool => $event->userid == $this->student->id));
+        $this->assertEquals($this->now + DAYSECS, $userevent->timestart);
+        $groupevent = current(array_filter($events, fn($event): bool => $event->groupid == $group->id));
+        $this->assertEquals($this->now + 2 * DAYSECS, $groupevent->timestart);
+    }
+
+    /**
      * Tests the course page and the activity header show the dates of the student, from the custom data.
      */
     public function test_own_dates_in_course_page(): void {

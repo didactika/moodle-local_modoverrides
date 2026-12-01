@@ -23,6 +23,7 @@
  */
 
 use local_activityoverrides\local\access_sync;
+use local_activityoverrides\local\adapters;
 use local_activityoverrides\local\override_manager;
 use local_activityoverrides\output\overrides_actions;
 
@@ -33,6 +34,7 @@ $mode = optional_param('mode', '', PARAM_ALPHA);
 
 [$course, $cm] = get_course_and_cm_from_cmid($cmid);
 require_login($course, false, $cm);
+adapters::require_supported($cm, 'overrides.php', array_filter(['cmid' => $cm->id, 'mode' => $mode]));
 
 $manager = new override_manager($cm);
 $context = $manager->context;

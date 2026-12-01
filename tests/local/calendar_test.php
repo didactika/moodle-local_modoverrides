@@ -16,6 +16,9 @@
 
 namespace local_activityoverrides\local;
 
+use local_activityoverrides\task\check_events;
+use local_activityoverrides\task\repair_events;
+
 /**
  * Tests for the calendar events of the override due dates.
  *
@@ -24,6 +27,9 @@ namespace local_activityoverrides\local;
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \local_activityoverrides\local\calendar
+ * @covers     \local_activityoverrides\observer
+ * @covers     \local_activityoverrides\task\check_events
+ * @covers     \local_activityoverrides\task\repair_events
  */
 final class calendar_test extends \advanced_testcase {
     /** @var int Fixed current time. */
@@ -43,6 +49,7 @@ final class calendar_test extends \advanced_testcase {
         global $CFG;
         parent::setUp();
         require_once($CFG->dirroot . '/course/modlib.php');
+        require_once($CFG->dirroot . '/mod/forum/lib.php');
         $this->resetAfterTest();
         $this->mock_clock_with_frozen(self::NOW);
         $this->setAdminUser();
@@ -187,6 +194,55 @@ final class calendar_test extends \advanced_testcase {
         foreach ([$student, $member] as $user) {
             $this->assertSame([self::NOW + DAYSECS + $timeshift], $this->get_due_dates($user));
         }
+    }
+
+    /**
+     * Tests the override events are repaired when the forum creates its events again outside its form, such as after a
+     * restore, and the plugin does not react to its own changes (QA-08).
+     *
+     * The forum gets a due date after the override, so the only due event it finds by activity is the override one.
+     */
+    public function test_forum_events_refreshed(): void {
+        global $DB;
+        $this->forum = $this->getDataGenerator()->create_module('forum', ['course' => $this->course->id]);
+        $this->manager = new override_manager(get_fast_modinfo($this->course)->get_cm($this->forum->cmid));
+        $student = $this->getDataGenerator()->create_and_enrol($this->course, 'student');
+        $other = $this->getDataGenerator()->create_and_enrol($this->course, 'student');
+        $this->manager->save_override(['userid' => $student->id, 'duedate' => self::NOW + 2 * DAYSECS]);
+        $this->assertEmpty(\core\task\manager::get_adhoc_tasks(repair_events::class));
+
+        $DB->set_field('forum', 'duedate', self::NOW + DAYSECS, ['id' => $this->forum->id]);
+        $cm = get_coursemodule_from_id('forum', $this->forum->cmid);
+        forum_refresh_events(0, $DB->get_record('forum', ['id' => $this->forum->id]), $cm);
+        $this->resetDebugging();
+        $this->assertTrue(calendar::needs_repair((int) $this->forum->cmid));
+        $this->assertCount(1, \core\task\manager::get_adhoc_tasks(repair_events::class));
+
+        $this->runAdhocTasks(repair_events::class);
+        $this->resetDebugging();
+
+        $this->assertFalse(calendar::needs_repair((int) $this->forum->cmid));
+        $this->assertSame([self::NOW + 2 * DAYSECS], $this->get_due_dates($student));
+        $this->assertSame([self::NOW + DAYSECS], $this->get_due_dates($other));
+        $this->assertEmpty(\core\task\manager::get_adhoc_tasks(repair_events::class));
+    }
+
+    /**
+     * Tests the scheduled task repairs the override events changed without the calendar API (QA-08).
+     */
+    public function test_check_events_task(): void {
+        global $DB;
+        $student = $this->getDataGenerator()->create_and_enrol($this->course, 'student');
+        $this->manager->save_override(['userid' => $student->id, 'duedate' => self::NOW + 2 * DAYSECS]);
+        $DB->delete_records_select('event', 'modulename = :forum AND priority IS NOT NULL', ['forum' => 'forum']);
+        $this->assertTrue(calendar::needs_repair((int) $this->forum->cmid));
+
+        ob_start();
+        (new check_events())->execute();
+        ob_end_clean();
+
+        $this->assertFalse(calendar::needs_repair((int) $this->forum->cmid));
+        $this->assertSame([self::NOW + 2 * DAYSECS], $this->get_due_dates($student));
     }
 
     /**

@@ -42,6 +42,14 @@ a user act outside them, so they can not be supported without changing core.
 - The activities look up their own events by activity only when they are saved, so they can pick an override event
   (the forum says it "found more than one record" with developer debugging). The plugin then creates the override
   events again and lets the activity update its own ones, so both end up right.
+- Moodle also creates the events of the activities again outside their forms, such as when it refreshes the events of
+  the modules after a restore. The plugin listens to the calendar events of the supported activities: when one of
+  them changes events of an activity with overrides, an ad hoc task (`local_activityoverrides\task\repair_events`) runs
+  on the next cron and repairs them if they are not right. It runs later, not while the activity is still going
+  through its events, and the plugin ignores its own changes. The scheduled task **Check the calendar events of
+  activity overrides** checks every activity with overrides once an hour, for any other way the events can go wrong.
+- The overrides pages of the plugin only open for forums and workshops. A quiz, assignment or lesson is sent to its own
+  overrides page in Moodle, and any other activity gets the error "This activity does not support overrides".
 - When the course is reset, the overrides of its activities are deleted, with their roles and calendar events, like quiz
   and assignment do by default. A local plugin can not add options to the reset form, so they are always deleted.
 - An error in the plugin never stops a user from opening an activity or a teacher from changing groups. It is reported
@@ -73,9 +81,10 @@ a user act outside them, so they can not be supported without changing core.
 
 ## Web services
 
-Three functions create, update and delete user or group overrides, in the activities of this plugin (forum, workshop)
-and in quizzes and assignments, with their own core overrides:
+Four functions get, create, update and delete user or group overrides, in the activities of this plugin (forum,
+workshop) and in quizzes, assignments and lessons, with their own core overrides:
 
+- `local_activityoverrides_get_overrides`
 - `local_activityoverrides_create_overrides`
 - `local_activityoverrides_update_overrides`
 - `local_activityoverrides_delete_overrides`
@@ -83,25 +92,52 @@ and in quizzes and assignments, with their own core overrides:
 Each override is given by `courseid`, the activity by `cmid` or by its `idnumber` in the course, and `userid` or
 `groupid`. Create and update also take `settings`, a list of `name` and `value`:
 
-| Activity   | Settings                                                                  | Capability                                |
-|------------|---------------------------------------------------------------------------|-------------------------------------------|
-| Forum      | `allowpostingfrom`, `duedate`, `cutoffdate`                               | `local/activityoverrides:manageoverrides` |
-| Workshop   | `submissionstart`, `submissionend`, `assessmentstart`, `assessmentend`    | `local/activityoverrides:manageoverrides` |
-| Quiz       | `timeopen`, `timeclose`, `timelimit`, `attempts`, `password`              | `mod/quiz:manageoverrides`                |
-| Assignment | `allowsubmissionsfromdate`, `duedate`, `cutoffdate`, `timelimit`          | `mod/assign:manageoverrides`              |
+| Activity   | Settings                                                                            | Capability                                |
+|------------|-------------------------------------------------------------------------------------|-------------------------------------------|
+| Forum      | `allowpostingfrom`, `duedate`, `cutoffdate`                                         | `local/activityoverrides:manageoverrides` |
+| Workshop   | `submissionstart`, `submissionend`, `assessmentstart`, `assessmentend`              | `local/activityoverrides:manageoverrides` |
+| Quiz       | `timeopen`, `timeclose`, `timelimit`, `attempts`, `password`                        | `mod/quiz:manageoverrides`                |
+| Assignment | `allowsubmissionsfromdate`, `duedate`, `cutoffdate`, `timelimit`                    | `mod/assign:manageoverrides`              |
+| Lesson     | `available`, `deadline`, `timelimit`, `review`, `maxattempts`, `retake`, `password` | `mod/lesson:manageoverrides`              |
 
 Dates are timestamps, and 0 means no date. The assignment time limit can only be given when time limits are enabled.
+In lessons, `review` and `retake` are 0 (no) or 1 (yes), `maxattempts` goes from 0 (unlimited) to 10 as in the form, and
+an empty `password` lets the user or group in without the lesson password.
 
 - The overrides are saved as the override form of each activity does, with the same validation, calendar events and
-  logs. The quiz ones go through the quiz override manager. The assignment has none, so the plugin does the steps of
-  its override page.
+  logs. The quiz ones go through the quiz override manager. The assignment and the lesson have none, so the plugin does
+  the steps of their override pages.
 - As in the forms, a new override must be for an enrolled user or a group of the course, and the current user must be
   able to access that user or group.
-- Update only changes the given settings. A setting given with the activity value is no longer overridden.
-- The overrides of a call are saved together: if one fails, none is saved. The error, `wsoverrideerror`, says which one
-  and why, such as `Error in overrides[1]: ...`, also when the debug info is not shown.
+- Update only changes the given settings. A setting given as `inherit`, or with the activity value, is no longer
+  overridden, and the user or group gets the activity value. In a create, `inherit` is the same as not giving the
+  setting. If an override would be left without any setting, the error is the same as in the form. As `inherit` is
+  checked before the type of the value, a quiz or lesson password can not be `inherit`.
+- The overrides of a call are saved together: if one fails, none is saved, and the override caches of the activities
+  are cleared for every override of the call. Every error, of validation, permissions, course or activity, comes as
+  `wsoverrideerror`, which says which override failed, the code of the original error and its message, such as
+  `Error in overrides[1] (nopermissions): ...`, also when the debug info is not shown.
+- A call can have up to 100 overrides, as they are all saved in one transaction with their roles and calendar events.
+  More must be sent in several calls, or the call fails with `wstoomanyoverrides` and nothing is saved.
 - Each function returns the `cmid`, `modname` and `id` of each override, in the order given. The id is the one of the
   overrides table of the activity.
+
+`local_activityoverrides_get_overrides` takes `courseid`, the activity by `cmid` or `idnumber`, and optionally a
+`userid` or a `groupid` to get only their override. It returns the overrides of the users and groups the current user
+can access, each with its `cmid`, `modname`, `id`, `userid` (0 for a group), `groupid` (0 for a user) and every setting
+that can be overridden in the activity, with the `value` that applies and whether it is `inherited` from the activity.
+It needs the capability to view the overrides (`local/activityoverrides:viewoverrides` or `mod/quiz:viewoverrides`) or
+to manage them. The passwords of the overrides are returned, as `mod_quiz_get_overrides` does, but the activity
+password, when inherited, is only returned to those who can manage the overrides.
+
+## Tests
+
+- PHPUnit: `vendor/bin/phpunit --testsuite local_activityoverrides_testsuite`.
+- Behat: `vendor/bin/behat --tags=@local_activityoverrides`. The scenarios check the overrides tab, the form and the
+  list, the pages of the activities without overrides of the plugin, and that a student with an override sees their
+  own dates and can post or submit after the activity dates, with the forum notice hidden only for them.
+- Overrides can be created in Behat with `the following "local_activityoverrides > overrides" exist`, by `activity`
+  (ID number), `user` (username) or `group` (ID number), and the dates they set.
 
 ## Requirements
 

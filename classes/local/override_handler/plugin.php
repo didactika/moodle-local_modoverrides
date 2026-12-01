@@ -75,6 +75,25 @@ class plugin extends base {
     }
 
     #[\Override]
+    public function get_all_overrides(): array {
+        return array_values($this->get_manager()->get_all_overrides());
+    }
+
+    #[\Override]
+    public function get_defaults(): array {
+        $defaults = [];
+        foreach ($this->get_manager()->get_setting_names() as $name) {
+            $defaults[$name] = $this->get_manager()->get_default($name);
+        }
+        return $defaults;
+    }
+
+    #[\Override]
+    public function get_view_capabilities(): array {
+        return ['local/activityoverrides:viewoverrides', 'local/activityoverrides:manageoverrides'];
+    }
+
+    #[\Override]
     protected function delete_override(stdClass $override): void {
         $this->get_manager()->delete_overrides_by_id([(int) $override->id]);
     }

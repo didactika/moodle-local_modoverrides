@@ -53,4 +53,16 @@ $observers = [
         'eventname' => '\mod_workshop\event\phase_switched',
         'callback' => '\local_activityoverrides\observer::workshop_phase_switched',
     ],
+    [
+        'eventname' => '\core\event\calendar_event_created',
+        'callback' => '\local_activityoverrides\observer::calendar_event_changed',
+    ],
+    [
+        'eventname' => '\core\event\calendar_event_updated',
+        'callback' => '\local_activityoverrides\observer::calendar_event_changed',
+    ],
+    [
+        'eventname' => '\core\event\calendar_event_deleted',
+        'callback' => '\local_activityoverrides\observer::calendar_event_changed',
+    ],
 ];

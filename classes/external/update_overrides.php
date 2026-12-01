@@ -23,7 +23,7 @@ use core_external\external_multiple_structure;
 use local_activityoverrides\local\override_handler\base;
 
 /**
- * Updates user or group overrides in forums, workshops, quizzes and assignments.
+ * Updates user or group overrides in forums, workshops, quizzes, assignments and lessons.
  *
  * Only the given settings change. A setting given with the activity value is no longer overridden.
  *

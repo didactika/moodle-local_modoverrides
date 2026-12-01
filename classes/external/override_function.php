@@ -26,6 +26,7 @@ use core_external\external_value;
 use invalid_parameter_exception;
 use local_activityoverrides\local\override_handler\base;
 use moodle_exception;
+use required_capability_exception;
 
 /**
  * Common parts of the web services that create, update and delete overrides.
@@ -38,6 +39,9 @@ use moodle_exception;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 abstract class override_function extends external_api {
+    /** @var int The most overrides a call can create, update or delete. */
+    public const MAX_OVERRIDES = 100;
+
     /**
      * Returns the structure of an override in the parameters.
      *
@@ -57,7 +61,8 @@ abstract class override_function extends external_api {
                 new external_single_structure([
                     'name' => new external_value(PARAM_ALPHANUMEXT, 'The setting, such as duedate'),
                     'value' => new external_value(PARAM_RAW, 'The value: a timestamp or 0 for no date, a time limit in seconds, ' .
-                        'a number of attempts or a quiz password'),
+                        'a number of attempts, 0 or 1 for a yes or no setting, a password, or ' . base::INHERIT .
+                        ' to stop overriding the setting and use the activity value'),
                 ]),
                 'The settings to override',
             );
@@ -86,6 +91,9 @@ abstract class override_function extends external_api {
     /**
      * Applies an action to each override, saving all of them or none.
      *
+     * Every override is processed in one transaction, with its roles and calendar events, so a call is limited to
+     * {@see MAX_OVERRIDES} overrides: more should be sent in several calls.
+     *
      * @param array $overrides The validated overrides.
      * @param callable $action Called with the handler, the user id, the group id and the settings, returns the override id.
      * @return array The result.
@@ -93,25 +101,36 @@ abstract class override_function extends external_api {
     protected static function process(array $overrides, callable $action): array {
         global $DB;
 
+        if (count($overrides) > self::MAX_OVERRIDES) {
+            throw new moodle_exception('wstoomanyoverrides', 'local_activityoverrides', '', self::MAX_OVERRIDES);
+        }
+
         $transaction = $DB->start_delegated_transaction();
         $results = [];
+        $touched = [];
         try {
             foreach ($overrides as $index => $override) {
                 try {
-                    $handler = self::get_handler($override);
+                    $handler = self::get_handler($override, true);
+                    $userid = $override['userid'] ?: null;
+                    $groupid = $override['groupid'] ?: null;
+                    $touched[] = [$handler, $userid, $groupid];
                     $settings = self::get_settings($override['settings'] ?? []);
-                    $id = $action($handler, $override['userid'] ?: null, $override['groupid'] ?: null, $settings);
-                } catch (invalid_parameter_exception $e) {
-                    // Tell which override failed and why, as several can be given, also when the debug info is not shown.
-                    throw new moodle_exception('wsoverrideerror', 'local_activityoverrides', '', [
-                        'index' => $index,
-                        'error' => $e->debuginfo,
-                    ]);
+                    $id = $action($handler, $userid, $groupid, $settings);
+                } catch (\Throwable $e) {
+                    throw self::get_override_error($index, $e);
                 }
                 $results[] = ['cmid' => $handler->cm->id, 'modname' => $handler->cm->modname, 'id' => $id];
             }
         } catch (\Throwable $e) {
-            $transaction->rollback($e);
+            try {
+                $transaction->rollback($e);
+            } finally {
+                // The override caches of the activities are not rolled back with the database.
+                foreach ($touched as [$handler, $userid, $groupid]) {
+                    $handler->purge_cache($userid, $groupid);
+                }
+            }
         }
         $transaction->allow_commit();
 
@@ -119,12 +138,39 @@ abstract class override_function extends external_api {
     }
 
     /**
-     * Returns the handler of the activity of an override, checking the current user can manage its overrides.
+     * Returns the error of an override that failed, telling which one and why, as several can be given.
      *
-     * @param array $override The override.
+     * The message of the original error is kept, also when the debug info is not shown, with its error code.
+     *
+     * @param int $index The position of the override in the call.
+     * @param \Throwable $e The original error.
+     * @return moodle_exception
+     */
+    private static function get_override_error(int $index, \Throwable $e): moodle_exception {
+        if ($e instanceof invalid_parameter_exception) {
+            // Its message is generic, the reason is in the debug info.
+            $error = $e->debuginfo;
+        } else {
+            $error = $e->getMessage();
+        }
+        $errorcode = $e instanceof moodle_exception ? $e->errorcode : (new \ReflectionClass($e))->getShortName();
+        $debuginfo = $e instanceof moodle_exception ? $e->debuginfo : null;
+
+        return new moodle_exception('wsoverrideerror', 'local_activityoverrides', '', [
+            'index' => $index,
+            'errorcode' => $errorcode,
+            'error' => $error,
+        ], $debuginfo);
+    }
+
+    /**
+     * Returns the handler of the activity of an override, checking the current user can manage or view its overrides.
+     *
+     * @param array $override The override, with courseid, cmid and idnumber.
+     * @param bool $manage Whether the current user must be able to manage the overrides, or only to view them.
      * @return base
      */
-    private static function get_handler(array $override): base {
+    protected static function get_handler(array $override, bool $manage): base {
         $cm = self::get_cm($override['courseid'], $override['cmid'], $override['idnumber']);
         $handler = base::get($cm);
         if (!$handler) {
@@ -132,7 +178,14 @@ abstract class override_function extends external_api {
         }
 
         self::validate_context($handler->context);
-        require_capability($handler->get_capability(), $handler->context);
+        if ($manage) {
+            require_capability($handler->get_capability(), $handler->context);
+        } else {
+            $capabilities = $handler->get_view_capabilities();
+            if (!has_any_capability($capabilities, $handler->context)) {
+                throw new required_capability_exception($handler->context, reset($capabilities), 'nopermissions', '');
+            }
+        }
 
         return $handler;
     }
@@ -145,7 +198,7 @@ abstract class override_function extends external_api {
      * @param string $idnumber The ID number, used if no course module id is given.
      * @return cm_info
      */
-    private static function get_cm(int $courseid, int $cmid, string $idnumber): cm_info {
+    protected static function get_cm(int $courseid, int $cmid, string $idnumber): cm_info {
         global $DB;
 
         if (empty($cmid) === ($idnumber === '')) {

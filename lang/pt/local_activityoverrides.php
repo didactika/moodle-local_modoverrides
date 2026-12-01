@@ -26,6 +26,7 @@ defined('MOODLE_INTERNAL') || die();
 
 $string['activitydate:opened'] = 'Aberto:';
 $string['activitydate:opens'] = 'Abertura:';
+$string['activitynotsupported'] = 'Esta atividade não admite exceções.';
 $string['activityoverrides:manageoverrides'] = 'Gerir exceções de atividade';
 $string['activityoverrides:viewoverrides'] = 'Ver exceções de atividade';
 $string['addnewgroupoverride'] = 'Adicionar exceção de grupo';
@@ -83,6 +84,7 @@ $string['privacy:metadata:local_activityoverrides_date:value'] = 'A data do util
 $string['reverttodefaults'] = 'Repor os valores da atividade';
 $string['save'] = 'Guardar';
 $string['saveoverrideandstay'] = 'Guardar e introduzir outra exceção';
+$string['taskcheckevents'] = 'Verificar os eventos do calendário das exceções de atividade';
 $string['tasksyncoverrides'] = 'Aplicar exceções de atividade';
 $string['useroverrides'] = 'Exceções de utilizador';
 $string['usersnone'] = 'Nenhum utilizador pode participar nesta atividade.';
@@ -91,6 +93,8 @@ $string['workshopphasewarning'] = 'O workshop só permite submeter na fase de su
 $string['wscmidoridnumber'] = 'Indique o id do módulo da disciplina ou o número ID da atividade, mas não os dois.';
 $string['wsinvalididnumber'] = 'Não existe exatamente uma atividade com o número ID {$a} na disciplina.';
 $string['wsinvalidsetting'] = '{$a} não pode ser alterado com uma exceção nesta atividade.';
+$string['wsinvalidvalue'] = 'O valor de {$a} não é válido.';
 $string['wsmodulenotsupported'] = 'Não é possível gerir exceções em atividades do tipo {$a}.';
-$string['wsoverrideerror'] = 'Erro em overrides[{$a->index}]: {$a->error}';
+$string['wsoverrideerror'] = 'Erro em overrides[{$a->index}] ({$a->errorcode}): {$a->error}';
 $string['wssettingrepeated'] = '{$a} é indicado mais de uma vez.';
+$string['wstoomanyoverrides'] = 'Uma chamada não pode ter mais de {$a} exceções. Envie-as em várias chamadas.';

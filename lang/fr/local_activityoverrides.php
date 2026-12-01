@@ -26,6 +26,7 @@ defined('MOODLE_INTERNAL') || die();
 
 $string['activitydate:opened'] = 'Ouvert :';
 $string['activitydate:opens'] = 'Ouverture :';
+$string['activitynotsupported'] = 'Cette activité ne permet pas de dérogations.';
 $string['activityoverrides:manageoverrides'] = 'Gérer les dérogations d\'activité';
 $string['activityoverrides:viewoverrides'] = 'Voir les dérogations d\'activité';
 $string['addnewgroupoverride'] = 'Ajouter une dérogation de groupe';
@@ -83,6 +84,7 @@ $string['privacy:metadata:local_activityoverrides_date:value'] = 'La date de l\'
 $string['reverttodefaults'] = 'Revenir aux valeurs de l\'activité';
 $string['save'] = 'Enregistrer';
 $string['saveoverrideandstay'] = 'Enregistrer et saisir une autre dérogation';
+$string['taskcheckevents'] = 'Vérifier les événements de calendrier des dérogations d\'activité';
 $string['tasksyncoverrides'] = 'Appliquer les dérogations d\'activité';
 $string['useroverrides'] = 'Dérogations utilisateur';
 $string['usersnone'] = 'Aucun utilisateur ne peut participer à cette activité.';
@@ -91,6 +93,8 @@ $string['workshopphasewarning'] = 'L\'atelier ne permet de remettre qu\'en phase
 $string['wscmidoridnumber'] = 'Indiquez l\'id du module de cours ou le numéro d\'identification de l\'activité, mais pas les deux.';
 $string['wsinvalididnumber'] = 'Il n\'y a pas exactement une activité avec le numéro d\'identification {$a} dans le cours.';
 $string['wsinvalidsetting'] = '{$a} ne peut pas être modifié par une dérogation dans cette activité.';
+$string['wsinvalidvalue'] = 'La valeur de {$a} n\'est pas valide.';
 $string['wsmodulenotsupported'] = 'Les dérogations ne peuvent pas être gérées dans les activités {$a}.';
-$string['wsoverrideerror'] = 'Erreur dans overrides[{$a->index}] : {$a->error}';
+$string['wsoverrideerror'] = 'Erreur dans overrides[{$a->index}] ({$a->errorcode}) : {$a->error}';
 $string['wssettingrepeated'] = '{$a} est indiqué plusieurs fois.';
+$string['wstoomanyoverrides'] = 'Un appel ne peut pas contenir plus de {$a} dérogations. Envoyez-les en plusieurs appels.';

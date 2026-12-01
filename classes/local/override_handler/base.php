@@ -28,13 +28,16 @@ use stdClass;
  * Creates, updates and deletes the overrides of one activity, for the web services.
  *
  * Each activity type keeps its overrides in its own table: the ones of this plugin for the supported modules, and the
- * core ones for quizzes and assignments. An override is found by its user or group, as there is at most one for each.
+ * core ones for quizzes, assignments and lessons. An override is found by its user or group, as there is at most one for each.
  *
  * @package    local_activityoverrides
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 abstract class base {
+    /** @var string The value of a setting that stops overriding it, so the user or group gets the activity value. */
+    public const INHERIT = 'inherit';
+
     /** @var context_module The activity context. */
     public readonly context_module $context;
 
@@ -62,6 +65,7 @@ abstract class base {
         }
         return match ($cm->modname) {
             'assign' => new assign($cm),
+            'lesson' => new lesson($cm),
             'quiz' => new quiz($cm),
             default => null,
         };
@@ -109,16 +113,68 @@ abstract class base {
     abstract protected function delete_override(stdClass $override): void;
 
     /**
+     * Returns all the overrides of the activity.
+     *
+     * @return stdClass[] The overrides with their id, userid and groupid, and their settings as properties, null where
+     *     they do not set them.
+     */
+    abstract public function get_all_overrides(): array;
+
+    /**
+     * Returns the activity values of the settings, used where an override does not set them.
+     *
+     * @return array The values indexed by setting name.
+     */
+    abstract public function get_defaults(): array;
+
+    /**
+     * Returns the capabilities that let a user view the overrides of the activity. Any of them is enough.
+     *
+     * @return string[]
+     */
+    public function get_view_capabilities(): array {
+        return [$this->get_capability()];
+    }
+
+    /**
+     * Removes the override of a user or a group from the override cache of the activity, if it has one.
+     *
+     * The cache is not part of the database transaction: when the overrides of a call are rolled back, the cache may keep
+     * an override read while the transaction was open, so it is cleared for every override the call touched.
+     *
+     * @param int|null $userid The user id, for a user override.
+     * @param int|null $groupid The group id, for a group override.
+     */
+    public function purge_cache(?int $userid, ?int $groupid): void {
+    }
+
+    /**
+     * Returns whether the current user can view an override, according to the groups they can access, as the override
+     * pages of the activities do.
+     *
+     * @param stdClass $override The override.
+     * @return bool
+     */
+    public function can_view(stdClass $override): bool {
+        $course = $this->cm->get_course();
+        if (!empty($override->groupid)) {
+            return groups_group_visible((int) $override->groupid, $course, $this->cm);
+        }
+        return groups_user_groups_visible($course, (int) $override->userid, $this->cm);
+    }
+
+    /**
      * Creates the override of a user or a group.
      *
      * @param int|null $userid The user id, for a user override.
      * @param int|null $groupid The group id, for a group override.
-     * @param array $settings The raw values of the settings to override, indexed by setting name.
+     * @param array $settings The raw values of the settings to override, indexed by setting name. A setting given as
+     *     {@see INHERIT} is the same as not giving it.
      * @return int The override id.
      */
     public function create(?int $userid, ?int $groupid, array $settings): int {
         $this->check_target($userid, $groupid, true);
-        $settings = $this->clean_settings($settings);
+        $settings = array_filter($this->clean_settings($settings), fn($value): bool => $value !== null);
         if ($this->get_override($userid, $groupid)) {
             throw new invalid_parameter_exception(get_string('overridemultiplerecordsexist', 'local_activityoverrides'));
         }
@@ -130,8 +186,8 @@ abstract class base {
      *
      * @param int|null $userid The user id, for a user override.
      * @param int|null $groupid The group id, for a group override.
-     * @param array $settings The raw values of the settings to change, indexed by setting name. A value equal to the
-     *     activity one stops overriding the setting.
+     * @param array $settings The raw values of the settings to change, indexed by setting name. A setting given as
+     *     {@see INHERIT}, or with the activity value, stops being overridden.
      * @return int The override id.
      */
     public function update(?int $userid, ?int $groupid, array $settings): int {
@@ -142,7 +198,9 @@ abstract class base {
         $values = [];
         foreach (array_keys($this->get_settings()) as $name) {
             if (array_key_exists($name, $settings)) {
-                $values[$name] = $settings[$name];
+                if ($settings[$name] !== null) {
+                    $values[$name] = $settings[$name];
+                }
             } else if ($existing->$name !== null) {
                 $values[$name] = $existing->$name;
             }
@@ -215,8 +273,10 @@ abstract class base {
     /**
      * Checks the settings can be overridden in the activity and cleans their values.
      *
+     * {@see INHERIT} is checked before the type, as most settings are numbers.
+     *
      * @param array $settings The raw values, indexed by setting name.
-     * @return array The clean values, indexed by setting name.
+     * @return array The clean values, indexed by setting name, null for the settings given as {@see INHERIT}.
      */
     private function clean_settings(array $settings): array {
         $types = $this->get_settings();
@@ -224,6 +284,10 @@ abstract class base {
         foreach ($settings as $name => $value) {
             if (!isset($types[$name])) {
                 throw new invalid_parameter_exception(get_string('wsinvalidsetting', 'local_activityoverrides', $name));
+            }
+            if ($value === self::INHERIT) {
+                $clean[$name] = null;
+                continue;
             }
             $clean[$name] = validate_param($value, $types[$name], NULL_NOT_ALLOWED, $name);
         }

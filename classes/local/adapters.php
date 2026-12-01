@@ -37,6 +37,9 @@ class adapters {
         'workshop' => adapter\workshop::class,
     ];
 
+    /** @var string[] Modules with their own override pages in core, with the same page names and parameters. */
+    private const CORE_OVERRIDES = ['assign', 'lesson', 'quiz'];
+
     /** @var base[] Adapters already created, indexed by module name. */
     private static array $adapters = [];
 
@@ -61,6 +64,30 @@ class adapters {
      */
     public static function is_supported(string $modname): bool {
         return isset(self::CLASSES[$modname]);
+    }
+
+    /**
+     * Makes sure an override page of the plugin is opened for a supported activity.
+     *
+     * The activities with their own overrides in core are sent to their own page, with the same parameters. Any other
+     * activity gets an error that tells it has no overrides.
+     *
+     * @param \cm_info $cm The course module of the page.
+     * @param string $page The page name, the same in the plugin and in the modules, such as overrides.php.
+     * @param array $params The parameters of the page to keep.
+     */
+    public static function require_supported(\cm_info $cm, string $page, array $params): void {
+        if (self::is_supported($cm->modname)) {
+            return;
+        }
+        if (in_array($cm->modname, self::CORE_OVERRIDES, true)) {
+            redirect(new \moodle_url("/mod/{$cm->modname}/{$page}", $params));
+        }
+        throw new \moodle_exception(
+            'activitynotsupported',
+            'local_activityoverrides',
+            new \moodle_url('/course/view.php', ['id' => $cm->course])
+        );
     }
 
     /**

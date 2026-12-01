@@ -33,10 +33,12 @@ use local_activityoverrides\local\roles;
  * @covers \local_activityoverrides\external\create_overrides
  * @covers \local_activityoverrides\external\update_overrides
  * @covers \local_activityoverrides\external\delete_overrides
+ * @covers \local_activityoverrides\external\get_overrides
  * @covers \local_activityoverrides\local\override_handler\base
  * @covers \local_activityoverrides\local\override_handler\plugin
  * @covers \local_activityoverrides\local\override_handler\quiz
  * @covers \local_activityoverrides\local\override_handler\assign
+ * @covers \local_activityoverrides\local\override_handler\lesson
  */
 final class override_functions_test extends \advanced_testcase {
     /** @var int Current time. */
@@ -406,6 +408,414 @@ final class override_functions_test extends \advanced_testcase {
     }
 
     /**
+     * Creates a lesson.
+     *
+     * @param array $options Module options.
+     * @return \stdClass
+     */
+    private function create_lesson(array $options = []): \stdClass {
+        global $CFG;
+        require_once($CFG->dirroot . '/mod/lesson/locallib.php');
+        return $this->getDataGenerator()->create_module('lesson', $options + [
+            'course' => $this->course->id,
+            'deadline' => $this->now,
+        ]);
+    }
+
+    /**
+     * Returns the settings of a lesson that apply to a user, with their overrides.
+     *
+     * @param \stdClass $lesson The lesson record.
+     * @param int $userid The user id.
+     * @return \lesson
+     */
+    private function get_effective_lesson(\stdClass $lesson, int $userid): \lesson {
+        global $DB;
+        $effective = new \lesson($DB->get_record('lesson', ['id' => $lesson->id], '*', MUST_EXIST));
+        $effective->update_effective_access($userid);
+        return $effective;
+    }
+
+    /**
+     * Tests a lesson user override is created as the override page does, with its calendar event, and applies to the user.
+     */
+    public function test_create_lesson_user_override(): void {
+        global $DB;
+        $lesson = $this->create_lesson(['usepassword' => 1, 'password' => 'secret', 'maxattempts' => 1]);
+        $sink = $this->redirectEvents();
+
+        $result = $this->call(create_overrides::class, [[
+            'courseid' => $this->course->id,
+            'cmid' => $lesson->cmid,
+            'userid' => $this->student->id,
+            'settings' => self::settings(['deadline' => $this->now + DAYSECS, 'maxattempts' => 3, 'password' => '']),
+        ]]);
+
+        $override = $DB->get_record('lesson_overrides', ['id' => $result[0]['id']]);
+        $this->assertEquals('lesson', $result[0]['modname']);
+        $this->assertEquals($lesson->id, $override->lessonid);
+        $this->assertEquals($this->student->id, $override->userid);
+        $this->assertNull($override->groupid);
+        $this->assertEquals($this->now + DAYSECS, $override->deadline);
+        $this->assertEquals(3, $override->maxattempts);
+        $this->assertSame('', $override->password);
+        $this->assertNull($override->available);
+        $this->assertNull($override->retake);
+        $events = array_filter($sink->get_events(), fn($event): bool => $event instanceof \mod_lesson\event\user_override_created);
+        $this->assertCount(1, $events);
+        $this->assertTrue($DB->record_exists('event', [
+            'modulename' => 'lesson',
+            'instance' => $lesson->id,
+            'userid' => $this->student->id,
+            'timestart' => $this->now + DAYSECS,
+        ]));
+
+        $effective = $this->get_effective_lesson($lesson, (int) $this->student->id);
+        $this->assertEquals($this->now + DAYSECS, $effective->deadline);
+        $this->assertEquals(3, $effective->maxattempts);
+        $this->assertEquals(0, $effective->usepassword);
+    }
+
+    /**
+     * Tests a lesson group override is created with its event, and applies to the group members.
+     */
+    public function test_create_lesson_group_override(): void {
+        global $DB;
+        $lesson = $this->create_lesson();
+        $sink = $this->redirectEvents();
+
+        $result = $this->call(create_overrides::class, [[
+            'courseid' => $this->course->id,
+            'cmid' => $lesson->cmid,
+            'groupid' => $this->group->id,
+            'settings' => self::settings(['deadline' => $this->now + DAYSECS, 'retake' => 1]),
+        ]]);
+
+        $override = $DB->get_record('lesson_overrides', ['id' => $result[0]['id']]);
+        $this->assertEquals($this->group->id, $override->groupid);
+        $this->assertNull($override->userid);
+        $events = array_filter($sink->get_events(), fn($event): bool => $event instanceof \mod_lesson\event\group_override_created);
+        $this->assertCount(1, $events);
+        $this->assertTrue($DB->record_exists('event', [
+            'modulename' => 'lesson',
+            'instance' => $lesson->id,
+            'groupid' => $this->group->id,
+            'timestart' => $this->now + DAYSECS,
+        ]));
+
+        $effective = $this->get_effective_lesson($lesson, (int) $this->student->id);
+        $this->assertEquals($this->now + DAYSECS, $effective->deadline);
+        $this->assertEquals(1, $effective->retake);
+    }
+
+    /**
+     * Tests a lesson override update only changes the given settings, and a deletion removes the override and its event.
+     */
+    public function test_update_and_delete_lesson_override(): void {
+        global $DB;
+        $lesson = $this->create_lesson();
+        $target = ['courseid' => $this->course->id, 'cmid' => $lesson->cmid, 'userid' => $this->student->id];
+        $this->call(create_overrides::class, [
+            $target + ['settings' => self::settings(['deadline' => $this->now + DAYSECS, 'timelimit' => HOURSECS])],
+        ]);
+
+        $result = $this->call(update_overrides::class, [$target + ['settings' => self::settings(['timelimit' => 0])]]);
+
+        $override = $DB->get_record('lesson_overrides', ['id' => $result[0]['id']]);
+        $this->assertEquals($this->now + DAYSECS, $override->deadline);
+        $this->assertNull($override->timelimit);
+
+        $this->call(delete_overrides::class, [$target]);
+
+        $this->assertFalse($DB->record_exists('lesson_overrides', []));
+        $this->assertFalse($DB->record_exists('event', ['modulename' => 'lesson', 'userid' => $this->student->id]));
+    }
+
+    /**
+     * Data provider for {@see test_invalid_lesson_overrides}.
+     *
+     * @return array
+     */
+    public static function invalid_lesson_overrides_provider(): array {
+        return [
+            'Deadline before available' => [['available' => 2 * DAYSECS, 'deadline' => DAYSECS], 'closebeforeopen', 'lesson'],
+            'Only the lesson values' => [['deadline' => 0], 'nooverridedata', 'lesson'],
+            'Negative time limit' => [['timelimit' => -1], 'invalidtimelimit', 'local_activityoverrides'],
+            'Too many attempts' => [['maxattempts' => 11], 'wsinvalidvalue', 'local_activityoverrides'],
+            'Review not yes or no' => [['review' => 2], 'wsinvalidvalue', 'local_activityoverrides'],
+            'Retake not yes or no' => [['retake' => -1], 'wsinvalidvalue', 'local_activityoverrides'],
+            'Password too long' => [['password' => str_repeat('a', 33)], 'wsinvalidvalue', 'local_activityoverrides'],
+        ];
+    }
+
+    /**
+     * Tests the lesson overrides are validated as the override form does, and with the values its fields can take.
+     *
+     * @param array $values The settings, with dates relative to now.
+     * @param string $error The expected error string.
+     * @param string $component The component of the error string.
+     * @dataProvider invalid_lesson_overrides_provider
+     */
+    public function test_invalid_lesson_overrides(array $values, string $error, string $component): void {
+        global $DB;
+        $lesson = $this->create_lesson(['deadline' => 0]);
+        foreach (['available', 'deadline'] as $date) {
+            if (!empty($values[$date])) {
+                $values[$date] += $this->now;
+            }
+        }
+
+        try {
+            $this->call(create_overrides::class, [[
+                'courseid' => $this->course->id,
+                'cmid' => $lesson->cmid,
+                'userid' => $this->student->id,
+                'settings' => self::settings($values),
+            ]]);
+            $this->fail('The override should be rejected');
+        } catch (\moodle_exception $e) {
+            $this->assertStringContainsString(get_string($error, $component, array_key_first($values)), $e->getMessage());
+        }
+        $this->assertFalse($DB->record_exists('lesson_overrides', []));
+    }
+
+    /**
+     * Tests an assignment override can not have a due date after the extension of the user, or of a group member, as
+     * the override form does (QA-02).
+     */
+    public function test_assign_override_after_extension(): void {
+        $assign = $this->create_assign_with_extension($this->now + DAYSECS);
+        $override = ['courseid' => $this->course->id, 'cmid' => $assign->cmid];
+        $message = get_string('extensionnotafterduedate', 'assign');
+
+        foreach (['userid' => $this->student->id, 'groupid' => $this->group->id] as $field => $id) {
+            try {
+                $this->call(create_overrides::class, [$override + [
+                    $field => $id,
+                    'settings' => self::settings(['duedate' => $this->now + 2 * DAYSECS]),
+                ]]);
+                $this->fail('The due date is after the extension');
+            } catch (\moodle_exception $e) {
+                $this->assertStringContainsString($message, $e->getMessage());
+            }
+        }
+
+        $result = $this->call(create_overrides::class, [$override + [
+            'groupid' => $this->group->id,
+            'settings' => self::settings(['duedate' => $this->now + HOURSECS]),
+        ]]);
+        $this->assertCount(1, $result);
+    }
+
+    /**
+     * Creates an assignment due now, with an extension for the student.
+     *
+     * @param int $extension The extension due date.
+     * @return \stdClass The assignment record from the generator.
+     */
+    private function create_assign_with_extension(int $extension): \stdClass {
+        global $CFG;
+        require_once($CFG->dirroot . '/mod/assign/locallib.php');
+        $assign = $this->getDataGenerator()->create_module('assign', ['course' => $this->course->id, 'duedate' => $this->now]);
+        [$course, $cm] = get_course_and_cm_from_cmid($assign->cmid, 'assign');
+        $instance = new \assign(\context_module::instance($cm->id), $cm, $course);
+        $this->assertTrue($instance->save_user_extension($this->student->id, $extension));
+        return $assign;
+    }
+
+    /**
+     * Tests the override cache of the activity does not keep an override of a call that failed (QA-04).
+     *
+     * Saving the user override reads the group overrides of the user through the assignment cache, while the group
+     * override of the same call is not committed yet.
+     */
+    public function test_cache_after_failed_call(): void {
+        global $CFG;
+        require_once($CFG->dirroot . '/mod/assign/locallib.php');
+        $assign = $this->getDataGenerator()->create_module('assign', ['course' => $this->course->id, 'duedate' => $this->now]);
+        $target = ['courseid' => $this->course->id, 'cmid' => $assign->cmid];
+
+        try {
+            $this->call(create_overrides::class, [
+                $target + ['groupid' => $this->group->id, 'settings' => self::settings(['duedate' => $this->now + DAYSECS])],
+                $target + ['userid' => $this->student->id, 'settings' => self::settings([
+                    'duedate' => $this->now + 2 * DAYSECS,
+                    'cutoffdate' => $this->now + DAYSECS,
+                ])],
+            ]);
+            $this->fail('The user override is not valid');
+        } catch (\moodle_exception $e) {
+            $this->assertStringContainsString('overrides[1]', $e->getMessage());
+        }
+
+        // The cache loads a missing key from the database, where there is no override.
+        $cache = \cache::make('mod_assign', 'overrides');
+        $this->assertNull($cache->get("{$assign->id}_g_{$this->group->id}"));
+        [$course, $cm] = get_course_and_cm_from_cmid($assign->cmid, 'assign');
+        $instance = new \assign(\context_module::instance($cm->id), $cm, $course);
+        $this->assertEquals($this->now, $instance->get_instance((int) $this->student->id)->duedate);
+    }
+
+    /**
+     * Tests every error says which override failed, with the code of the original error (QA-05).
+     */
+    public function test_error_tells_position(): void {
+        $forum = $this->create_forum();
+        $override = [
+            'courseid' => $this->course->id,
+            'cmid' => $forum->cmid,
+            'userid' => $this->student->id,
+            'settings' => self::settings(['cutoffdate' => $this->now + DAYSECS]),
+        ];
+
+        try {
+            $this->call(create_overrides::class, [$override, ['courseid' => -1] + $override]);
+            $this->fail('The course does not exist');
+        } catch (\moodle_exception $e) {
+            $this->assertEquals('wsoverrideerror', $e->errorcode);
+            $this->assertStringContainsString('overrides[1] (invalidrecord)', $e->getMessage());
+        }
+    }
+
+    /**
+     * Tests a call can not have more overrides than the limit, and nothing is saved (QA-06).
+     */
+    public function test_too_many_overrides(): void {
+        global $DB;
+        $forum = $this->create_forum();
+        $override = [
+            'courseid' => $this->course->id,
+            'cmid' => $forum->cmid,
+            'userid' => $this->student->id,
+            'settings' => self::settings(['cutoffdate' => $this->now + DAYSECS]),
+        ];
+
+        try {
+            $this->call(create_overrides::class, array_fill(0, override_function::MAX_OVERRIDES + 1, $override));
+            $this->fail('There are too many overrides');
+        } catch (\moodle_exception $e) {
+            $this->assertEquals('wstoomanyoverrides', $e->errorcode);
+        }
+        $this->assertFalse($DB->record_exists(override_manager::TABLE, []));
+    }
+
+    /**
+     * Tests inherit stops overriding a setting on update, is ignored on create, and an override can not be left without
+     * settings (QA-07).
+     */
+    public function test_inherit(): void {
+        global $DB;
+        $forum = $this->create_forum();
+        $quiz = $this->getDataGenerator()->create_module('quiz', ['course' => $this->course->id, 'timeclose' => $this->now]);
+        $target = ['courseid' => $this->course->id, 'userid' => $this->student->id];
+        $result = $this->call(create_overrides::class, [
+            $target + ['cmid' => $forum->cmid, 'settings' => self::settings([
+                'duedate' => $this->now + DAYSECS,
+                'cutoffdate' => $this->now + 2 * DAYSECS,
+            ])],
+            $target + ['cmid' => $quiz->cmid, 'settings' => self::settings([
+                'timeclose' => $this->now + DAYSECS,
+                'attempts' => 'inherit',
+            ])],
+        ]);
+        $this->assertNull($DB->get_field('quiz_overrides', 'attempts', ['id' => $result[1]['id']]));
+
+        $this->call(update_overrides::class, [
+            $target + ['cmid' => $forum->cmid, 'settings' => self::settings(['duedate' => 'inherit'])],
+        ]);
+        $dates = $DB->get_records_menu(override_manager::DATES_TABLE, ['overrideid' => $result[0]['id']], '', 'name, value');
+        $this->assertEquals(['cutoffdate' => $this->now + 2 * DAYSECS], $dates);
+
+        // The validation applies to the dates that result: the forum cut-off date, yesterday, can not be inherited before
+        // a due date of the override.
+        try {
+            $this->call(update_overrides::class, [$target + ['cmid' => $forum->cmid, 'settings' => self::settings([
+                'duedate' => $this->now + DAYSECS,
+                'cutoffdate' => 'inherit',
+            ])]]);
+            $this->fail('The inherited cut-off date is before the due date');
+        } catch (\moodle_exception $e) {
+            $this->assertStringContainsString(get_string('cutoffdatevalidation', 'mod_forum'), $e->getMessage());
+        }
+
+        $this->expectException(\moodle_exception::class);
+        $this->expectExceptionMessage(get_string('nooverridedata', 'local_activityoverrides'));
+        $this->call(update_overrides::class, [
+            $target + ['cmid' => $forum->cmid, 'settings' => self::settings(['cutoffdate' => 'inherit'])],
+        ]);
+    }
+
+    /**
+     * Tests the overrides of an activity are returned with every setting, the inherited ones with the activity value,
+     * and can be filtered by user or group (QA-03).
+     */
+    public function test_get_overrides(): void {
+        $forum = $this->create_forum(['idnumber' => 'FORUM-1', 'duedate' => $this->now + HOURSECS]);
+        $target = ['courseid' => $this->course->id, 'cmid' => $forum->cmid];
+        $created = $this->call(create_overrides::class, [
+            $target + ['userid' => $this->student->id, 'settings' => self::settings(['cutoffdate' => $this->now + DAYSECS])],
+            $target + ['groupid' => $this->group->id, 'settings' => self::settings([
+                'duedate' => $this->now + DAYSECS,
+                'cutoffdate' => $this->now + 2 * DAYSECS,
+            ])],
+        ]);
+
+        $result = external_api::clean_returnvalue(
+            get_overrides::execute_returns(),
+            get_overrides::execute((int) $this->course->id, 0, 'FORUM-1'),
+        )['overrides'];
+
+        $this->assertCount(2, $result);
+        $this->assertEquals($created[0]['id'], $result[0]['id']);
+        $this->assertEquals($this->student->id, $result[0]['userid']);
+        $this->assertEquals(0, $result[0]['groupid']);
+        $settings = array_column($result[0]['settings'], null, 'name');
+        $this->assertEquals(['allowpostingfrom', 'duedate', 'cutoffdate'], array_keys($settings));
+        $this->assertEquals(['name' => 'cutoffdate', 'value' => $this->now + DAYSECS, 'inherited' => false],
+            $settings['cutoffdate']);
+        $this->assertEquals(['name' => 'duedate', 'value' => $this->now + HOURSECS, 'inherited' => true], $settings['duedate']);
+
+        $result = get_overrides::execute((int) $this->course->id, (int) $forum->cmid, '', 0, (int) $this->group->id)['overrides'];
+        $this->assertCount(1, $result);
+        $this->assertEquals($created[1]['id'], $result[0]['id']);
+        $result = get_overrides::execute((int) $this->course->id, (int) $forum->cmid, '', (int) $this->student->id)['overrides'];
+        $this->assertCount(1, $result);
+        $this->assertEquals($created[0]['id'], $result[0]['id']);
+    }
+
+    /**
+     * Tests the quiz overrides can be read with the capability to view them, without the inherited quiz password, and
+     * not without it.
+     */
+    public function test_get_overrides_capabilities(): void {
+        $quiz = $this->getDataGenerator()->create_module('quiz', [
+            'course' => $this->course->id,
+            'timeclose' => $this->now,
+            'password' => 'secret',
+        ]);
+        $this->call(create_overrides::class, [[
+            'courseid' => $this->course->id,
+            'cmid' => $quiz->cmid,
+            'userid' => $this->student->id,
+            'settings' => self::settings(['timeclose' => $this->now + DAYSECS]),
+        ]]);
+        $teacher = $this->getDataGenerator()->create_and_enrol($this->course, 'teacher');
+        $this->setUser($teacher);
+
+        $result = external_api::clean_returnvalue(
+            get_overrides::execute_returns(),
+            get_overrides::execute((int) $this->course->id, (int) $quiz->cmid),
+        )['overrides'];
+        $settings = array_column($result[0]['settings'], null, 'name');
+        $this->assertNull($settings['password']['value']);
+        $this->assertTrue($settings['password']['inherited']);
+
+        $this->setUser($this->student);
+        $this->expectException(\required_capability_exception::class);
+        get_overrides::execute((int) $this->course->id, (int) $quiz->cmid);
+    }
+
+    /**
      * Tests the activities without overrides are rejected.
      */
     public function test_module_not_supported(): void {
@@ -429,13 +839,18 @@ final class override_functions_test extends \advanced_testcase {
         $quiz = $this->getDataGenerator()->create_module('quiz', ['course' => $this->course->id, 'timeclose' => $this->now]);
         $this->setUser($teacher);
 
-        $this->expectException(\required_capability_exception::class);
-        $this->call(create_overrides::class, [[
-            'courseid' => $this->course->id,
-            'cmid' => $quiz->cmid,
-            'userid' => $this->student->id,
-            'settings' => self::settings(['timeclose' => $this->now + DAYSECS]),
-        ]]);
+        try {
+            $this->call(create_overrides::class, [[
+                'courseid' => $this->course->id,
+                'cmid' => $quiz->cmid,
+                'userid' => $this->student->id,
+                'settings' => self::settings(['timeclose' => $this->now + DAYSECS]),
+            ]]);
+            $this->fail('The teacher can not manage the quiz overrides');
+        } catch (\moodle_exception $e) {
+            $this->assertEquals('wsoverrideerror', $e->errorcode);
+            $this->assertStringContainsString('overrides[0] (nopermissions)', $e->getMessage());
+        }
     }
 
     /**

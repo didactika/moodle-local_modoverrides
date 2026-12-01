@@ -23,7 +23,7 @@ use core_external\external_multiple_structure;
 use local_activityoverrides\local\override_handler\base;
 
 /**
- * Creates user or group overrides in forums, workshops, quizzes and assignments.
+ * Creates user or group overrides in forums, workshops, quizzes, assignments and lessons.
  *
  * @package    local_activityoverrides
  * @copyright  2026 Didactika.org

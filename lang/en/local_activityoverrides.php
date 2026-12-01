@@ -26,6 +26,7 @@ defined('MOODLE_INTERNAL') || die();
 
 $string['activitydate:opened'] = 'Opened:';
 $string['activitydate:opens'] = 'Opens:';
+$string['activitynotsupported'] = 'This activity does not support overrides.';
 $string['activityoverrides:manageoverrides'] = 'Manage activity overrides';
 $string['activityoverrides:viewoverrides'] = 'View activity overrides';
 $string['addnewgroupoverride'] = 'Add group override';
@@ -83,6 +84,7 @@ $string['privacy:metadata:local_activityoverrides_date:value'] = 'The date of th
 $string['reverttodefaults'] = 'Revert to activity defaults';
 $string['save'] = 'Save';
 $string['saveoverrideandstay'] = 'Save and enter another override';
+$string['taskcheckevents'] = 'Check the calendar events of activity overrides';
 $string['tasksyncoverrides'] = 'Apply activity overrides';
 $string['useroverrides'] = 'User overrides';
 $string['usersnone'] = 'No users can take part in this activity.';
@@ -91,6 +93,8 @@ $string['workshopphasewarning'] = 'The workshop only lets a user submit in the s
 $string['wscmidoridnumber'] = 'Give either the course module id or the activity ID number, but not both.';
 $string['wsinvalididnumber'] = 'There is not exactly one activity with the ID number {$a} in the course.';
 $string['wsinvalidsetting'] = '{$a} can not be overridden in this activity.';
+$string['wsinvalidvalue'] = 'The value of {$a} is not valid.';
 $string['wsmodulenotsupported'] = 'Overrides can not be managed in {$a} activities.';
-$string['wsoverrideerror'] = 'Error in overrides[{$a->index}]: {$a->error}';
+$string['wsoverrideerror'] = 'Error in overrides[{$a->index}] ({$a->errorcode}): {$a->error}';
 $string['wssettingrepeated'] = '{$a} is given more than once.';
+$string['wstoomanyoverrides'] = 'A call can not have more than {$a} overrides. Send them in several calls.';
