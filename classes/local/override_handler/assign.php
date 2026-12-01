@@ -23,13 +23,15 @@ use mod_assign\event\group_override_created;
 use mod_assign\event\group_override_updated;
 use mod_assign\event\user_override_created;
 use mod_assign\event\user_override_updated;
+use mod_assign\override_manager;
 use stdClass;
 
 /**
  * Handles the core overrides of an assignment.
  *
- * The assignment has no override manager: it saves its overrides in mod/assign/overrideedit.php and validates them in
- * assign_override_form. This class does the same steps, so the assignment behaves as if the override was saved there.
+ * The overrides are saved and validated the same as mod/assign/overrideedit.php and assign_override_form did in
+ * Moodle 4.5, so they behave the same in both branches. The sort order of the group overrides and the deletion go
+ * through the assignment override manager, which replaces the functions deprecated in Moodle 5.3.
  *
  * @package    local_modoverrides
  * @copyright  2026 Didactika.org
@@ -41,6 +43,24 @@ class assign extends base {
 
     /** @var \assign|null The assignment, loaded when needed. */
     private ?\assign $assign = null;
+
+    /** @var override_manager|null The assignment override manager, loaded when needed. */
+    private ?override_manager $manager = null;
+
+    /**
+     * Returns the override manager of the assignment.
+     *
+     * @return override_manager
+     */
+    private function get_manager(): override_manager {
+        global $DB;
+
+        if ($this->manager === null) {
+            $instance = $DB->get_record('assign', ['id' => $this->cm->instance], '*', MUST_EXIST);
+            $this->manager = new override_manager($instance, $this->context);
+        }
+        return $this->manager;
+    }
 
     /**
      * Returns the assignment.
@@ -119,7 +139,7 @@ class assign extends base {
                 $countall = $DB->count_records('assign_overrides', ['assignid' => $instance->id]);
                 $override->sortorder = (!$countgroup && $countall) ? 1 : $countgroup;
                 $DB->update_record('assign_overrides', $override);
-                reorder_group_overrides($instance->id);
+                $this->get_manager()->reorder_group_overrides();
             }
             $eventclass = $isgroup ? group_override_created::class : user_override_created::class;
         }
@@ -237,6 +257,6 @@ class assign extends base {
 
     #[\Override]
     protected function delete_override(stdClass $override): void {
-        $this->get_assign()->delete_override($override->id);
+        $this->get_manager()->delete_overrides_by_id([(int) $override->id]);
     }
 }
