@@ -141,4 +141,4 @@ password, when inherited, is only returned to those who can manage the overrides
 
 ## Requirements
 
-Moodle 4.5.
+Moodle 5.3 (supported branch 5.3 only). Moodle 4.5 uses the branch `master`.

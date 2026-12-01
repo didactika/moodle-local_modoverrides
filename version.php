@@ -26,7 +26,7 @@ defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_modoverrides';
 $plugin->version = 2026110901;
-$plugin->requires = 2024100700;
-$plugin->supported = [405, 405];
+$plugin->requires = 2026100500;
+$plugin->supported = [503, 503];
 $plugin->maturity = MATURITY_ALPHA;
 $plugin->release = '0.3.0';
