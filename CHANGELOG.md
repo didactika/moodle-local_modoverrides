@@ -21,3 +21,17 @@ its own $plugin->release line -- no need to reconcile entries across branches.
 -->
 
 ## [Unreleased]
+
+## [1.0.0-m405]
+
+### Added
+
+- Add per-user and per-group date overrides for forums and workshops, with controls in the activity's Overrides tab.
+- Show each user's effective dates on the activity and course pages and in the calendar. Apply extensions when users access an activity and keep role assignments and calendar events in sync with scheduled and ad hoc tasks.
+- Add web services to list, create, update and delete overrides for forums, workshops, quizzes, assignments and lessons. The list includes inherited settings, and each write batch is applied in a single transaction.
+- Cover override management and student access with PHPUnit and Behat tests.
+
+### Changed
+
+- Use local_modoverrides as the plugin component. Keep course resets, backups and restores, and privacy handling available for forum and workshop overrides.
+- Declare support for Moodle 4.5 through 5.2.

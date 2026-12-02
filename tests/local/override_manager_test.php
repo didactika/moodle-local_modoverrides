@@ -1,0 +1,229 @@
+<?php
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
+declare(strict_types=1);
+
+namespace local_modoverrides\local;
+
+use local_modoverrides\event\group_override_created;
+use local_modoverrides\event\user_override_created;
+use local_modoverrides\event\user_override_deleted;
+use local_modoverrides\event\user_override_updated;
+
+/**
+ * Tests for the override manager.
+ *
+ * @package    local_modoverrides
+ * @copyright  2026 Didactika.org
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers \local_modoverrides\local\override_manager
+ */
+final class override_manager_test extends \advanced_testcase {
+    /** @var int Fixed current time. */
+    private const NOW = 1800000000;
+
+    /** @var int Forum cut-off date. */
+    private const FORUM_CUTOFF = self::NOW - DAYSECS;
+
+    /** @var \stdClass The course. */
+    private \stdClass $course;
+
+    /** @var override_manager The manager. */
+    private override_manager $manager;
+
+    #[\Override]
+    protected function setUp(): void {
+        parent::setUp();
+        $this->resetAfterTest();
+        $this->mock_clock_with_frozen(self::NOW);
+        $this->setAdminUser();
+
+        $this->course = $this->getDataGenerator()->create_course();
+        $forum = $this->getDataGenerator()->create_module('forum', [
+            'course' => $this->course->id,
+            'cutoffdate' => self::FORUM_CUTOFF,
+        ]);
+        $this->manager = new override_manager(get_fast_modinfo($this->course)->get_cm($forum->cmid));
+    }
+
+    /**
+     * Data provider for {@see test_validate_data}.
+     *
+     * @return array
+     */
+    public static function validate_data_provider(): array {
+        return [
+            'Nothing overridden' => [['userid' => true, 'cutoffdate' => self::FORUM_CUTOFF], 'general'],
+            'No user or group' => [['cutoffdate' => self::NOW], 'general'],
+            'Both user and group' => [['userid' => true, 'groupid' => true, 'cutoffdate' => self::NOW], 'general'],
+            'Cut-off before start' => [
+                ['userid' => true, 'allowpostingfrom' => self::NOW, 'cutoffdate' => self::NOW - 1],
+                'cutoffdate',
+            ],
+            'Start after the forum cut-off' => [['userid' => true, 'allowpostingfrom' => self::FORUM_CUTOFF + 1], 'cutoffdate'],
+            'Due date before start' => [
+                ['userid' => true, 'allowpostingfrom' => self::NOW, 'duedate' => self::NOW - 1, 'cutoffdate' => self::NOW + 1],
+                'duedate',
+            ],
+            'Cut-off before due date' => [
+                ['userid' => true, 'duedate' => self::NOW + 10, 'cutoffdate' => self::NOW + 5],
+                'cutoffdate',
+            ],
+            'Due date after the forum cut-off' => [['userid' => true, 'duedate' => self::FORUM_CUTOFF + 1], 'cutoffdate'],
+            'Valid' => [['userid' => true, 'allowpostingfrom' => self::NOW, 'cutoffdate' => self::NOW + 1], null],
+            'Valid with due date' => [
+                ['userid' => true, 'allowpostingfrom' => self::NOW, 'duedate' => self::NOW, 'cutoffdate' => self::NOW + 1],
+                null,
+            ],
+        ];
+    }
+
+    /**
+     * Tests the validation errors.
+     *
+     * @param array $data Override data, 'userid' and 'groupid' set to true are replaced by real ids.
+     * @param string|null $expectederror The element expected to have an error, or null if valid.
+     * @dataProvider validate_data_provider
+     */
+    public function test_validate_data(array $data, ?string $expectederror): void {
+        if (isset($data['userid'])) {
+            $data['userid'] = $this->getDataGenerator()->create_and_enrol($this->course, 'student')->id;
+        }
+        if (isset($data['groupid'])) {
+            $data['groupid'] = $this->getDataGenerator()->create_group(['courseid' => $this->course->id])->id;
+        }
+
+        $errors = $this->manager->validate_data($data);
+
+        if ($expectederror === null) {
+            $this->assertEmpty($errors);
+        } else {
+            $this->assertArrayHasKey($expectederror, $errors);
+        }
+    }
+
+    /**
+     * Tests a second override for the same user is rejected.
+     */
+    public function test_validate_data_duplicate(): void {
+        $student = $this->getDataGenerator()->create_and_enrol($this->course, 'student');
+        $this->manager->save_override(['userid' => $student->id, 'cutoffdate' => self::NOW + DAYSECS]);
+
+        $errors = $this->manager->validate_data(['userid' => $student->id, 'cutoffdate' => self::NOW + HOURSECS]);
+
+        $this->assertArrayHasKey('general', $errors);
+    }
+
+    /**
+     * Tests a new override is rejected for a user or group the current user can not access, or a user not enrolled.
+     */
+    public function test_validate_data_rejects_inaccessible_user_and_group(): void {
+        $forum = $this->getDataGenerator()->create_module('forum', [
+            'course' => $this->course->id,
+            'cutoffdate' => self::FORUM_CUTOFF,
+            'groupmode' => SEPARATEGROUPS,
+        ]);
+        $manager = new override_manager(get_fast_modinfo($this->course)->get_cm($forum->cmid));
+        $owngroup = $this->getDataGenerator()->create_group(['courseid' => $this->course->id]);
+        $othergroup = $this->getDataGenerator()->create_group(['courseid' => $this->course->id]);
+        $teacher = $this->getDataGenerator()->create_and_enrol($this->course, 'teacher');
+        $ownstudent = $this->getDataGenerator()->create_and_enrol($this->course, 'student');
+        $otherstudent = $this->getDataGenerator()->create_and_enrol($this->course, 'student');
+        $notenrolled = $this->getDataGenerator()->create_user();
+        $this->getDataGenerator()->create_group_member(['groupid' => $owngroup->id, 'userid' => $teacher->id]);
+        $this->getDataGenerator()->create_group_member(['groupid' => $owngroup->id, 'userid' => $ownstudent->id]);
+        $this->getDataGenerator()->create_group_member(['groupid' => $othergroup->id, 'userid' => $otherstudent->id]);
+        $cutoff = self::NOW + DAYSECS;
+
+        $this->assertArrayHasKey('userid', $manager->validate_data(['userid' => $notenrolled->id, 'cutoffdate' => $cutoff]));
+
+        $this->setUser($teacher);
+        $this->assertEmpty($manager->validate_data(['userid' => $ownstudent->id, 'cutoffdate' => $cutoff]));
+        $this->assertEmpty($manager->validate_data(['groupid' => $owngroup->id, 'cutoffdate' => $cutoff]));
+        $this->assertArrayHasKey('userid', $manager->validate_data(['userid' => $otherstudent->id, 'cutoffdate' => $cutoff]));
+        $this->assertArrayHasKey('groupid', $manager->validate_data(['groupid' => $othergroup->id, 'cutoffdate' => $cutoff]));
+    }
+
+    /**
+     * Tests values equal to the forum ones are stored as null.
+     */
+    public function test_parse_formdata_clears_defaults(): void {
+        $parsed = $this->manager->parse_formdata(['userid' => 5, 'allowpostingfrom' => 0, 'cutoffdate' => self::FORUM_CUTOFF]);
+
+        $this->assertNull($parsed['allowpostingfrom']);
+        $this->assertNull($parsed['cutoffdate']);
+        $this->assertSame(5, $parsed['userid']);
+    }
+
+    /**
+     * Tests saving a user override applies it and fires the created and updated events.
+     */
+    public function test_save_user_override(): void {
+        global $DB;
+        $student = $this->getDataGenerator()->create_and_enrol($this->course, 'student');
+        $sink = $this->redirectEvents();
+
+        $id = $this->manager->save_override(['userid' => $student->id, 'cutoffdate' => self::NOW + DAYSECS]);
+        $this->manager->save_override(['id' => $id, 'userid' => $student->id, 'cutoffdate' => 0]);
+
+        $events = $sink->get_events();
+        $this->assertInstanceOf(user_override_created::class, $events[count($events) - 2] ?? null);
+        $this->assertInstanceOf(user_override_updated::class, end($events));
+        $params = ['overrideid' => $id, 'name' => 'cutoffdate'];
+        $this->assertSame('0', $DB->get_field(override_manager::DATES_TABLE, 'value', $params));
+        $this->assertTrue(user_has_role_assignment($student->id, roles::get_extended_roleid(), $this->manager->context->id));
+    }
+
+    /**
+     * Tests saving a group override applies it to its members and fires the created event.
+     */
+    public function test_save_group_override(): void {
+        $student = $this->getDataGenerator()->create_and_enrol($this->course, 'student');
+        $group = $this->getDataGenerator()->create_group(['courseid' => $this->course->id]);
+        $this->getDataGenerator()->create_group_member(['groupid' => $group->id, 'userid' => $student->id]);
+        $sink = $this->redirectEvents();
+
+        $this->manager->save_override(['groupid' => $group->id, 'cutoffdate' => self::NOW + DAYSECS]);
+
+        $events = array_filter($sink->get_events(), fn($event): bool => $event instanceof group_override_created);
+        $this->assertCount(1, $events);
+        $this->assertTrue(user_has_role_assignment($student->id, roles::get_extended_roleid(), $this->manager->context->id));
+    }
+
+    /**
+     * Tests deleting an override removes the role immediately and fires the deleted event.
+     */
+    public function test_delete_override_removes_role(): void {
+        $student = $this->getDataGenerator()->create_and_enrol($this->course, 'student');
+        $id = $this->manager->save_override(['userid' => $student->id, 'cutoffdate' => self::NOW + DAYSECS]);
+        $sink = $this->redirectEvents();
+
+        $this->manager->delete_overrides_by_id([$id]);
+
+        $events = array_filter($sink->get_events(), fn($event): bool => $event instanceof user_override_deleted);
+        $this->assertCount(1, $events);
+        $this->assertEmpty($this->manager->get_all_overrides());
+        $this->assertFalse(user_has_role_assignment($student->id, roles::get_extended_roleid(), $this->manager->context->id));
+    }
+
+    /**
+     * Tests deleting an id from another forum is rejected.
+     */
+    public function test_delete_missing_override(): void {
+        $this->expectException(\invalid_parameter_exception::class);
+        $this->manager->delete_overrides_by_id([-1]);
+    }
+}
