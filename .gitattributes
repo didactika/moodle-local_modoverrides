@@ -1,0 +1,27 @@
+# Moodle's coding style requires LF, and the plugin directory's checker
+# enforces it (moodle.Files.LineEndings). Normalise on commit and check out
+# with LF on every platform, so an editor writing CRLF cannot put it back.
+* text=auto eol=lf
+
+# Built AMD (amd/src) and ESM (js/esm/src, Moodle 5.3) output is generated;
+# keep it out of language stats and diffs so a rebuild does not read as a
+# source change.
+amd/build/** linguist-generated=true
+js/esm/build/** linguist-generated=true
+
+# Files excluded from `git archive` output (the release package built by
+# .github/workflows/release.yml). These are development/CI/VCS-only files
+# that should not ship inside the installable plugin zip.
+/.github        export-ignore
+/.gitignore     export-ignore
+/.gitattributes export-ignore
+# The documentation published on docs.didactika.org (docs/, and the
+# configuration of the tool that generates its technical part) stays in the
+# repository but out of the plugin.
+/docs            export-ignore
+/rup.config.json export-ignore
+# The plugins keep their languages in the repository (en, es, pt, it, fr); the release zip carries English only, as
+# the Moodle plugins directory expects (other languages reach Moodle through AMOS). Every language folder is left out
+# and English is let back in, so a language added later never reaches a release by being missed here.
+/lang/*         export-ignore
+/lang/en        -export-ignore
