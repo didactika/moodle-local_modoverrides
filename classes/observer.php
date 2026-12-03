@@ -115,12 +115,13 @@ class observer {
      * Applies the overrides of a user again when they are enrolled back in a course.
      *
      * When a user is unenrolled, core removes their roles in the course, ours included, and the overrides are kept like
-     * in quiz and assign, so they apply again if the user comes back.
+     * in quiz and assign, so they apply again if the user comes back. Only the activities with an override of the user or
+     * of their groups are synchronised, so enrolling many users, such as with a cohort, costs one query for each.
      *
      * @param user_enrolment_created $event
      */
     public static function user_enrolment_created(user_enrolment_created $event): void {
-        foreach (override_manager::get_cmids_in_course((int) $event->courseid) as $cmid) {
+        foreach (override_manager::get_user_cmids_in_course((int) $event->courseid, (int) $event->relateduserid) as $cmid) {
             access_sync::sync_user($cmid, (int) $event->relateduserid);
         }
     }

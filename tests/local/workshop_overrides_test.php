@@ -189,6 +189,71 @@ final class workshop_overrides_test extends \advanced_testcase {
     }
 
     /**
+     * Returns the start of submissions a user sees in the calendar, with the events of their groups and the priorities of
+     * the override events, as the calendar view gets them.
+     *
+     * @param \stdClass $user The user.
+     * @return int[] The dates of the events of the start of submissions of the workshop.
+     */
+    private function get_calendar_submission_starts(\stdClass $user): array {
+        global $CFG;
+        require_once($CFG->dirroot . '/calendar/lib.php');
+
+        // The calendar checks the access to all groups as the current user, so it is the user who looks at it.
+        $this->setUser($user);
+        $groupids = array_keys(groups_get_all_groups($this->course->id, $user->id));
+        $events = calendar_get_legacy_events(1, $this->now + 10 * DAYSECS, [$user->id], $groupids ?: false, [$this->course->id]);
+        $this->setAdminUser();
+        $starts = array_filter(
+            $events,
+            fn($event): bool => $event->modulename === 'workshop' && $event->eventtype === 'opensubmission' && $event->visible
+        );
+        return array_values(array_map(fn($event): int => (int) $event->timestart, $starts));
+    }
+
+    /**
+     * Tests the calendar shows the start the user gets from their groups: a group that does not set the start counts with
+     * the workshop one, which is earlier, so a member of both groups sees the workshop start, and a member of the group
+     * with the later start sees that one.
+     */
+    public function test_calendar_group_starts(): void {
+        $later = $this->getDataGenerator()->create_group(['courseid' => $this->course->id]);
+        $endonly = $this->getDataGenerator()->create_group(['courseid' => $this->course->id]);
+        $both = $this->getDataGenerator()->create_and_enrol($this->course, 'student');
+        groups_add_member($later->id, $both->id);
+        groups_add_member($endonly->id, $both->id);
+        groups_add_member($later->id, $this->other->id);
+        $this->get_manager()->save_override(['groupid' => $later->id, 'submissionstart' => $this->now - 2 * DAYSECS]);
+        $this->get_manager()->save_override(['groupid' => $endonly->id, 'submissionend' => $this->now + DAYSECS]);
+
+        $this->assertSame([$this->now - 3 * DAYSECS], $this->get_calendar_submission_starts($both));
+        $this->assertSame([$this->now - 2 * DAYSECS], $this->get_calendar_submission_starts($this->other));
+        $this->assertSame([$this->now - 3 * DAYSECS], $this->get_calendar_submission_starts($this->student));
+        $this->assertFalse(calendar::needs_repair((int) $this->workshop->cmid));
+    }
+
+    /**
+     * Tests the overrides list warns about the dates that do not restrict the user, as an override only extends.
+     */
+    public function test_ineffective_dates(): void {
+        $manager = $this->get_manager();
+        $id = $manager->save_override([
+            'userid' => $this->student->id,
+            'submissionstart' => $this->now - DAYSECS,
+            'submissionend' => $this->now + DAYSECS,
+        ]);
+        $override = $manager->get_all_overrides()[$id];
+
+        $warnings = $manager->get_ineffective_dates((array) $override);
+
+        $this->assertSame(['submissionstart'], array_keys($warnings));
+        $this->assertSame(get_string('ineffectivedate', 'local_modoverrides', [
+            'setting' => get_string('submissionstart', 'mod_workshop'),
+            'message' => get_string('ineffectivestart', 'local_modoverrides'),
+        ]), $warnings['submissionstart']);
+    }
+
+    /**
      * Tests the course page and the activity header show the dates of the student, from the custom data.
      */
     public function test_own_dates_in_course_page(): void {

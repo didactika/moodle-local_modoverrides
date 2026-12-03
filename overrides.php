@@ -152,10 +152,15 @@ foreach ($overrides as $override) {
 
     $fields = [];
     $values = [];
+    $ineffective = $manager->get_ineffective_dates((array) $override);
     foreach ($settings as $name => $setting) {
         if (isset($override->$name)) {
             $fields[] = (string) $setting['label'];
-            $values[] = $override->$name > 0 ? userdate($override->$name) : (string) $setting['none'];
+            $value = $override->$name > 0 ? userdate($override->$name) : (string) $setting['none'];
+            if (isset($ineffective[$name])) {
+                $value .= ' ' . $OUTPUT->pix_icon('i/warning', $ineffective[$name], 'moodle', ['class' => 'text-warning']);
+            }
+            $values[] = $value;
         }
     }
 

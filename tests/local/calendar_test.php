@@ -99,6 +99,26 @@ final class calendar_test extends \advanced_testcase {
     }
 
     /**
+     * Tests saving an override only changes its own events, so an activity with many overrides does not create all their
+     * events again.
+     */
+    public function test_saving_keeps_other_events(): void {
+        global $DB;
+        $student = $this->getDataGenerator()->create_and_enrol($this->course, 'student');
+        $other = $this->getDataGenerator()->create_and_enrol($this->course, 'student');
+        $this->manager->save_override(['userid' => $student->id, 'duedate' => self::NOW + 2 * DAYSECS]);
+        $params = ['modulename' => 'forum', 'instance' => $this->forum->id, 'userid' => $student->id];
+        $eventid = $DB->get_field('event', 'id', $params, MUST_EXIST);
+
+        $id = $this->manager->save_override(['userid' => $other->id, 'duedate' => self::NOW + 3 * DAYSECS]);
+        $this->manager->save_override(['id' => $id, 'userid' => $other->id, 'duedate' => self::NOW + 4 * DAYSECS]);
+
+        $this->assertEquals($eventid, $DB->get_field('event', 'id', $params, MUST_EXIST));
+        $this->assertSame([self::NOW + 4 * DAYSECS], $this->get_due_dates($other));
+        $this->assertFalse(calendar::needs_repair((int) $this->forum->cmid));
+    }
+
+    /**
      * Tests an override that does not set the due date keeps the forum event.
      */
     public function test_override_without_due_date(): void {

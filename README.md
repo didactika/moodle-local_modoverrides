@@ -11,8 +11,11 @@ Supported activities:
 | Workshop | Submissions open and deadline, assessment open and deadline | Submit or assess outside the workshop dates, in the current phase |
 
 An override only extends: the activity dates still block everyone, and the user gets past them only while their own
-dates allow it. Other activities (choice, feedback, SCORM, database) check their dates without any capability that lets
-a user act outside them, so they can not be supported without changing core.
+dates allow it. An override that tries to restrict, such as a cut-off date earlier than the forum one, is saved, but the
+teacher is warned after saving it and in the list of overrides that those dates have no effect.
+
+Other activities (choice, feedback, SCORM, database) check their dates without any capability that lets a user act
+outside them, so they can not be supported without changing core.
 
 ## How it works
 
@@ -32,7 +35,13 @@ a user act outside them, so they can not be supported without changing core.
   stopped are applied by the next run.
 - Whenever the activity calls `require_login()` (its pages, submitted forms and the web services used by the mobile
   app), only the current user is checked in that activity, so their extension starts and ends on time even if cron is
-  late or stopped.
+  late or stopped. Only their own overrides and those of their groups are loaded, however many the activity has.
+- The course page only shows each student their own dates and does not change roles, as nothing can be posted or
+  submitted from it. It runs the same few queries however many activities of the course have overrides, and one for a
+  student without any.
+- Saving an override only changes the calendar events that differ, users added to a group are synchronised together,
+  and enrolling a user only checks the activities with an override of theirs, so bulk changes such as a cohort sync stay
+  cheap.
 - When a user is unenrolled, core removes their roles, ours included, and the plugin does not give it back while they
   are not enrolled. Their overrides are kept, like in quiz and assignment, and apply again if they come back. When a
   user is deleted, their overrides are deleted too, and so are the overrides of a deleted course.
@@ -65,8 +74,10 @@ a user act outside them, so they can not be supported without changing core.
 - The forum page header and the course page show when posting opens for the student and their due date, and a
   discussion shows their due date notice.
 - The forum shows its "cut-off date reached" or due date notice from core, with no hook to change it. When it does not
-  apply to the student, the plugin adds a body class and `styles.css` hides that notice by its place in the page, not by
-  its text, so it works in every language.
+  apply to the student, the plugin adds a body class, and `styles.css` keeps the information notices of the discussion
+  list or the discussion hidden until the script `local_modoverrides/hide_notice` has found the ones of the forum dates by
+  their text, which the page gives in the language of the student. Only those are hidden, and the other notices, such as
+  a locked discussion, are shown. The notice is never seen before it is hidden.
 
 ### Workshop
 

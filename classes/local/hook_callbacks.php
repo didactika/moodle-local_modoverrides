@@ -70,35 +70,29 @@ class hook_callbacks {
     }
 
     /**
-     * Shows the current user their own dates in the activities of the course page. Courses without overrides only run
-     * one query.
+     * Shows the current user their own dates in the activities of the course page.
+     *
+     * It only reads, and runs the same few queries however many activities have overrides: one for a user without any.
+     * The role is not changed here, as nothing can be posted or submitted from the course page: the user gets it when
+     * they open the activity, or from the scheduled task.
      *
      * @param \stdClass $course The course.
      */
     private static function show_dates_in_course(\stdClass $course): void {
+        global $USER;
+
         try {
-            $cmids = override_manager::get_cmids_in_course((int) $course->id);
-            if (empty($cmids)) {
-                return;
-            }
             $modinfo = get_fast_modinfo($course);
+            $windows = access_sync::get_windows_in_course($modinfo, (int) $USER->id);
         } catch (\Throwable $e) {
             self::report_error($e);
             return;
         }
 
-        foreach ($cmids as $cmid) {
-            $cm = $modinfo->get_cms()[$cmid] ?? null;
-            $adapter = $cm ? adapters::get($cm->modname) : null;
-            if (!$adapter) {
-                continue;
-            }
-            $checked = self::check_current_user($cm);
-            if ($checked === null) {
-                continue;
-            }
+        foreach ($windows as $cmid => $window) {
+            $cm = $modinfo->get_cm($cmid);
             try {
-                $adapter->show_dates_in_course($cm, $checked['window'], $course);
+                adapters::get($cm->modname)->show_dates_in_course($cm, $window, $course);
             } catch (\Throwable $e) {
                 self::report_error($e);
             }
@@ -124,7 +118,8 @@ class hook_callbacks {
                     $cm = $adapter->get_request_cm() ?? $cm;
                 }
             }
-            if (!$cm) {
+            if (!$cm || (isset($cm->modname) && !adapters::is_supported($cm->modname))) {
+                // Every activity calls require_login(), so the unsupported ones return before loading anything.
                 return;
             }
             if (!$cm instanceof \cm_info) {
@@ -210,6 +205,7 @@ class hook_callbacks {
     /**
      * Synchronises the given users in every activity where the group has an override.
      *
+     * The users are synchronised together in each activity, as a group sync or a cohort can add hundreds at once.
      * An error never stops the group change: it is reported and the users are checked again on their next visit.
      *
      * @param int $groupid The group id.
@@ -221,9 +217,7 @@ class hook_callbacks {
         try {
             $cmids = $DB->get_fieldset(override_manager::TABLE, 'cmid', ['groupid' => $groupid]);
             foreach ($cmids as $cmid) {
-                foreach ($userids as $userid) {
-                    access_sync::sync_user((int) $cmid, (int) $userid);
-                }
+                access_sync::sync_users((int) $cmid, array_map('intval', $userids));
             }
         } catch (\Throwable $e) {
             self::report_error($e);

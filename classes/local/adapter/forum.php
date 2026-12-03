@@ -36,7 +36,7 @@ use stdClass;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class forum extends base {
-    /** @var string Body class that hides the first information notice of the forum, see styles.css. */
+    /** @var string Body class that hides the notices of the forum dates, see styles.css and amd/src/hide_notice.js. */
     public const HIDE_NOTICE_CLASS = 'local-modoverrides-hidenotice';
 
     /** @var string Class of the dates of the user in the course page, see styles.css. */
@@ -98,6 +98,30 @@ class forum extends base {
             $errors['cutoffdate'] = new lang_string('cutoffdatevalidation', 'mod_forum');
         }
         return $errors;
+    }
+
+    /**
+     * Returns the dates that can not let the user post when the forum does not, the only thing an override can do.
+     *
+     * The cut-off date only extends after the forum one. The posting start only matters once the forum cut-off date has
+     * passed, as everyone can post before it. The due date does not limit posting, it is only shown to the user.
+     *
+     * @param stdClass $instance The forum record.
+     * @param array $dates The dates the override sets, null where it does not set them.
+     * @return lang_string[] Indexed by setting name.
+     */
+    #[\Override]
+    public function get_ineffective_dates(stdClass $instance, array $dates): array {
+        $forumcutoff = (int) $instance->cutoffdate;
+        $reasons = array_filter([
+            'cutoffdate' => $this->get_ineffective_reason(self::END, $dates['cutoffdate'] ?? null, $forumcutoff),
+        ]);
+
+        $from = $dates['allowpostingfrom'] ?? null;
+        if (!empty($from) && ($forumcutoff === 0 || $from < $forumcutoff)) {
+            $reasons['allowpostingfrom'] = new lang_string('ineffectivepostingfrom', 'local_modoverrides');
+        }
+        return $reasons;
     }
 
     #[\Override]
@@ -189,10 +213,33 @@ class forum extends base {
 
         if ($hidenotice) {
             $PAGE->add_body_class(self::HIDE_NOTICE_CLASS);
+            $PAGE->requires->js_call_amd('local_modoverrides/hide_notice', 'init', [$this->get_forum_notices($forum, $now)]);
         }
         if ($PAGE->pagetype === 'mod-forum-view' && ($window['allowpostingfrom'] > 0 || $duechanged)) {
             $this->show_dates_in_header($cm, $window, $now);
         }
+    }
+
+    /**
+     * Returns the notices the forum can show about its own dates, as it renders them for the current user.
+     *
+     * The discussion list shows the cut-off date one, and a discussion the cut-off date one or else a due date one (see
+     * mod_forum\local\renderers). They are found in the page by these texts, so only these notices are hidden.
+     *
+     * @param stdClass $forum The forum record.
+     * @param int $now The current time.
+     * @return string[]
+     */
+    private function get_forum_notices(stdClass $forum, int $now): array {
+        $notices = [];
+        if ($forum->cutoffdate > 0 && $forum->cutoffdate < $now) {
+            $notices[] = get_string('cutoffdatereached', 'mod_forum');
+        }
+        if ($forum->duedate > 0) {
+            $notices[] = get_string('thisforumisdue', 'mod_forum', userdate($forum->duedate));
+            $notices[] = get_string('thisforumhasduedate', 'mod_forum', userdate($forum->duedate));
+        }
+        return $notices;
     }
 
     /**

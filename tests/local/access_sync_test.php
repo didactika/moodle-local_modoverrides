@@ -178,6 +178,57 @@ final class access_sync_test extends \advanced_testcase {
     }
 
     /**
+     * Tests many users of a group are synchronised at once, with the teachers among them still exempt.
+     */
+    public function test_sync_many_users(): void {
+        $group = $this->getDataGenerator()->create_group(['courseid' => $this->course->id]);
+        $this->add_override(['groupid' => $group->id, 'cutoffdate' => $this->now + DAYSECS]);
+        $students = [];
+        for ($i = 0; $i < 25; $i++) {
+            $students[] = $this->getDataGenerator()->create_and_enrol($this->course, 'student');
+        }
+        $teacher = $this->getDataGenerator()->create_and_enrol($this->course, 'editingteacher');
+        $outsider = $this->getDataGenerator()->create_and_enrol($this->course, 'student');
+        foreach ([...$students, $teacher] as $user) {
+            // Added without the group hooks, so the users are only synchronised below.
+            $this->getDataGenerator()->create_group_member(['groupid' => $group->id, 'userid' => $user->id]);
+        }
+
+        access_sync::sync_users((int) $this->forum->cmid, array_map(
+            fn(\stdClass $user): int => (int) $user->id,
+            [...$students, $teacher, $outsider]
+        ));
+
+        foreach ($students as $student) {
+            $this->assertSame([roles::get_extended_roleid()], $this->get_plugin_roleids((int) $student->id));
+        }
+        $this->assertSame([], $this->get_plugin_roleids((int) $teacher->id));
+        $this->assertSame([], $this->get_plugin_roleids((int) $outsider->id));
+    }
+
+    /**
+     * Tests checking a user only applies their own overrides and those of their groups, among many of the activity.
+     */
+    public function test_check_current_user_among_many_overrides(): void {
+        $student = $this->getDataGenerator()->create_and_enrol($this->course, 'student');
+        $group = $this->getDataGenerator()->create_group(['courseid' => $this->course->id]);
+        $this->getDataGenerator()->create_group_member(['groupid' => $group->id, 'userid' => $student->id]);
+        for ($i = 0; $i < 5; $i++) {
+            $other = $this->getDataGenerator()->create_and_enrol($this->course, 'student');
+            $this->add_override(['userid' => $other->id, 'cutoffdate' => $this->now - HOURSECS]);
+        }
+        $this->add_override(['groupid' => $group->id, 'cutoffdate' => $this->now + DAYSECS]);
+        $this->add_override(['userid' => $student->id, 'allowpostingfrom' => $this->now - HOURSECS]);
+
+        $this->setUser($student);
+        $result = access_sync::check_current_user(get_fast_modinfo($this->course)->get_cm($this->forum->cmid));
+
+        $this->assertTrue($result['extended']);
+        $this->assertSame($this->now - HOURSECS, $result['window']['allowpostingfrom']);
+        $this->assertSame($this->now + DAYSECS, $result['window']['cutoffdate']);
+    }
+
+    /**
      * Tests roles are removed when the override no longer exists.
      */
     public function test_roles_removed_without_override(): void {

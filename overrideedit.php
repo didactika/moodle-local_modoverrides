@@ -74,14 +74,16 @@ foreach ($manager->get_setting_names() as $key) {
     }
 }
 
-// When duplicating, the user or group and the id will change.
-if ($action === 'duplicate') {
-    $override->id = null;
-    $override->userid = null;
-    $override->groupid = null;
-}
-
+// Before the duplicate clears the group, so a copy of a group override stays a group override.
 $groupmode = !empty($data->groupid) || ($action === 'addgroup' && empty($overrideid));
+
+// When duplicating, the user or group and the id will change. The form data is cleared too, or the selector would
+// start on the group of the copied override, which already has one.
+if ($action === 'duplicate') {
+    $override->id = $data->id = null;
+    $override->userid = $data->userid = null;
+    $override->groupid = $data->groupid = null;
+}
 
 $listparams = ['cmid' => $cm->id, 'mode' => $groupmode ? 'group' : 'user'];
 $overridelisturl = new moodle_url('/local/modoverrides/overrides.php', $listparams);
@@ -101,6 +103,11 @@ if ($mform->is_cancelled()) {
     }
 
     $id = $manager->save_override((array) $fromform);
+
+    // An override can only extend the activity dates: the teacher is warned about the dates that do not restrict the user.
+    foreach ($manager->get_ineffective_dates((array) $fromform) as $warning) {
+        \core\notification::warning($warning);
+    }
 
     if (!empty($fromform->submitbutton)) {
         redirect($overridelisturl);

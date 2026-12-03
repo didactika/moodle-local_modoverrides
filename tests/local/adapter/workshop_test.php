@@ -103,4 +103,50 @@ final class workshop_test extends \basic_testcase {
         $result = (new workshop())->validate(array_combine($names, $dates));
         $this->assertEqualsCanonicalizing($errors, array_keys($result));
     }
+
+    /**
+     * Data provider for {@see test_get_ineffective_dates}.
+     *
+     * @return array
+     */
+    public static function ineffective_dates_provider(): array {
+        return [
+            'Later deadline' => [[], ['submissionend' => 800], []],
+            'No deadline' => [[], ['submissionend' => 0], []],
+            'Earlier deadline' => [[], ['submissionend' => 400], ['submissionend' => 'ineffectiveend']],
+            'Deadline in a workshop without one' => [
+                ['submissionend' => 0],
+                ['submissionend' => 800],
+                ['submissionend' => 'ineffectiveend'],
+            ],
+            'Earlier start' => [[], ['submissionstart' => 50], []],
+            'Later start' => [[], ['submissionstart' => 200], ['submissionstart' => 'ineffectivestart']],
+            'Start in a workshop without one' => [
+                ['assessmentstart' => 0],
+                ['assessmentstart' => 700],
+                ['assessmentstart' => 'ineffectivestart'],
+            ],
+            'Some of each' => [
+                [],
+                ['submissionstart' => 200, 'submissionend' => 800, 'assessmentend' => 700],
+                ['submissionstart' => 'ineffectivestart', 'assessmentend' => 'ineffectiveend'],
+            ],
+            'Dates not set' => [[], ['submissionstart' => null, 'submissionend' => null], []],
+        ];
+    }
+
+    /**
+     * Tests the dates that can not extend the workshop dates are found, as an override only extends.
+     *
+     * @param array $workshopdates The workshop dates that change from {@see workshop()}.
+     * @param array $dates The dates of the override.
+     * @param string[] $expected The string identifiers of the warnings, indexed by setting name.
+     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('ineffective_dates_provider')]
+    public function test_get_ineffective_dates(array $workshopdates, array $dates, array $expected): void {
+        $instance = (object) ($workshopdates + (array) self::workshop(20));
+        $result = (new workshop())->get_ineffective_dates($instance, $dates);
+        $expected = array_map(fn(string $identifier): string => get_string($identifier, 'local_modoverrides'), $expected);
+        $this->assertSame($expected, array_map('strval', $result));
+    }
 }

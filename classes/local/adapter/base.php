@@ -109,6 +109,44 @@ abstract class base {
     abstract public function validate(array $dates): array;
 
     /**
+     * Returns the dates of an override that can not take effect, as an override can only extend the module dates.
+     *
+     * They are not errors: the override can be saved, and the teacher is warned that these dates do not restrict the user.
+     *
+     * @param stdClass $instance The module record.
+     * @param array $dates The dates the override sets, indexed by setting name, null where it does not set them.
+     * @return lang_string[] Why each date has no effect, indexed by setting name.
+     */
+    public function get_ineffective_dates(stdClass $instance, array $dates): array {
+        return [];
+    }
+
+    /**
+     * Returns why a date of an override can not extend the module date, if it can not.
+     *
+     * A start only extends if it is earlier than the module one, and an end if it is later. A module without the date
+     * does not limit the user, so no override of it extends them.
+     *
+     * @param string $type {@see START} or {@see END}.
+     * @param int|null $value The date of the override, 0 for no date, or null if it does not set it.
+     * @param int $moduledate The module date, 0 for no date.
+     * @return lang_string|null
+     */
+    protected function get_ineffective_reason(string $type, ?int $value, int $moduledate): ?lang_string {
+        if (empty($value)) {
+            // Not set, or no date, which only extends.
+            return null;
+        }
+        if ($type === self::START && ($moduledate === 0 || $value > $moduledate)) {
+            return new lang_string('ineffectivestart', 'local_modoverrides');
+        }
+        if ($type === self::END && ($moduledate === 0 || $value < $moduledate)) {
+            return new lang_string('ineffectiveend', 'local_modoverrides');
+        }
+        return null;
+    }
+
+    /**
      * Returns whether the module dates block the user now and their own dates allow them, so they need the bypass.
      *
      * @param stdClass $instance The module record.

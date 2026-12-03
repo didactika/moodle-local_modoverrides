@@ -1,10 +1,15 @@
 /*
- * The forum shows its cut-off date notice, or in a discussion its due date notice, as the first information notice of the
- * discussion list or the discussion. When it does not apply to the student, the plugin adds this body class and the page
- * shows their own dates instead. The notice is found by its place in the page, so it works in every language.
+ * The forum shows its cut-off date notice, or in a discussion its due date notice, among the information notices of the
+ * discussion list or the discussion. When it does not apply to the student, the plugin adds the hidenotice body class and
+ * the page shows their own dates instead. The notices stay hidden until local_modoverrides/hide_notice has found the
+ * ones of the forum dates by their text, so they are never seen, and then the other notices are shown.
  */
-body.local-modoverrides-hidenotice [id^="discussion-list-"] > .alert-info:not(.alert-info ~ .alert-info),
-body.local-modoverrides-hidenotice [data-content="forum-discussion"] > .alert-info:not(.alert-info ~ .alert-info) {
+body.local-modoverrides-hidenotice:not(.local-modoverrides-noticechecked) [id^="discussion-list-"] > .alert-info,
+body.local-modoverrides-hidenotice:not(.local-modoverrides-noticechecked) [data-content="forum-discussion"] > .alert-info {
+    visibility: hidden;
+}
+
+body.local-modoverrides-hidenotice .local-modoverrides-hiddennotice {
     display: none;
 }
 
