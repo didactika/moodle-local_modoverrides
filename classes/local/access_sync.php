@@ -37,6 +37,9 @@ class access_sync {
         'local/modoverrides:viewoverrides',
     ];
 
+    /** @var int Up to this many users, the exempt ones are checked one by one instead of in the whole activity. */
+    private const EXEMPT_CHECK_ONE_BY_ONE = 20;
+
     /**
      * Synchronises every user affected by the overrides of an activity.
      *
@@ -54,6 +57,18 @@ class access_sync {
      */
     public static function sync_user(int $cmid, int $userid): void {
         self::sync($cmid, [$userid]);
+    }
+
+    /**
+     * Synchronises some users of an activity at once, such as the users added to a group.
+     *
+     * @param int $cmid The course module id.
+     * @param int[] $userids The user ids.
+     */
+    public static function sync_users(int $cmid, array $userids): void {
+        if (!empty($userids)) {
+            self::sync($cmid, $userids);
+        }
     }
 
     /**
@@ -79,7 +94,7 @@ class access_sync {
         }
 
         $userid = (int) $USER->id;
-        $result = self::sync((int) $cm->id, [$userid])[$userid] ?? null;
+        $result = self::sync((int) $cm->id, [$userid], $cm)[$userid] ?? null;
         if ($result === null) {
             return null;
         }
@@ -91,20 +106,92 @@ class access_sync {
     }
 
     /**
+     * Returns the dates of a user in every activity of a course where an override applies to them, without changing roles.
+     *
+     * The course page only shows the dates, so it does not need the role, which the user gets when they open the activity
+     * or from the scheduled task. It runs the same few queries however many activities have overrides.
+     *
+     * @param \course_modinfo $modinfo The course, as seen by the user.
+     * @param int $userid The user id.
+     * @return array The dates of the user (see {@see window::resolve()}), indexed by course module id.
+     */
+    public static function get_windows_in_course(\course_modinfo $modinfo, int $userid): array {
+        global $DB;
+
+        $courseid = (int) $modinfo->get_course_id();
+        $overrides = override_manager::get_user_overrides_in_course($courseid, $userid);
+        if (empty($overrides) || is_siteadmin($userid) || !is_enrolled(context_course::instance($courseid), $userid)) {
+            return [];
+        }
+
+        $bycm = [];
+        $instanceids = [];
+        $settingnames = [];
+        foreach ($overrides as $override) {
+            $cm = $modinfo->get_cms()[$override->cmid] ?? null;
+            $adapter = $cm ? adapters::get($cm->modname) : null;
+            if (!$adapter) {
+                continue;
+            }
+            $bycm[$cm->id][] = $override;
+            $instanceids[$cm->modname][] = (int) $cm->instance;
+            $settingnames = array_merge($settingnames, array_keys($adapter->get_settings()));
+        }
+        if (empty($bycm)) {
+            return [];
+        }
+        override_manager::add_dates($overrides, array_values(array_unique($settingnames)));
+
+        $instances = [];
+        foreach ($instanceids as $modname => $ids) {
+            $instances[$modname] = $DB->get_records_list($modname, 'id', array_unique($ids));
+        }
+
+        $windows = [];
+        foreach ($bycm as $cmid => $cmoverrides) {
+            $cm = $modinfo->get_cm($cmid);
+            $instance = $instances[$cm->modname][$cm->instance] ?? null;
+            if (!$instance || has_any_capability(self::EXEMPT_CAPABILITIES, context_module::instance($cmid), $userid, false)) {
+                continue;
+            }
+            $adapter = adapters::get($cm->modname);
+            $useroverride = null;
+            $groupoverrides = [];
+            foreach ($cmoverrides as $override) {
+                if (!empty($override->userid)) {
+                    $useroverride = $override;
+                } else {
+                    $groupoverrides[$override->groupid] = $override;
+                }
+            }
+            $window = window::resolve($adapter->get_settings(), $adapter->get_defaults($instance), $useroverride, $groupoverrides);
+            if ($window !== null) {
+                $windows[$cmid] = $window;
+            }
+        }
+
+        return $windows;
+    }
+
+    /**
      * Synchronises the given users of an activity, or every affected user if none is given.
      *
-     * This is the only place that decides whether a user has an extension, for a whole activity or for a single user. Only
+     * This is the only place that decides whether a user has an extension, for a whole activity or for some users. Only
      * users enrolled in the course can have one: when a user is unenrolled core removes their roles, and they must not
      * get the extended role back until they are enrolled again.
      *
+     * When some users are given, only their overrides and those of their groups are loaded, so checking a user costs
+     * the same whatever the number of overrides of the activity.
+     *
      * @param int $cmid The course module id.
      * @param int[]|null $userids The users to synchronise, or null for every affected user.
+     * @param \cm_info|null $cm The course module, if the caller has it.
      * @return array For each user id, an array with 'window' (see {@see window::resolve()}), 'applies' (whether an
      *     override applies to them: they have one and are enrolled and not exempt), 'extended' (whether they have an
      *     extension now) and 'changed' (whether their role was assigned or removed).
      */
-    private static function sync(int $cmid, ?array $userids): array {
-        $cm = get_coursemodule_from_id('', $cmid);
+    private static function sync(int $cmid, ?array $userids, ?\cm_info $cm = null): array {
+        $cm ??= get_coursemodule_from_id('', $cmid);
         $adapter = $cm ? adapters::get($cm->modname) : null;
         if (!$adapter) {
             return [];
@@ -114,9 +201,17 @@ class access_sync {
         $defaults = $adapter->get_defaults($instance);
         $context = context_module::instance($cmid);
 
+        $wholeactivity = $userids === null;
+        if ($wholeactivity) {
+            $overrides = override_manager::load_overrides($cmid, array_keys($settings));
+        } else {
+            $userids = array_values(array_unique(array_map('intval', $userids)));
+            $overrides = override_manager::load_overrides_for_users($cmid, $userids, array_keys($settings));
+        }
+
         $useroverrides = [];
         $groupoverrides = [];
-        foreach (override_manager::load_overrides($cmid, array_keys($settings)) as $override) {
+        foreach ($overrides as $override) {
             if (!empty($override->userid)) {
                 $useroverrides[$override->userid] = $override;
             } else {
@@ -124,11 +219,12 @@ class access_sync {
             }
         }
 
-        $wholeactivity = $userids === null;
-        if (!$wholeactivity) {
-            $userids = array_values(array_unique(array_map('intval', $userids)));
+        if (!$wholeactivity && count($userids) === 1) {
+            // The group overrides loaded for a single user are those of their groups.
+            $membership = [$userids[0] => array_keys($groupoverrides)];
+        } else {
+            $membership = self::get_group_membership(array_keys($groupoverrides), $userids);
         }
-        $membership = self::get_group_membership(array_keys($groupoverrides), $userids);
         $current = self::get_current_assignments($context->id, $userids);
         if ($wholeactivity) {
             $userids = array_values(array_unique(array_map(
@@ -229,6 +325,8 @@ class access_sync {
     /**
      * Returns which of the given users are enrolled in the course and not deleted.
      *
+     * A single user is checked with is_enrolled(), which uses the enrolments cached in the session of the current user.
+     *
      * @param int $courseid The course id.
      * @param int[] $userids The user ids.
      * @return array User ids as keys.
@@ -236,7 +334,13 @@ class access_sync {
     private static function get_enrolled_users(int $courseid, array $userids): array {
         global $DB;
 
-        [$enrolledsql, $params] = get_enrolled_sql(context_course::instance($courseid), '', 0, false);
+        $coursecontext = context_course::instance($courseid);
+        if (count($userids) === 1) {
+            $userid = reset($userids);
+            return is_enrolled($coursecontext, $userid) ? [$userid => true] : [];
+        }
+
+        [$enrolledsql, $params] = get_enrolled_sql($coursecontext, '', 0, false);
         [$usersql, $userparams] = $DB->get_in_or_equal($userids, SQL_PARAMS_NAMED, 'user');
         $sql = "SELECT u.id
                   FROM {user} u
@@ -254,9 +358,10 @@ class access_sync {
      * @return array User ids as keys.
      */
     private static function get_exempt_users(context_module $context, ?array $userids): array {
-        if ($userids === null) {
+        if ($userids === null || count($userids) > self::EXEMPT_CHECK_ONE_BY_ONE) {
             // One query for the whole activity, instead of loading the permissions of every user.
-            return get_users_by_capability($context, self::EXEMPT_CAPABILITIES, 'u.id');
+            $exempt = get_users_by_capability($context, self::EXEMPT_CAPABILITIES, 'u.id');
+            return $userids === null ? $exempt : array_intersect_key($exempt, array_flip($userids));
         }
 
         $exempt = [];

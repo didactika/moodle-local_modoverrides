@@ -53,11 +53,15 @@ class calendar {
     }
 
     /**
-     * Creates the events of the overrides of an activity again.
+     * Updates the events of the overrides of an activity to the ones its overrides should have.
+     *
+     * Only the events that changed are deleted and created, so saving one override of an activity with hundreds of them
+     * does not create all their events again.
      *
      * The modules look up their own events by activity only when they are saved (forum_update_calendar() and
      * workshop_calendar_update()), so they may update or delete one of these events instead of their own. In that case
-     * $repairmoduleevents updates the module events again once these events are deleted, so the module finds its own.
+     * $repairmoduleevents deletes these events, updates the module events again, so the module finds its own, and then
+     * creates these events again.
      *
      * @param int $cmid The course module id.
      * @param bool $repairmoduleevents Whether to update the module events again, after the activity was updated.
@@ -76,16 +80,47 @@ class calendar {
 
         self::$updating++;
         try {
-            self::delete_events($adapter, (int) $instance->id);
             if ($repairmoduleevents) {
+                self::delete_events($adapter, (int) $instance->id);
                 $adapter->refresh_module_events($instance, $cmid);
             }
+
+            $missing = [];
             foreach (self::get_expected_events($adapter, $instance, $cm) as $event) {
-                calendar_event::create($event, false);
+                $missing[self::get_event_key($event)][] = $event;
+            }
+            foreach (self::get_current_events($adapter, (int) $instance->id) as $record) {
+                $key = self::get_event_key($record);
+                if (!empty($missing[$key])) {
+                    // The event is already right.
+                    array_pop($missing[$key]);
+                } else {
+                    calendar_event::load($record)->delete();
+                }
+            }
+            foreach ($missing as $events) {
+                foreach ($events as $event) {
+                    calendar_event::create($event, false);
+                }
             }
         } finally {
             self::$updating--;
         }
+    }
+
+    /**
+     * Returns the events of the overrides of an activity.
+     *
+     * @param base $adapter The adapter of the module.
+     * @param int $instanceid The activity id.
+     * @return stdClass[] The event records.
+     */
+    private static function get_current_events(base $adapter, int $instanceid): array {
+        global $DB;
+
+        [$select, $params] = self::get_module_select($adapter);
+        $params['instance'] = $instanceid;
+        return array_values($DB->get_records_select('event', "$select AND instance = :instance", $params));
     }
 
     /**
@@ -98,8 +133,6 @@ class calendar {
      * @return bool
      */
     public static function needs_repair(int $cmid): bool {
-        global $DB;
-
         $cm = get_coursemodule_from_id('', $cmid);
         $adapter = $cm ? adapters::get($cm->modname) : null;
         if (!$adapter) {
@@ -108,9 +141,7 @@ class calendar {
         $instance = $adapter->get_instance((int) $cm->instance);
 
         $expected = array_map([self::class, 'get_event_key'], self::get_expected_events($adapter, $instance, $cm));
-        [$select, $params] = self::get_module_select($adapter);
-        $records = $DB->get_records_select('event', "$select AND instance = :instance", $params + ['instance' => $instance->id]);
-        $current = array_map([self::class, 'get_event_key'], array_values($records));
+        $current = array_map([self::class, 'get_event_key'], self::get_current_events($adapter, (int) $instance->id));
         sort($expected);
         sort($current);
 
@@ -127,7 +158,8 @@ class calendar {
         // The calendar saves who created a group event as its user, so the user only tells a user event (with no course).
         $userid = empty($event->courseid) ? (int) ($event->userid ?? 0) : 0;
         $key = $event->eventtype . '|' . $userid;
-        foreach (['courseid', 'groupid', 'timestart', 'priority', 'visible'] as $field) {
+        // The type is kept as the workshop start events change it with the end date of the override.
+        foreach (['courseid', 'groupid', 'timestart', 'priority', 'visible', 'type'] as $field) {
             $key .= '|' . (int) ($event->$field ?? 0);
         }
         return $key;
@@ -150,26 +182,26 @@ class calendar {
         $groupoverrides = array_filter($overrides, fn(stdClass $override): bool => !empty($override->groupid));
 
         $events = [];
-        foreach ($adapter->get_event_types() as $setting => $eventtype) {
+        foreach (array_keys($adapter->get_event_types()) as $setting) {
+            $isend = $settings[$setting]['type'] === base::END;
+            $grouptimes = self::get_group_times($groupoverrides, $setting, $isend, $defaults[$setting]);
+
             // A hidden event needs a date the calendar finds with the events it hides: the activity one, or the latest of
             // the groups.
-            $groupsetting = array_filter($groupoverrides, fn(stdClass $override): bool => $override->$setting !== null);
-            $hiddentime = $defaults[$setting] ?: (int) max([0, ...array_column($groupsetting, $setting)]);
+            $hiddentime = $defaults[$setting] ?: (int) max([0, ...$grouptimes]);
 
             $priority = CALENDAR_EVENT_USER_OVERRIDE_PRIORITY;
             foreach ($useroverrides as $override) {
-                $events[] = self::get_event($adapter, $instance, $cm, $override, $setting, $priority, $hiddentime, $defaults);
+                $time = $override->$setting;
+                $events[] = self::get_event($adapter, $instance, $cm, $override, $setting, $time, $priority, $hiddentime);
             }
 
             // The same rule as the window: no date wins, then the latest end or the earliest start.
-            $isend = $settings[$setting]['type'] === base::END;
-            usort($groupsetting, function (stdClass $a, stdClass $b) use ($setting, $isend): int {
-                $keya = [$a->$setting !== 0, $isend ? -$a->$setting : $a->$setting];
-                $keyb = [$b->$setting !== 0, $isend ? -$b->$setting : $b->$setting];
-                return $keya <=> $keyb;
-            });
-            foreach ($groupsetting as $index => $override) {
-                $events[] = self::get_event($adapter, $instance, $cm, $override, $setting, $index + 1, $hiddentime, $defaults);
+            uasort($grouptimes, fn(int $a, int $b): int => [$a !== 0, $isend ? -$a : $a] <=> [$b !== 0, $isend ? -$b : $b]);
+            $priority = 1;
+            foreach ($grouptimes as $id => $time) {
+                $override = $groupoverrides[$id];
+                $events[] = self::get_event($adapter, $instance, $cm, $override, $setting, $time, $priority++, $hiddentime);
             }
         }
 
@@ -177,16 +209,47 @@ class calendar {
     }
 
     /**
-     * Returns the event of a date of an override, if it sets it.
+     * Returns the date of each group override that needs an event for a setting, with the same rule as the window.
+     *
+     * For an end, only the groups that set it count, as in {@see window::resolve()}. For a start, the window counts a
+     * group that does not set it with the activity date, as the earliest start wins. So once a group sets a start, the
+     * groups that do not set it get an event with the activity date too, or a user in both groups would see the start of
+     * the first group in the calendar instead of the activity one, which is their start.
+     *
+     * @param stdClass[] $groupoverrides The group overrides of the activity, with their dates.
+     * @param string $setting The setting name.
+     * @param bool $isend Whether the setting is an end.
+     * @param int $default The activity date.
+     * @return int[] Dates indexed by override id.
+     */
+    private static function get_group_times(array $groupoverrides, string $setting, bool $isend, int $default): array {
+        $times = [];
+        foreach ($groupoverrides as $id => $override) {
+            if ($override->$setting !== null) {
+                $times[$id] = (int) $override->$setting;
+            }
+        }
+        if ($isend || empty($times)) {
+            return $times;
+        }
+
+        foreach ($groupoverrides as $id => $override) {
+            $times[$id] ??= $default;
+        }
+        return $times;
+    }
+
+    /**
+     * Returns the event of a date of an override, if it has one.
      *
      * @param base $adapter The adapter of the module.
      * @param stdClass $instance The activity record.
      * @param stdClass $cm The course module.
      * @param stdClass $override The override, with its dates.
      * @param string $setting The setting name.
+     * @param int|null $time The date of the event, 0 for no date, or null if the override inherits it.
      * @param int $priority The event priority, the lowest one wins.
      * @param int $hiddentime The date of a hidden event.
-     * @param int[] $defaults The activity dates.
      * @return stdClass|null The event, or null if the override has none for the date.
      */
     private static function get_event(
@@ -195,11 +258,10 @@ class calendar {
         stdClass $cm,
         stdClass $override,
         string $setting,
+        ?int $time,
         int $priority,
         int $hiddentime,
-        array $defaults,
     ): ?stdClass {
-        $time = $override->$setting;
         if ($time === null) {
             // The user or group inherits the date, so they see the activity event or the one of a group.
             return null;
@@ -210,7 +272,7 @@ class calendar {
         }
 
         $dates = [];
-        foreach ($defaults as $name => $default) {
+        foreach ($adapter->get_defaults($instance) as $name => $default) {
             $dates[$name] = $override->$name ?? $default;
         }
 

@@ -86,4 +86,45 @@ final class forum_test extends \basic_testcase {
         $result = (new forum())->validate(['allowpostingfrom' => $from, 'duedate' => $due, 'cutoffdate' => $until]);
         $this->assertSame($errors, array_keys($result));
     }
+
+    /**
+     * Data provider for {@see test_get_ineffective_dates}.
+     *
+     * @return array
+     */
+    public static function ineffective_dates_provider(): array {
+        return [
+            'Later cut-off date' => [1000, ['cutoffdate' => 2000], []],
+            'No cut-off date' => [1000, ['cutoffdate' => 0], []],
+            'Earlier cut-off date' => [1000, ['cutoffdate' => 500], ['cutoffdate' => 'ineffectiveend']],
+            'Cut-off date in a forum without one' => [0, ['cutoffdate' => 2000], ['cutoffdate' => 'ineffectiveend']],
+            'Posting start after the forum cut-off date' => [1000, ['allowpostingfrom' => 1500], []],
+            'Posting start before the forum cut-off date' => [
+                1000,
+                ['allowpostingfrom' => 500],
+                ['allowpostingfrom' => 'ineffectivepostingfrom'],
+            ],
+            'Posting start in a forum without cut-off date' => [
+                0,
+                ['allowpostingfrom' => 1500],
+                ['allowpostingfrom' => 'ineffectivepostingfrom'],
+            ],
+            'Earlier due date, only shown' => [1000, ['duedate' => 100], []],
+            'Dates not set' => [1000, ['allowpostingfrom' => null, 'duedate' => null, 'cutoffdate' => null], []],
+        ];
+    }
+
+    /**
+     * Tests the dates that can not let the user post when the forum does not are found, as an override only extends.
+     *
+     * @dataProvider ineffective_dates_provider
+     * @param int $forumcutoff Forum cut-off date.
+     * @param array $dates The dates of the override.
+     * @param string[] $expected The string identifiers of the warnings, indexed by setting name.
+     */
+    public function test_get_ineffective_dates(int $forumcutoff, array $dates, array $expected): void {
+        $result = (new forum())->get_ineffective_dates((object) ['cutoffdate' => $forumcutoff], $dates);
+        $expected = array_map(fn(string $identifier): string => get_string($identifier, 'local_modoverrides'), $expected);
+        $this->assertSame($expected, array_map('strval', $result));
+    }
 }

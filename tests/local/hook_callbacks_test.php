@@ -315,6 +315,75 @@ final class hook_callbacks_test extends \advanced_testcase {
         hook_callbacks::before_http_headers($hook);
         $this->assertEmpty(\core\notification::fetch());
         $this->assertStringContainsString(adapter\forum::HIDE_NOTICE_CLASS, $PAGE->bodyclasses);
+
+        // The script that hides the notice gets its text, so it hides that notice only.
+        $endcode = $PAGE->requires->get_end_code();
+        $this->assertStringContainsString('local_modoverrides/hide_notice', $endcode);
+        $this->assertStringContainsString(json_encode(get_string('cutoffdatereached', 'mod_forum')), $endcode);
+    }
+
+    /**
+     * Opens the course page as a user, running the hook the page runs before its header.
+     *
+     * @param \stdClass $user The user.
+     */
+    private function open_course_as(\stdClass $user): void {
+        global $PAGE;
+        $this->setUser($user);
+        get_fast_modinfo(0, 0, true);
+        $PAGE = new \moodle_page();
+        $PAGE->set_url(new \moodle_url('/course/view.php', ['id' => $this->course->id]));
+        $PAGE->set_course($this->course);
+        $PAGE->set_pagetype('course-view-topics');
+        hook_callbacks::before_http_headers(new \core\hook\output\before_http_headers($PAGE->get_renderer('core')));
+    }
+
+    /**
+     * Tests the course page only shows the dates and does not change roles, which the student gets in the forum.
+     */
+    public function test_course_page_does_not_change_roles(): void {
+        $student = $this->getDataGenerator()->create_and_enrol($this->course, 'student');
+        $manager = new override_manager(get_fast_modinfo($this->course)->get_cm($this->forum->cmid));
+        $manager->save_override(['userid' => $student->id, 'cutoffdate' => self::NOW + HOURSECS]);
+        $this->assertTrue($this->is_extended((int) $student->id));
+
+        $this->mock_clock_with_frozen(self::NOW + HOURSECS + 1);
+        $this->open_course_as($student);
+        $this->assertTrue($this->is_extended((int) $student->id));
+
+        $this->open_forum_as($student);
+        $this->assertFalse($this->is_extended((int) $student->id));
+    }
+
+    /**
+     * Tests the course page runs the same queries however many activities of the course have overrides.
+     */
+    public function test_course_page_queries_do_not_grow(): void {
+        global $DB;
+        $student = $this->getDataGenerator()->create_and_enrol($this->course, 'student');
+        groups_add_member($this->group->id, $student->id);
+
+        $countreads = function () use ($DB, $student): int {
+            $this->setUser($student);
+            get_fast_modinfo($this->course);
+            \context_helper::preload_course((int) $this->course->id);
+            $reads = $DB->perf_get_reads();
+            $this->open_course_as($student);
+            return $DB->perf_get_reads() - $reads;
+        };
+        // The course page itself builds the course cache: it is built here before counting.
+        $this->open_course_as($student);
+        $reads = $countreads();
+
+        $this->setAdminUser();
+        for ($i = 0; $i < 5; $i++) {
+            $forum = $this->getDataGenerator()->create_module('forum', ['course' => $this->course->id, 'duedate' => self::NOW]);
+            $manager = new override_manager(get_fast_modinfo($this->course)->get_cm($forum->cmid));
+            $manager->save_override(['userid' => $student->id, 'duedate' => self::NOW + DAYSECS]);
+        }
+        $this->open_course_as($student);
+
+        $this->assertSame($reads, $countreads());
     }
 
     /**

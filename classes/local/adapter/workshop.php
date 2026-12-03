@@ -101,6 +101,18 @@ class workshop extends base {
     }
 
     #[\Override]
+    public function get_ineffective_dates(stdClass $instance, array $dates): array {
+        $reasons = [];
+        foreach ($this->get_settings() as $name => $setting) {
+            $reason = $this->get_ineffective_reason($setting['type'], $dates[$name] ?? null, (int) $instance->$name);
+            if ($reason) {
+                $reasons[$name] = $reason;
+            }
+        }
+        return $reasons;
+    }
+
+    #[\Override]
     public function is_extended(stdClass $instance, array $window, int $now): bool {
         $phase = match ((int) $instance->phase) {
             self::PHASE_SUBMISSION => 'submission',

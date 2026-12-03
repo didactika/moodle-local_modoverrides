@@ -121,6 +121,63 @@ class override_manager {
     }
 
     /**
+     * Returns only the overrides of an activity that apply to some users: their own and those of their groups.
+     *
+     * An activity can have hundreds of overrides, and checking one user must not load all of them.
+     *
+     * @param int $cmid The course module id.
+     * @param int[] $userids The user ids, not empty.
+     * @param string[] $settingnames The names of the dates.
+     * @return stdClass[] Indexed by override id, with their dates as properties, null where they do not set them.
+     */
+    public static function load_overrides_for_users(int $cmid, array $userids, array $settingnames): array {
+        global $DB;
+
+        [$usersql, $params] = $DB->get_in_or_equal($userids, SQL_PARAMS_NAMED, 'user');
+        [$membersql, $memberparams] = $DB->get_in_or_equal($userids, SQL_PARAMS_NAMED, 'member');
+        $select = "cmid = :cmid
+                   AND (userid $usersql OR groupid IN (SELECT gm.groupid FROM {groups_members} gm WHERE gm.userid $membersql))";
+        $overrides = $DB->get_records_select(self::TABLE, $select, $params + $memberparams + ['cmid' => $cmid], 'id');
+        self::add_dates($overrides, $settingnames);
+        return $overrides;
+    }
+
+    /**
+     * Returns the overrides of the activities of a course that apply to a user: their own and those of their groups.
+     *
+     * @param int $courseid The course id.
+     * @param int $userid The user id.
+     * @return stdClass[] Indexed by override id, without their dates.
+     */
+    public static function get_user_overrides_in_course(int $courseid, int $userid): array {
+        global $DB;
+
+        $sql = "SELECT o.*
+                  FROM {local_modoverrides} o
+                  JOIN {course_modules} cm ON cm.id = o.cmid
+                 WHERE cm.course = :courseid
+                   AND (o.userid = :userid
+                        OR o.groupid IN (SELECT gm.groupid FROM {groups_members} gm WHERE gm.userid = :memberid))
+              ORDER BY o.id";
+
+        return $DB->get_records_sql($sql, ['courseid' => $courseid, 'userid' => $userid, 'memberid' => $userid]);
+    }
+
+    /**
+     * Returns the activities of a course where a user has an override of their own or one of their groups.
+     *
+     * @param int $courseid The course id.
+     * @param int $userid The user id.
+     * @return int[] Course module ids.
+     */
+    public static function get_user_cmids_in_course(int $courseid, int $userid): array {
+        return array_values(array_unique(array_map(
+            'intval',
+            array_column(self::get_user_overrides_in_course($courseid, $userid), 'cmid')
+        )));
+    }
+
+    /**
      * Adds the dates to the given overrides, as properties, null where they do not set them.
      *
      * @param stdClass[] $overrides Overrides indexed by id.
@@ -269,6 +326,27 @@ class override_manager {
         $userorgroup = array_intersect_key($formdata, array_flip(['userid', 'groupid', 'id']));
 
         return array_merge($settings, $userorgroup);
+    }
+
+    /**
+     * Returns a warning for each date of an override that can not take effect, as an override can only extend the
+     * activity dates. They do not stop the override from being saved.
+     *
+     * @param array $data The override or the form data, with the dates it sets.
+     * @return string[] Warnings indexed by setting name, ready to display.
+     */
+    public function get_ineffective_dates(array $data): array {
+        $settings = $this->adapter->get_settings();
+        $dates = array_intersect_key($this->parse_formdata($data), $settings);
+
+        $warnings = [];
+        foreach ($this->adapter->get_ineffective_dates($this->instance, $dates) as $name => $reason) {
+            $warnings[$name] = get_string('ineffectivedate', 'local_modoverrides', [
+                'setting' => (string) $settings[$name]['label'],
+                'message' => (string) $reason,
+            ]);
+        }
+        return $warnings;
     }
 
     /**
