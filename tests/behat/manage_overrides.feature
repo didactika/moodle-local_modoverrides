@@ -88,4 +88,4 @@ Feature: Manage the overrides of an activity
   # The error of the activities without overrides is tested in PHPUnit (adapters_test), as Behat fails on error pages.
   Scenario: The activities with their own overrides in Moodle go to their own page
     Given I am on the "quiz1" "local_modoverrides > Overrides" page logged in as "teacher"
-    Then the url should match "~/mod/quiz/overrides\.php(?:\?|$)~"
+    Then the url should match "/mod/quiz/overrides\.php(?:\?|$)"
