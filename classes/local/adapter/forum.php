@@ -216,7 +216,7 @@ class forum extends base {
             return;
         }
 
-        // The same as core\output\activity_header::export_for_template().
+        // Build the completion and date data for the activity header.
         $completion = new activity_completion($cm, cm_completion_details::get_instance($cm, (int) $USER->id));
         $data = array_merge(
             (array) $completion->export_for_template($OUTPUT),

@@ -771,8 +771,10 @@ final class override_functions_test extends \advanced_testcase {
         $this->assertEquals(0, $result[0]['groupid']);
         $settings = array_column($result[0]['settings'], null, 'name');
         $this->assertEquals(['allowpostingfrom', 'duedate', 'cutoffdate'], array_keys($settings));
-        $this->assertEquals(['name' => 'cutoffdate', 'value' => $this->now + DAYSECS, 'inherited' => false],
-            $settings['cutoffdate']);
+        $this->assertEquals(
+            ['name' => 'cutoffdate', 'value' => $this->now + DAYSECS, 'inherited' => false],
+            $settings['cutoffdate']
+        );
         $this->assertEquals(['name' => 'duedate', 'value' => $this->now + HOURSECS, 'inherited' => true], $settings['duedate']);
 
         $result = get_overrides::execute((int) $this->course->id, (int) $forum->cmid, '', 0, (int) $this->group->id)['overrides'];
