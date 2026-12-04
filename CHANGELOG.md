@@ -21,3 +21,26 @@ its own $plugin->release line -- no need to reconcile entries across branches.
 -->
 
 ## [Unreleased]
+
+## [1.0.0-m503]
+
+### Added
+
+- Add per-user and per-group date overrides for forums and workshops, with controls in the activity's Overrides tab.
+- Show each user's effective dates on the activity and course pages and in the calendar. Apply extensions when users access an activity and keep role assignments and calendar events in sync with scheduled and ad hoc tasks.
+- In the calendar, a member of several groups gets the activity start when only some of their groups set a later start, matching the dates they actually get.
+- Warn teachers about override dates that cannot take effect because an override only extends the activity dates. The warning appears after saving and in the list of overrides, and the override is still saved.
+- Hide the forum notices about the forum dates from students they do not apply to, found by their text with a script, so other notices such as a locked discussion stay visible. A student whose own dates start after the forum cut-off date is told when they can post instead.
+- Duplicate user and group overrides, choosing the user or group of the copy.
+- Delete the overrides of a course when it is reset, include them in activity backups and restores, and export and delete their personal data with the Privacy API.
+- Add web services to list, create, update and delete overrides for forums, workshops, quizzes, assignments and lessons. The list includes inherited settings, and each write batch is applied in a single transaction.
+- Cover override management and student access with PHPUnit and Behat tests.
+
+### Changed
+
+- Require Moodle 5.3. Use its assignment override manager and quiz override cache, and move test metadata to PHPUnit 11 attributes.
+- Keep large sites fast: the course page shows each student their own dates with a fixed number of queries and without changing roles, an activity only loads the overrides of the current user and their groups, saving an override only changes the calendar events that differ, users added to a group are synchronised together, and enrolling a user only checks the activities with an override of theirs.
+
+### Fixed
+
+- Show personalized forum dates in the Moodle 5.3 activity header while preserving Moodle's completion display.
