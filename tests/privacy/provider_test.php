@@ -25,6 +25,7 @@ use core_privacy\local\request\writer;
 use core_privacy\tests\provider_testcase;
 use local_modoverrides\local\override_manager;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\privacy\provider::class)]
 /**
  * Tests for the privacy provider.
  *
@@ -33,7 +34,6 @@ use local_modoverrides\local\override_manager;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers \local_modoverrides\privacy\provider
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\privacy\provider::class)]
 final class provider_test extends provider_testcase {
     /** @var \stdClass The student with an override. */
     private \stdClass $student;

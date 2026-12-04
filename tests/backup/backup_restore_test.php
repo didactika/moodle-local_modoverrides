@@ -30,6 +30,8 @@ global $CFG;
 require_once($CFG->dirroot . '/backup/util/includes/backup_includes.php');
 require_once($CFG->dirroot . '/backup/util/includes/restore_includes.php');
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\backup_local_modoverrides_plugin::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\restore_local_modoverrides_plugin::class)]
 /**
  * Tests for the backup and restore of the overrides.
  *
@@ -39,8 +41,6 @@ require_once($CFG->dirroot . '/backup/util/includes/restore_includes.php');
  * @covers \backup_local_modoverrides_plugin
  * @covers \restore_local_modoverrides_plugin
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\backup_local_modoverrides_plugin::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\restore_local_modoverrides_plugin::class)]
 final class backup_restore_test extends \advanced_testcase {
     /**
      * Backs up a course and restores it into a new course.

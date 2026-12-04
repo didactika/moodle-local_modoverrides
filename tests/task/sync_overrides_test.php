@@ -21,6 +21,7 @@ namespace local_modoverrides\task;
 use local_modoverrides\local\override_manager;
 use local_modoverrides\local\roles;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\task\sync_overrides::class)]
 /**
  * Tests for the scheduled task.
  *
@@ -29,7 +30,6 @@ use local_modoverrides\local\roles;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers \local_modoverrides\task\sync_overrides
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\task\sync_overrides::class)]
 final class sync_overrides_test extends \advanced_testcase {
     /** @var int Fixed current time. */
     private const NOW = 1800000000;

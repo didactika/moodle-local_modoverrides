@@ -23,6 +23,7 @@ use local_modoverrides\event\user_override_created;
 use local_modoverrides\event\user_override_deleted;
 use local_modoverrides\event\user_override_updated;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\local\override_manager::class)]
 /**
  * Tests for the override manager.
  *
@@ -31,7 +32,6 @@ use local_modoverrides\event\user_override_updated;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers \local_modoverrides\local\override_manager
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\local\override_manager::class)]
 final class override_manager_test extends \advanced_testcase {
     /** @var int Fixed current time. */
     private const NOW = 1800000000;

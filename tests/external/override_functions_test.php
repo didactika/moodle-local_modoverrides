@@ -22,6 +22,16 @@ use core_external\external_api;
 use local_modoverrides\local\override_manager;
 use local_modoverrides\local\roles;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\external\override_function::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\external\create_overrides::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\external\update_overrides::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\external\delete_overrides::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\external\get_overrides::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\local\override_handler\base::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\local\override_handler\plugin::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\local\override_handler\quiz::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\local\override_handler\assign::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\local\override_handler\lesson::class)]
 /**
  * Tests the web services that create, update and delete overrides.
  *
@@ -40,16 +50,6 @@ use local_modoverrides\local\roles;
  * @covers \local_modoverrides\local\override_handler\assign
  * @covers \local_modoverrides\local\override_handler\lesson
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\external\override_function::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\external\create_overrides::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\external\update_overrides::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\external\delete_overrides::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\external\get_overrides::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\local\override_handler\base::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\local\override_handler\plugin::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\local\override_handler\quiz::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\local\override_handler\assign::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\local\override_handler\lesson::class)]
 final class override_functions_test extends \advanced_testcase {
     /** @var int Current time. */
     private int $now;

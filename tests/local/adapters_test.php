@@ -18,6 +18,7 @@ declare(strict_types=1);
 
 namespace local_modoverrides\local;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\local\adapters::class)]
 /**
  * Tests the check of the activities the override pages are opened for (QA-01).
  *
@@ -27,7 +28,6 @@ namespace local_modoverrides\local;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \local_modoverrides\local\adapters
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\local\adapters::class)]
 final class adapters_test extends \advanced_testcase {
     /**
      * Data provider for {@see test_require_supported}.

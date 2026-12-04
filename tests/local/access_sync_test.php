@@ -18,6 +18,7 @@ declare(strict_types=1);
 
 namespace local_modoverrides\local;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\local\access_sync::class)]
 /**
  * Tests for the role synchronisation.
  *
@@ -26,7 +27,6 @@ namespace local_modoverrides\local;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers \local_modoverrides\local\access_sync
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\local\access_sync::class)]
 final class access_sync_test extends \advanced_testcase {
     /** @var int Current time, the forum checks its cut-off date against the real time. */
     private int $now;

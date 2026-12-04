@@ -19,6 +19,10 @@ namespace local_modoverrides\local;
 use local_modoverrides\task\check_events;
 use local_modoverrides\task\repair_events;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\local\calendar::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\observer::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\task\check_events::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\task\repair_events::class)]
 /**
  * Tests for the calendar events of the override due dates.
  *
@@ -31,10 +35,6 @@ use local_modoverrides\task\repair_events;
  * @covers     \local_modoverrides\task\check_events
  * @covers     \local_modoverrides\task\repair_events
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\local\calendar::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\observer::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\task\check_events::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\task\repair_events::class)]
 final class calendar_test extends \advanced_testcase {
     /** @var int Fixed current time. */
     private const NOW = 1800000000;

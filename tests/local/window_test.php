@@ -16,6 +16,7 @@
 
 namespace local_modoverrides\local;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\local\window::class)]
 /**
  * Tests for the resolution of the dates of a user, with the forum dates.
  *
@@ -25,7 +26,6 @@ namespace local_modoverrides\local;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers \local_modoverrides\local\window
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\local\window::class)]
 final class window_test extends \basic_testcase {
     /**
      * Builds an override record with the forum dates, null where it does not set them.

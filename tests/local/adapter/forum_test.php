@@ -16,6 +16,7 @@
 
 namespace local_modoverrides\local\adapter;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\local\adapter\forum::class)]
 /**
  * Tests for the forum adapter.
  *
@@ -25,7 +26,6 @@ namespace local_modoverrides\local\adapter;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers \local_modoverrides\local\adapter\forum
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\local\adapter\forum::class)]
 final class forum_test extends \basic_testcase {
     /**
      * Data provider for {@see test_is_extended}.

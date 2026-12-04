@@ -16,6 +16,7 @@
 
 namespace local_modoverrides\local\adapter;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\local\adapter\workshop::class)]
 /**
  * Tests for the workshop adapter.
  *
@@ -25,7 +26,6 @@ namespace local_modoverrides\local\adapter;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers \local_modoverrides\local\adapter\workshop
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\local\adapter\workshop::class)]
 final class workshop_test extends \basic_testcase {
     /**
      * Builds a workshop record.

@@ -18,6 +18,8 @@ declare(strict_types=1);
 
 namespace local_modoverrides\local;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\local\hook_callbacks::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\observer::class)]
 /**
  * Tests for the group hooks and the course module observers.
  *
@@ -27,8 +29,6 @@ namespace local_modoverrides\local;
  * @covers \local_modoverrides\local\hook_callbacks
  * @covers \local_modoverrides\observer
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\local\hook_callbacks::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\observer::class)]
 final class hook_callbacks_test extends \advanced_testcase {
     /** @var int Fixed current time. */
     private const NOW = 1800000000;
