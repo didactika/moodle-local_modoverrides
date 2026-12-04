@@ -34,6 +34,7 @@ $string['allowpostingfrom_help'] = 'If enabled, the extension applies from this 
 $string['cutoffbeforestart'] = 'The cut-off date must be later than the date posting is allowed from.';
 $string['cutoffdate'] = 'Cut-off date';
 $string['cutoffdate_help'] = 'If enabled, the user or group can keep posting after the forum cut-off date until this date. If disabled, they can keep posting with no limit.';
+$string['cutoffdatereachedopens'] = 'The cut-off date for posting to this forum is reached, but you will be able to post to it from {$a}.';
 $string['duebeforestart'] = 'The due date cannot be earlier than the date posting is allowed from.';
 $string['duedate'] = 'Due date';
 $string['duedate_help'] = 'If enabled, the user or group sees this due date instead of the forum one. Like the forum due date, posting is still allowed after it: use the cut-off date to stop posting. If disabled, they have no due date.';

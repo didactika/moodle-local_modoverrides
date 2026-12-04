@@ -30,7 +30,7 @@ its own $plugin->release line -- no need to reconcile entries across branches.
 - Show each user's effective dates on the activity and course pages and in the calendar. Apply extensions when users access an activity and keep role assignments and calendar events in sync with scheduled and ad hoc tasks.
 - In the calendar, a member of several groups gets the activity start when only some of their groups set a later start, matching the dates they actually get.
 - Warn teachers about override dates that cannot take effect because an override only extends the activity dates. The warning appears after saving and in the list of overrides, and the override is still saved.
-- Hide the forum notices about the forum dates from students they do not apply to, found by their text with a script, so other notices such as a locked discussion stay visible.
+- Hide the forum notices about the forum dates from students they do not apply to, found by their text with a script, so other notices such as a locked discussion stay visible. A student whose own dates start after the forum cut-off date is told when they can post instead.
 - Duplicate user and group overrides, choosing the user or group of the copy.
 - Add web services to list, create, update and delete overrides for forums, workshops, quizzes, assignments and lessons. The list includes inherited settings, and each write batch is applied in a single transaction.
 - Cover override management and student access with PHPUnit and Behat tests.

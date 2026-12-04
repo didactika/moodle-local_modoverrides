@@ -34,6 +34,7 @@ $string['allowpostingfrom_help'] = 'Si está habilitado, la prórroga se aplica 
 $string['cutoffbeforestart'] = 'La fecha límite debe ser posterior a la fecha desde la que se permite publicar.';
 $string['cutoffdate'] = 'Fecha límite';
 $string['cutoffdate_help'] = 'Si está habilitado, el usuario o grupo puede seguir publicando después de la fecha límite del foro hasta esta fecha. Si está deshabilitado, puede seguir publicando sin límite.';
+$string['cutoffdatereachedopens'] = 'La fecha límite para publicar en este foro ha pasado, pero podrás publicar en él desde el {$a}.';
 $string['duebeforestart'] = 'La fecha de entrega no puede ser anterior a la fecha desde la que se permite publicar.';
 $string['duedate'] = 'Fecha de entrega';
 $string['duedate_help'] = 'Si está habilitado, el usuario o grupo ve esta fecha de entrega en lugar de la del foro. Como con la del foro, se puede seguir publicando después: para impedirlo, usa la fecha límite. Si está deshabilitado, no tiene fecha de entrega.';

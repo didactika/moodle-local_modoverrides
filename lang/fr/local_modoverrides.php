@@ -34,6 +34,7 @@ $string['allowpostingfrom_help'] = 'Si activé, la prolongation s\'applique à p
 $string['cutoffbeforestart'] = 'La date limite doit être postérieure à la date à partir de laquelle la publication est autorisée.';
 $string['cutoffdate'] = 'Date limite';
 $string['cutoffdate_help'] = 'Si activé, l\'utilisateur ou le groupe peut continuer à publier après la date limite du forum jusqu\'à cette date. Si désactivé, il peut continuer à publier sans limite.';
+$string['cutoffdatereachedopens'] = 'La date limite pour publier dans ce forum est passée, mais vous pourrez y publier à partir du {$a}.';
 $string['duebeforestart'] = 'La date de remise ne peut pas être antérieure à la date à partir de laquelle la publication est autorisée.';
 $string['duedate'] = 'Date de remise';
 $string['duedate_help'] = 'Si activé, l\'utilisateur ou le groupe voit cette date de remise au lieu de celle du forum. Comme avec celle du forum, la publication reste possible après cette date : utilisez la date limite pour l\'empêcher. Si désactivé, il n\'a pas de date de remise.';
