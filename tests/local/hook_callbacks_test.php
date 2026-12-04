@@ -339,7 +339,7 @@ final class hook_callbacks_test extends \advanced_testcase {
 
         $this->open_page_as($student, (int) $this->forum->cmid, 'mod-forum-view');
         $notices = array_map(fn($notice): string => $notice->get_message(), \core\notification::fetch());
-        $expected = get_string('cutoffdatereachedopens', 'local_modoverrides', userdate(self::NOW + HOURSECS));
+        $expected = get_string('postingopens', 'local_modoverrides', userdate(self::NOW + HOURSECS));
         $this->assertSame([$expected], $notices);
         $this->assertStringContainsString(adapter\forum::HIDE_NOTICE_CLASS, $PAGE->bodyclasses);
         $cutoffnotice = json_encode(get_string('cutoffdatereached', 'mod_forum'));

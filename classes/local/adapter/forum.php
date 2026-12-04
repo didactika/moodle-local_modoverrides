@@ -205,7 +205,7 @@ class forum extends base {
         if ($cutoffreached && !$extended && $window['allowpostingfrom'] > $now && ($until === 0 || $until >= $now)) {
             $hidenotice = true;
             $start = userdate($window['allowpostingfrom']);
-            \core\notification::info(get_string('cutoffdatereachedopens', 'local_modoverrides', $start));
+            \core\notification::info(get_string('postingopens', 'local_modoverrides', $start));
         }
 
         // In a discussion the forum shows the due date notice when the cut-off date has not been reached, the same as
