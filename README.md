@@ -7,7 +7,7 @@
 [![Release](https://img.shields.io/github/v/release/didactika/moodle-local_modoverrides?style=flat-square)](https://github.com/didactika/moodle-local_modoverrides/releases)
 [![Moodle](https://img.shields.io/badge/Moodle-5.3-f98012?style=flat-square&logo=moodle&logoColor=white)](https://moodle.org)
 [![PHP](https://img.shields.io/badge/PHP-8.3+-777bb4?style=flat-square&logo=php&logoColor=white)](https://www.php.net)
-[![License](https://img.shields.io/badge/License-GPL_v3-blue?style=flat-square)](https://www.gnu.org/licenses/gpl-3.0)
+[![License](https://img.shields.io/badge/License-GPL_v3-blue?style=flat-square)](LICENSE)
 
 [Overview](#overview) • [Installation](#installation) • [Usage](#usage) • [How it works](#how-it-works) • [Configuration](#configuration) • [Web services](#web-services) • [Troubleshooting](#troubleshooting)
 
