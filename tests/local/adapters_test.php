@@ -27,6 +27,7 @@ namespace local_modoverrides\local;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \local_modoverrides\local\adapters
  */
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\local\adapters::class)]
 final class adapters_test extends \advanced_testcase {
     /**
      * Data provider for {@see test_require_supported}.
@@ -53,6 +54,7 @@ final class adapters_test extends \advanced_testcase {
      * @param string|null $component The component of the error string.
      * @dataProvider require_supported_provider
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('require_supported_provider')]
     public function test_require_supported(string $modname, ?string $errorcode, ?string $component): void {
         $this->resetAfterTest();
         $this->setAdminUser();

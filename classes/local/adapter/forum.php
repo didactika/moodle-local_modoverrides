@@ -256,8 +256,10 @@ class forum extends base {
     /**
      * Shows the posting start and the due date of the user in the activity header, instead of the forum due date.
      *
-     * The forum dates come from mod_forum\dates, which only reads the forum. So the header shows the same activity
-     * information as core, built the same way but with the dates of the user, before the description.
+     * Until Moodle 5.1, the activity header shows the dates in its activity information. The forum dates come from
+     * mod_forum\dates, which only reads the forum. So the header shows the same activity information as core, built
+     * the same way but with the dates of the user, before the description. From Moodle 5.2 the dates go to the page
+     * header instead, see {@see show_dates_in_page_header()}.
      *
      * @param cm_info $cm The forum course module.
      * @param array $window The dates of the user.
@@ -265,6 +267,11 @@ class forum extends base {
      */
     private function show_dates_in_header(cm_info $cm, array $window, int $now): void {
         global $OUTPUT, $PAGE, $USER;
+
+        if (method_exists($PAGE, 'add_header_extras')) {
+            $this->show_dates_in_page_header($cm, $window, $now);
+            return;
+        }
 
         $layoutoptions = $PAGE->layout_options['activityheader'] ?? [];
         if (!empty($layoutoptions['nocompletion'])) {
@@ -287,6 +294,36 @@ class forum extends base {
         }
 
         $PAGE->activityheader->set_attrs(['hidecompletion' => true, 'description' => $activityinfo . $description]);
+    }
+
+    /**
+     * Shows the dates of the user in the page header, where Moodle 5.2 and later show the activity dates.
+     *
+     * mod_forum\dates reads the due date from the course module custom data. So the forum due date is removed from it
+     * for this request, and the dates of the user are added to the page header with the same template and conditions
+     * as core\output\activity_header::add_dates_to_page_header().
+     *
+     * @param cm_info $cm The forum course module.
+     * @param array $window The dates of the user.
+     * @param int $now The current time.
+     */
+    private function show_dates_in_page_header(cm_info $cm, array $window, int $now): void {
+        global $OUTPUT, $PAGE;
+
+        $pagecm = $PAGE->cm ?? $cm;
+        $pagecm->override_customdata('duedate', 0);
+
+        // The activity header only shows the dates when it shows the activity information, and the theme puts them in
+        // the page header.
+        $layoutoptions = $PAGE->layout_options;
+        if (!empty($layoutoptions['activityheader']['nocompletion']) || !($layoutoptions['activityinfoinheader'] ?? true)) {
+            return;
+        }
+
+        $dates = (array) (new activity_dates($this->get_user_dates($window, $now)))->export_for_template($OUTPUT);
+        if (!empty($dates['hasdates'])) {
+            $PAGE->add_header_extras($OUTPUT->render_from_template('core_course/activity_dates', $dates));
+        }
     }
 
     /**

@@ -25,6 +25,7 @@ namespace local_modoverrides\local\adapter;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers \local_modoverrides\local\adapter\forum
  */
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\local\adapter\forum::class)]
 final class forum_test extends \basic_testcase {
     /**
      * Data provider for {@see test_is_extended}.
@@ -53,6 +54,7 @@ final class forum_test extends \basic_testcase {
      * @param int $now The time.
      * @param bool $expected Expected result.
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('is_extended_provider')]
     public function test_is_extended(int $forumcutoff, array $window, int $now, bool $expected): void {
         $forum = (object) ['cutoffdate' => $forumcutoff];
         $this->assertSame($expected, (new forum())->is_extended($forum, $window, $now));
@@ -82,6 +84,7 @@ final class forum_test extends \basic_testcase {
      * @param int $until Cut-off date.
      * @param string[] $errors The dates with errors.
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('validate_provider')]
     public function test_validate(int $from, int $due, int $until, array $errors): void {
         $result = (new forum())->validate(['allowpostingfrom' => $from, 'duedate' => $due, 'cutoffdate' => $until]);
         $this->assertSame($errors, array_keys($result));
@@ -122,6 +125,7 @@ final class forum_test extends \basic_testcase {
      * @param array $dates The dates of the override.
      * @param string[] $expected The string identifiers of the warnings, indexed by setting name.
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('ineffective_dates_provider')]
     public function test_get_ineffective_dates(int $forumcutoff, array $dates, array $expected): void {
         $result = (new forum())->get_ineffective_dates((object) ['cutoffdate' => $forumcutoff], $dates);
         $expected = array_map(fn(string $identifier): string => get_string($identifier, 'local_modoverrides'), $expected);

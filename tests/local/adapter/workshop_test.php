@@ -25,6 +25,7 @@ namespace local_modoverrides\local\adapter;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers \local_modoverrides\local\adapter\workshop
  */
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\local\adapter\workshop::class)]
 final class workshop_test extends \basic_testcase {
     /**
      * Builds a workshop record.
@@ -72,6 +73,7 @@ final class workshop_test extends \basic_testcase {
      * @param int $now The time.
      * @param bool $expected Expected result.
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('is_extended_provider')]
     public function test_is_extended(int $phase, array $window, int $now, bool $expected): void {
         $this->assertSame($expected, (new workshop())->is_extended(self::workshop($phase), $window, $now));
     }
@@ -98,6 +100,7 @@ final class workshop_test extends \basic_testcase {
      * @param int[] $dates Submission start and end, assessment start and end.
      * @param string[] $errors The dates with errors.
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('validate_provider')]
     public function test_validate(array $dates, array $errors): void {
         $names = ['submissionstart', 'submissionend', 'assessmentstart', 'assessmentend'];
         $result = (new workshop())->validate(array_combine($names, $dates));
@@ -143,6 +146,7 @@ final class workshop_test extends \basic_testcase {
      * @param array $dates The dates of the override.
      * @param string[] $expected The string identifiers of the warnings, indexed by setting name.
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('ineffective_dates_provider')]
     public function test_get_ineffective_dates(array $workshopdates, array $dates, array $expected): void {
         $instance = (object) ($workshopdates + (array) self::workshop(20));
         $result = (new workshop())->get_ineffective_dates($instance, $dates);

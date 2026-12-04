@@ -27,6 +27,8 @@ namespace local_modoverrides\local;
  * @covers \local_modoverrides\local\hook_callbacks
  * @covers \local_modoverrides\observer
  */
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\local\hook_callbacks::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\observer::class)]
 final class hook_callbacks_test extends \advanced_testcase {
     /** @var int Fixed current time. */
     private const NOW = 1800000000;
@@ -124,7 +126,12 @@ final class hook_callbacks_test extends \advanced_testcase {
     public function test_forum_deleted(): void {
         global $DB;
 
-        course_delete_module($this->forum->cmid);
+        if (method_exists(\core_courseformat\local\cmactions::class, 'delete')) {
+            // Moodle 5.2 deprecates course_delete_module().
+            \core_courseformat\formatactions::cm($this->course->id)->delete((int) $this->forum->cmid);
+        } else {
+            course_delete_module($this->forum->cmid);
+        }
 
         $this->assertFalse($DB->record_exists(override_manager::TABLE, ['cmid' => $this->forum->cmid]));
     }
@@ -484,12 +491,19 @@ final class hook_callbacks_test extends \advanced_testcase {
         $this->open_page_as($student, (int) $forum->cmid, 'mod-forum-view');
 
         $header = $PAGE->activityheader->export_for_template($OUTPUT);
+        if (method_exists($PAGE, 'add_header_extras')) {
+            // Moodle 5.2 and later show the activity dates in the page header, not in the activity information.
+            $this->assertFalse($header['activitydates']['hasdates']);
+            $dates = implode('', $PAGE->get_header_extras());
+        } else {
+            $this->assertNull($header['completion']);
+            $dates = $header['description'];
+        }
         $format = get_string('strftimedaydatetime', 'core_langconfig');
-        $this->assertNull($header['completion']);
-        $this->assertStringContainsString(get_string('activitydate:opens', 'local_modoverrides'), $header['description']);
-        $this->assertStringContainsString(userdate(self::NOW + HOURSECS, $format), $header['description']);
-        $this->assertStringContainsString(userdate(self::NOW + 2 * DAYSECS, $format), $header['description']);
-        $this->assertStringNotContainsString(userdate(self::NOW + DAYSECS, $format), $header['description']);
+        $this->assertStringContainsString(get_string('activitydate:opens', 'local_modoverrides'), $dates);
+        $this->assertStringContainsString(userdate(self::NOW + HOURSECS, $format), $dates);
+        $this->assertStringContainsString(userdate(self::NOW + 2 * DAYSECS, $format), $dates);
+        $this->assertStringNotContainsString(userdate(self::NOW + DAYSECS, $format), $dates);
         $this->assertStringContainsString('Forum description', $header['description']);
         $this->assertStringNotContainsString(adapter\forum::HIDE_NOTICE_CLASS, $PAGE->bodyclasses);
     }

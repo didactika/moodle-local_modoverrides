@@ -26,6 +26,7 @@ namespace local_modoverrides\local;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \local_modoverrides\local\roles
  */
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_modoverrides\local\roles::class)]
 final class roles_test extends \advanced_testcase {
     /**
      * Tests the role exists after install, with the capability of each supported module and no assignable context levels.
