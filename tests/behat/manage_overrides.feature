@@ -77,7 +77,7 @@ Feature: Manage the overrides of an activity
     And I should see "User overrides"
     And I am on the "workshop1" "local_modoverrides > Group overrides" page
     And I press "Add group override"
-    Then I should see "These dates extend the user inside the current phase"
+    Then I should see "These dates extend the deadlines of the user within the current phase"
     And I set the following fields to these values:
       | Override group           | Group 1                    |
       | submissionend[enabled]   | 1                          |
