@@ -15,9 +15,6 @@
 
 Activity overrides (`local_modoverrides`) is a Moodle local plugin that gives forums and workshops the user and group overrides that quizzes and assignments already have. A teacher opens the **Overrides** tab of the activity, chooses a user or a group and sets their own dates. Those students can then post or submit after the activity dates, and they see their own dates in the activity, on the course page, in the calendar and in the mobile app.
 
-> [!IMPORTANT]
-> **This plugin replaces `local_forumoverrides`.** Uninstall that plugin before installing this one, and never use both on the same site.
-
 > [!NOTE]
 > An override only extends. The activity dates still apply to everyone, and a student gets past them only while their own dates allow it. An override that would restrict a student, such as a cut-off date earlier than the forum one, is still saved, but the teacher is warned that those dates have no effect.
 
