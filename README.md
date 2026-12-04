@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="pix/icon.svg" width="96" alt="Activity overrides icon">
+
 # Activity overrides for Moodle
 
 *User and group date overrides, like the quiz and assignment ones, for the activities that do not have them*
