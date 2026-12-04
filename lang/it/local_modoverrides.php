@@ -34,6 +34,7 @@ $string['allowpostingfrom_help'] = 'Se abilitato, la proroga si applica da quest
 $string['cutoffbeforestart'] = 'La data limite deve essere successiva alla data da cui è consentita la pubblicazione.';
 $string['cutoffdate'] = 'Data limite';
 $string['cutoffdate_help'] = 'Se abilitato, l\'utente o il gruppo può continuare a pubblicare dopo la data limite del forum fino a questa data. Se disabilitato, può continuare a pubblicare senza limite.';
+$string['cutoffdatereachedopens'] = 'La data limite per pubblicare in questo forum è passata, ma potrai pubblicarvi a partire da {$a}.';
 $string['duebeforestart'] = 'La data di scadenza non può essere precedente alla data da cui è consentito pubblicare.';
 $string['duedate'] = 'Data di scadenza';
 $string['duedate_help'] = 'Se abilitato, l\'utente o il gruppo vede questa data di scadenza al posto di quella del forum. Come con quella del forum, si può continuare a pubblicare dopo: per impedirlo usa la data limite. Se disabilitato, non ha una data di scadenza.';

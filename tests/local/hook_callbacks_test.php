@@ -323,6 +323,36 @@ final class hook_callbacks_test extends \advanced_testcase {
     }
 
     /**
+     * Tests a student whose own dates start later does not see that they can no longer post, but when they can, and
+     * sees the forum notice once their own cut-off date has passed.
+     */
+    public function test_cutoff_notice_before_own_start(): void {
+        global $PAGE;
+        $student = $this->getDataGenerator()->create_and_enrol($this->course, 'student');
+        $manager = new override_manager(get_fast_modinfo($this->course)->get_cm($this->forum->cmid));
+        $manager->save_override([
+            'userid' => $student->id,
+            'allowpostingfrom' => self::NOW + HOURSECS,
+            'cutoffdate' => self::NOW + DAYSECS,
+        ]);
+        \core\notification::fetch();
+
+        $this->open_page_as($student, (int) $this->forum->cmid, 'mod-forum-view');
+        $notices = array_map(fn($notice): string => $notice->get_message(), \core\notification::fetch());
+        $expected = get_string('cutoffdatereachedopens', 'local_modoverrides', userdate(self::NOW + HOURSECS));
+        $this->assertSame([$expected], $notices);
+        $this->assertStringContainsString(adapter\forum::HIDE_NOTICE_CLASS, $PAGE->bodyclasses);
+        $cutoffnotice = json_encode(get_string('cutoffdatereached', 'mod_forum'));
+        $this->assertStringContainsString($cutoffnotice, $PAGE->requires->get_end_code());
+
+        // Once their own cut-off date has passed, the forum notice is right.
+        $this->mock_clock_with_frozen(self::NOW + 2 * DAYSECS);
+        $this->open_page_as($student, (int) $this->forum->cmid, 'mod-forum-view');
+        $this->assertEmpty(\core\notification::fetch());
+        $this->assertStringNotContainsString(adapter\forum::HIDE_NOTICE_CLASS, $PAGE->bodyclasses);
+    }
+
+    /**
      * Opens the course page as a user, running the hook the page runs before its header.
      *
      * @param \stdClass $user The user.

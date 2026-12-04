@@ -34,6 +34,7 @@ $string['allowpostingfrom_help'] = 'Se ativado, a prorrogação aplica-se a part
 $string['cutoffbeforestart'] = 'A data limite deve ser posterior à data a partir da qual é permitido publicar.';
 $string['cutoffdate'] = 'Data limite';
 $string['cutoffdate_help'] = 'Se ativado, o utilizador ou grupo pode continuar a publicar após a data limite do fórum até esta data. Se desativado, pode continuar a publicar sem limite.';
+$string['cutoffdatereachedopens'] = 'A data limite para publicar neste fórum já passou, mas poderá publicar nele a partir de {$a}.';
 $string['duebeforestart'] = 'A data de entrega não pode ser anterior à data a partir da qual é permitido publicar.';
 $string['duedate'] = 'Data de entrega';
 $string['duedate_help'] = 'Se ativado, o utilizador ou grupo vê esta data de entrega em vez da do fórum. Tal como com a do fórum, é possível continuar a publicar depois: para o impedir, use a data limite. Se desativado, não tem data de entrega.';

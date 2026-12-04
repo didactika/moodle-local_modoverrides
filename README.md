@@ -78,6 +78,9 @@ outside them, so they can not be supported without changing core.
   list or the discussion hidden until the script `local_modoverrides/hide_notice` has found the ones of the forum dates by
   their text, which the page gives in the language of the student. Only those are hidden, and the other notices, such as
   a locked discussion, are shown. The notice is never seen before it is hidden.
+- Before their own posting start, a student whose dates open after the forum cut-off date can not post yet, but the
+  forum would tell them they can no longer post. Its notice is hidden for them too, and the plugin tells them when they
+  can post.
 
 ### Workshop
 

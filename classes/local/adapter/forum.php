@@ -199,10 +199,19 @@ class forum extends base {
 
         // The forum cut-off date notice does not apply to a user with an extension.
         $hidenotice = $extended;
+        $cutoffreached = $forum->cutoffdate > 0 && $forum->cutoffdate < $now;
+
+        // Nor to a user whose own dates have not started yet: the forum says they can no longer post, but they will, so
+        // they are told when instead.
+        $until = $window['cutoffdate'];
+        if ($cutoffreached && !$extended && $window['allowpostingfrom'] > $now && ($until === 0 || $until >= $now)) {
+            $hidenotice = true;
+            $start = userdate($window['allowpostingfrom']);
+            \core\notification::info(get_string('cutoffdatereachedopens', 'local_modoverrides', $start));
+        }
 
         // In a discussion the forum shows the due date notice when the cut-off date has not been reached, the same as
         // for a user with an extension. Single simple discussion forums show the due date in the activity header.
-        $cutoffreached = $forum->cutoffdate > 0 && $forum->cutoffdate < $now;
         if ($PAGE->pagetype === 'mod-forum-discuss' && $forum->type !== 'single' && (!$cutoffreached || $extended)) {
             if (!$cutoffreached && $forum->duedate > 0 && $duechanged) {
                 $hidenotice = true;
