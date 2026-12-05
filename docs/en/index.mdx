@@ -1,0 +1,50 @@
+---
+title: Activity overrides
+summary: User and group date overrides, like the quiz and assignment ones, for forums and workshops.
+order: 1
+---
+
+Activity overrides (`local_modoverrides`) is a Moodle local plugin that gives forums and workshops the user and group overrides that quizzes and assignments already have. A teacher opens the **Overrides** page of the activity, chooses a user or a group and sets their own dates. Those students can then post or submit after the activity dates, and they see their own dates in the activity, on the course page, in the calendar and in the mobile app.
+
+<Screenshot src="asset:overrides-users.webp" alt="The user overrides of a forum, with the dates of each user and the actions of each override" caption="The overrides of a forum: each user with their own dates." url="/local/modoverrides/overrides.php" />
+
+> [!IMPORTANT]
+> **Overrides give students more time, never less.** Everyone can post in a forum until the forum cut-off date, so an override only takes effect after it. To close a forum for everyone except some students or groups, set the forum cut-off date in the past and add overrides for them.
+
+## Find your way
+
+Pick the route that matches what you want to do. Each one lists the pages to read, in order.
+
+<div class="d-paths">
+<Path title="I teach" icon="school-rounded" time="10 min" goal="Give a student or a group their own dates, and check what they see." pages={['getting-started/quick-start', 'guides/overrides-page', 'guides/add-an-override', 'guides/forum', 'guides/workshop']} />
+<Path title="I administer the site" icon="admin-panel-settings-rounded" time="10 min" goal="Install the plugin, check that cron runs and decide who manages overrides." pages={['getting-started/installation', 'reference/settings-and-capabilities', 'concepts/how-it-works', 'guides/troubleshooting']} />
+<Path title="I integrate it" icon="code-rounded" time="20 min" goal="Read, create, change and delete overrides from another system." pages={['concepts/which-dates-apply', 'reference/web-services']} />
+</div>
+
+## How this documentation is organised
+
+<FeatureGrid>
+  <Feature icon="rocket-launch-rounded" title="Getting started" href="page:getting-started/installation">Install the plugin and give a student a first override.</Feature>
+  <Feature icon="lightbulb-rounded" title="Concepts" href="page:concepts/which-dates-apply">Which dates a student gets, and how the plugin applies them.</Feature>
+  <Feature icon="task-alt-rounded" title="Guides" href="page:guides/overrides-page">One task per page, with the screens you will see.</Feature>
+  <Feature icon="menu-book-rounded" title="Reference" href="page:reference/settings-and-capabilities">The capabilities, the scheduled tasks and the web services.</Feature>
+</FeatureGrid>
+
+## Why it exists
+
+Quizzes and assignments let a teacher give one student more time, or open the activity later for one group. Forums and workshops do not: their dates are the same for everyone. Activity overrides adds the same overrides to them, with the same page, form and list as the quiz and the assignment.
+
+## What it does
+
+<FeatureGrid>
+  <Feature icon="forum-rounded" title="Forums">Allow posting from, due date and cut-off date for a user or a group, who can post after the forum closes, inside their own dates.</Feature>
+  <Feature icon="rate-review-rounded" title="Workshops">Submission and assessment start and deadline for a user or a group, inside the current phase.</Feature>
+  <Feature icon="groups-rounded" title="Users and groups">A user override wins over the groups, and the overrides of several groups give the earliest start and the latest end.</Feature>
+  <Feature icon="event-available-rounded" title="Their own dates everywhere">In the header of the activity, on the course page, in the calendar, on the timeline and in the mobile app.</Feature>
+  <Feature icon="warning-rounded" title="Warnings">A date that can not give more time is saved, marked in the list and explained.</Feature>
+  <Feature icon="schedule-rounded" title="On time">An extension starts and ends when the student opens the activity, even if cron is late.</Feature>
+  <Feature icon="api-rounded" title="Web services">Read, create, update and delete the overrides of forums and workshops, and of quizzes, assignments and lessons.</Feature>
+  <Feature icon="backup-rounded" title="Backup, reset and privacy">Overrides go with the backup of the activity, are deleted by the course reset and follow the Privacy API.</Feature>
+</FeatureGrid>
+
+Other activities, such as choice, feedback, SCORM or database, check their dates without any capability that lets a user act outside them, so they can not be supported without changing Moodle core.

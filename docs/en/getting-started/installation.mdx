@@ -1,0 +1,33 @@
+---
+title: Installation
+summary: Requirements, and how to install the plugin from a release or from Git.
+order: 10
+---
+
+**Requirements:** Moodle 4.5 to 5.2, with the PHP version your Moodle release requires. Moodle 5.3 has a line of its own with the same features.
+
+| Moodle | Branch | Releases |
+|---|---|---|
+| 4.5 to 5.2 | `MOODLE_405_STABLE` | `X.Y.Z-m405` |
+| 5.3 | `main` | `X.Y.Z-m503` |
+
+<Tabs>
+  <TabItem label="From a release">
+    Download the latest release ZIP of your line, go to **Site administration > Plugins > Install plugins**, upload the file and follow the prompts.
+  </TabItem>
+  <TabItem label="From Git">
+```bash
+cd /path/to/moodle
+# Moodle 4.5 and 5.0
+git clone -b MOODLE_405_STABLE https://github.com/didactika/moodle-local_modoverrides.git local/modoverrides
+# Moodle 5.1 and 5.2
+git clone -b MOODLE_405_STABLE https://github.com/didactika/moodle-local_modoverrides.git public/local/modoverrides
+php admin/cli/upgrade.php
+```
+  </TabItem>
+</Tabs>
+
+> [!IMPORTANT]
+> **Cron must run every minute.** Extensions that start or end while nobody opens the activity, and the repair of the calendar events, run from the scheduled tasks of Moodle. See [Cron](https://docs.moodle.org/en/Cron) in the documentation of Moodle.
+
+The installation creates the **Activity dates extended** role, which only the plugin assigns (see [How it works](page:concepts/how-it-works)). The plugin has no settings: the next step is to [add a first override](page:getting-started/quick-start).

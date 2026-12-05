@@ -1,0 +1,46 @@
+---
+title: Foros
+summary: Qué hace cada fecha de una excepción de foro, qué ve el estudiante y cómo cerrar un foro a todos salvo a algunos estudiantes.
+order: 30
+---
+
+La **fecha límite** del propio foro impide publicar a todos. Una excepción permite a un estudiante o a un grupo publicar después de ella, dentro de sus propias fechas.
+
+| Fecha | Qué hace |
+|---|---|
+| **Permitir publicar desde** | La prórroga empieza en esta fecha. Antes, el estudiante sigue la fecha límite del foro. Sin ella, la prórroga empieza cuando el foro cierra. |
+| **Fecha de entrega** | Solo cambia la fecha que ve el estudiante, como la fecha de entrega del foro: se puede seguir publicando después. |
+| **Fecha límite** | El estudiante puede publicar después de la fecha límite del foro hasta esta. Sin ella, puede publicar sin límite. |
+
+## Qué ve el estudiante
+
+El estudiante ve sus propias fechas en la cabecera del foro, y el aviso «Se ha alcanzado la fecha límite para publicar en este foro» se oculta mientras puede publicar.
+
+<Screenshot src="asset:student-forum-marked.webp" alt="El foro visto por un estudiante con una prórroga: su propia fecha de entrega, marcada como 1, y el botón para añadir un tema de debate, marcado como 2" caption="Un estudiante con una prórroga: su propia fecha de entrega (1), y puede añadir debates (2)." url="/mod/forum/view.php" />
+
+A un estudiante cuya prórroga empieza más tarde se le indica desde cuándo puede publicar, y ve cuándo se abre la publicación para él.
+
+<Screenshot src="asset:student-forum-later-marked.webp" alt="El foro visto por un estudiante cuya prórroga empieza más tarde: el aviso de cuándo puede publicar, marcado como 1, y sus propias fechas, marcadas como 2" caption="Un estudiante cuya prórroga empieza más tarde: cuándo podrá publicar (1) y sus propias fechas (2)." url="/mod/forum/view.php" />
+
+Un estudiante sin excepción ve el foro como Moodle lo muestra a todos.
+
+<Screenshot src="asset:student-forum-closed-marked.webp" alt="El foro visto por un estudiante sin excepción, con el aviso de que se ha alcanzado la fecha límite, marcado como 1" caption="Un estudiante sin excepción: el foro está cerrado para él (1)." url="/mod/forum/view.php" />
+
+Sus propias fechas también aparecen en la página del curso, en el calendario, en la línea de tiempo y en la aplicación móvil.
+
+<Screenshot src="asset:student-course-marked.webp" alt="La página del curso vista por un estudiante con excepciones: la fecha de entrega del foro, marcada como 1, y las fechas del taller, marcadas como 2" caption="La página del curso muestra las fechas propias del estudiante en el foro (1) y en el taller (2)." url="/course/view.php" />
+
+<Screenshot src="asset:student-calendar-marked.webp" alt="Los próximos eventos de un estudiante con excepciones: la fecha de entrega del foro, marcada como 1, y la fecha límite de los envíos del taller, marcada como 2" caption="El calendario muestra la fecha de entrega (1) y la fecha límite de los envíos (2) propias del estudiante." url="/calendar/view.php?view=upcoming" />
+
+## Cerrar un foro a todos salvo a algunos estudiantes
+
+<Steps>
+1. En los ajustes del foro, ponga la **Fecha límite** en el pasado.
+2. En la [página Excepciones](page:guides/overrides-page), añada una excepción para cada estudiante o grupo que aún pueda publicar, con una **Fecha límite** futura, o sin ella para permitirle publicar sin límite.
+</Steps>
+
+## Conviene saber
+
+- El foro comprueba la fecha límite cuando se envía un mensaje, para todos los estudiantes. Si la fecha límite propia del estudiante pasa mientras escribe, el mensaje se rechaza con «Lo sentimos, no puede enviar mensajes a este foro».
+- Una excepción que empieza antes de la fecha límite del foro parece no hacer nada: todos pueden publicar hasta entonces, así que la excepción solo importa después. Consulte [Qué fechas recibe un estudiante](page:concepts/which-dates-apply).
+- Los demás avisos del foro, como el de un debate bloqueado, siguen visibles.

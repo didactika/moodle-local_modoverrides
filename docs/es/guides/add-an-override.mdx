@@ -1,0 +1,51 @@
+---
+title: Añadir o cambiar una excepción
+summary: El formulario de una excepción, sus botones, las comprobaciones que hace y los avisos sobre fechas que no pueden dar más tiempo.
+order: 20
+---
+
+El formulario se abre desde **Agregar excepción de usuario**, **Agregar excepción de grupo**, o el lápiz o el icono de copiar de una excepción, en la [página Excepciones](page:guides/overrides-page). Es el mismo para usuarios y grupos.
+
+![El formulario de una excepción de foro, con sus partes numeradas](asset:form-forum-marked.webp)
+
+| # | Parte | Para qué sirve |
+|---|---|---|
+| 1 | **Usuario de la excepción** o **Grupo de la excepción** | Para quién es la excepción. |
+| 2 | Las fechas | Las fechas de la actividad que puede fijar la excepción. |
+| 3 | **Volver a los valores de la actividad** | Devuelve cada fecha a la de la actividad. |
+| 4 | Los botones | Guardar, guardar y añadir otra, o salir. |
+
+## 1. El usuario o el grupo
+
+Busque al usuario por nombre o correo electrónico, o elija el grupo. La lista contiene los usuarios que pueden participar en la actividad, o los grupos del curso, a los que tiene acceso. Un usuario o un grupo tiene como mucho una excepción en cada actividad, y no se puede cambiar una vez guardada la excepción: para dar las mismas fechas a otra persona, copie la excepción.
+
+## 2. Las fechas
+
+Cada fecha empieza siendo la de la actividad. Habilite una fecha para cambiarla y fije su valor. Una fecha igual a la de la actividad no se guarda, porque no cambia nada, y al menos una fecha debe ser distinta.
+
+| Actividad | Fechas |
+|---|---|
+| Foro | **Permitir publicar desde**, **Fecha de entrega**, **Fecha límite** |
+| Taller | **Abierto para envíos desde**, **Fecha límite de los envíos**, **Disponible para evaluación desde**, **Fecha límite para las evaluaciones** |
+
+Lo que hace cada fecha está en [Foros](page:guides/forum) y [Talleres](page:guides/workshop). El formulario comprueba las fechas como lo hacen los ajustes de la actividad: en un foro, la fecha límite debe ser posterior a la fecha desde la que se permite publicar y no puede ser anterior a la fecha de entrega, y la fecha de entrega no puede ser anterior a la fecha desde la que se permite publicar; en un taller, las fases no pueden solaparse.
+
+## 3. Volver a los valores de la actividad
+
+Devuelve cada fecha del formulario a la de la actividad. No se guarda nada hasta que guarde.
+
+## 4. Los botones
+
+- **Guardar** guarda la excepción y vuelve a la lista.
+- **Guardar e introducir otra excepción** la guarda y vuelve a abrir el formulario, con las mismas fechas, para otro usuario o grupo.
+- **Cancelar** vuelve a la lista sin guardar.
+
+La excepción se aplica al instante: el estudiante recibe o pierde la prórroga sin esperar al cron.
+
+## Avisos sobre fechas sin efecto
+
+Una excepción solo puede dar más tiempo. Una fecha que no puede, como una fecha límite anterior a la del foro, se guarda igualmente, y un aviso tras guardar indica qué fecha es y por qué no tiene efecto. La lista marca la fecha con un icono.
+
+![La lista de excepciones tras guardar una excepción cuya fecha límite es anterior a la del foro: el aviso está marcado como 1 y el icono junto a la fecha como 2](asset:saved-warning-marked.webp)
+
+Para dar más tiempo al estudiante, edite la excepción y fije una fecha posterior a la de la actividad. Consulte [Qué fechas recibe un estudiante](page:concepts/which-dates-apply).
