@@ -1,0 +1,50 @@
+---
+title: Excepciones de actividad
+summary: Excepciones de fechas por usuario y por grupo, como las del cuestionario y la tarea, para foros y talleres.
+order: 1
+---
+
+Activity overrides (`local_modoverrides`) es un plugin local de Moodle que da a los foros y talleres las excepciones de usuario y de grupo que ya tienen los cuestionarios y las tareas. El profesor abre la página **Excepciones** de la actividad, elige un usuario o un grupo y fija sus propias fechas. Esos estudiantes pueden entonces publicar o enviar después de las fechas de la actividad, y ven sus propias fechas en la actividad, en la página del curso, en el calendario y en la aplicación móvil.
+
+<Screenshot src="asset:overrides-users.webp" alt="Las excepciones de usuario de un foro, con las fechas de cada usuario y las acciones de cada excepción" caption="Las excepciones de un foro: cada usuario con sus propias fechas." url="/local/modoverrides/overrides.php" />
+
+> [!IMPORTANT]
+> **Las excepciones dan más tiempo a los estudiantes, nunca menos.** Todos pueden publicar en un foro hasta su fecha límite, así que una excepción solo tiene efecto después de ella. Para cerrar un foro a todos salvo a algunos estudiantes o grupos, ponga la fecha límite del foro en el pasado y añada excepciones para ellos.
+
+## Encuentre su camino
+
+Elija la ruta que corresponda a lo que desea hacer. Cada una enumera las páginas que debe leer, en orden.
+
+<div class="d-paths">
+<Path title="Soy profesor" icon="school-rounded" time="10 min" goal="Dar sus propias fechas a un estudiante o a un grupo, y comprobar lo que ve." pages={['getting-started/quick-start', 'guides/overrides-page', 'guides/add-an-override', 'guides/forum', 'guides/workshop']} />
+<Path title="Administro el sitio" icon="admin-panel-settings-rounded" time="10 min" goal="Instalar el plugin, comprobar que el cron se ejecuta y decidir quién gestiona las excepciones." pages={['getting-started/installation', 'reference/settings-and-capabilities', 'concepts/how-it-works', 'guides/troubleshooting']} />
+<Path title="Lo integro" icon="code-rounded" time="20 min" goal="Leer, crear, cambiar y eliminar excepciones desde otro sistema." pages={['concepts/which-dates-apply', 'reference/web-services']} />
+</div>
+
+## Cómo se organiza esta documentación
+
+<FeatureGrid>
+  <Feature icon="rocket-launch-rounded" title="Primeros pasos" href="page:getting-started/installation">Instale el plugin y dé a un estudiante una primera excepción.</Feature>
+  <Feature icon="lightbulb-rounded" title="Conceptos" href="page:concepts/which-dates-apply">Qué fechas recibe un estudiante y cómo las aplica el plugin.</Feature>
+  <Feature icon="task-alt-rounded" title="Guías" href="page:guides/overrides-page">Una tarea por página, con las pantallas que verá.</Feature>
+  <Feature icon="menu-book-rounded" title="Referencia" href="page:reference/settings-and-capabilities">Las capacidades, las tareas programadas y los servicios web.</Feature>
+</FeatureGrid>
+
+## Por qué existe
+
+Los cuestionarios y las tareas permiten al profesor dar más tiempo a un estudiante, o abrir la actividad más tarde para un grupo. Los foros y los talleres no: sus fechas son las mismas para todos. Excepciones de actividad les añade las mismas excepciones, con la misma página, el mismo formulario y la misma lista que el cuestionario y la tarea.
+
+## Qué hace
+
+<FeatureGrid>
+  <Feature icon="forum-rounded" title="Foros">Permitir publicar desde, fecha de entrega y fecha límite para un usuario o un grupo, que puede publicar después de que el foro cierre, dentro de sus propias fechas.</Feature>
+  <Feature icon="rate-review-rounded" title="Talleres">Inicio y fecha límite de los envíos y de las evaluaciones para un usuario o un grupo, dentro de la fase actual.</Feature>
+  <Feature icon="groups-rounded" title="Usuarios y grupos">Una excepción de usuario prevalece sobre las de sus grupos, y las de varios grupos dan el inicio más temprano y el fin más tardío.</Feature>
+  <Feature icon="event-available-rounded" title="Sus propias fechas en todas partes">En la cabecera de la actividad, en la página del curso, en el calendario, en la línea de tiempo y en la aplicación móvil.</Feature>
+  <Feature icon="warning-rounded" title="Avisos">Una fecha que no puede dar más tiempo se guarda, se marca en la lista y se explica.</Feature>
+  <Feature icon="schedule-rounded" title="A tiempo">Una prórroga empieza y termina cuando el estudiante abre la actividad, aunque el cron se retrase.</Feature>
+  <Feature icon="api-rounded" title="Servicios web">Leer, crear, actualizar y eliminar las excepciones de foros y talleres, y de cuestionarios, tareas y lecciones.</Feature>
+  <Feature icon="backup-rounded" title="Copia de seguridad, reinicio y privacidad">Las excepciones van con la copia de seguridad de la actividad, se eliminan al reiniciar el curso y siguen la API de privacidad.</Feature>
+</FeatureGrid>
+
+Otras actividades, como consulta, retroalimentación, SCORM o base de datos, comprueban sus fechas sin ninguna capacidad que permita a un usuario actuar fuera de ellas, así que no se pueden admitir sin cambiar el núcleo de Moodle.

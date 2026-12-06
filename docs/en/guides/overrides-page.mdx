@@ -1,0 +1,51 @@
+---
+title: The Overrides page
+summary: The list of the user and group overrides of a forum or a workshop, and what can be done with each one.
+order: 10
+---
+
+Each forum and each workshop has an **Overrides** page, in the **More** menu of the activity, where the quiz and the assignment have theirs. It lists the overrides of the activity, one list for users and one for groups. You need `local/modoverrides:viewoverrides` to see it, and `local/modoverrides:manageoverrides` to change it (see [Settings and capabilities](page:reference/settings-and-capabilities)).
+
+<Screenshot src="asset:navigation-marked.webp" alt="The More menu of a forum, open, with Overrides marked as 1" caption="The Overrides page is in the More menu of the activity." url="/mod/forum/view.php" />
+
+![The Overrides page of a forum, with its parts numbered](asset:overrides-users-marked.webp)
+
+| # | Part | What it is for |
+|---|---|---|
+| 1 | [The list shown](#1-the-list-shown) | Switch between the user overrides and the group overrides. |
+| 2 | [Add an override](#2-add-an-override) | Open the form for a new override. |
+| 3 | [The dates of an override](#3-the-dates-of-an-override) | The dates the override sets, and only those. |
+| 4 | [A date with no effect](#4-a-date-with-no-effect) | The icon of a date that can not give more time. |
+| 5 | [The actions of an override](#5-the-actions-of-an-override) | Edit, duplicate or delete the override. |
+
+## 1. The list shown
+
+**User overrides** lists the overrides of single users, and **Group overrides** the overrides of groups. The page opens on the group overrides when the course has groups, and on the user overrides when it has none.
+
+![The group overrides of a forum](asset:overrides-groups.webp)
+
+In separate groups, a teacher who can not access all groups sees only the overrides of the groups and the users they can access.
+
+## 2. Add an override
+
+**Add user override** or **Add group override** opens the form for a new override. See [Add or change an override](page:guides/add-an-override). The button is not available, and a message says why, when there is no user who can take part in the activity or no group you can access.
+
+## 3. The dates of an override
+
+Each row shows the dates the override sets. A date it does not set follows the activity, and is not listed. See [Which dates a student gets](page:concepts/which-dates-apply).
+
+## 4. A date with no effect
+
+A date that can not give the student more time, such as a cut-off date earlier than the forum one, is saved but has no effect. An icon follows it, and its tooltip explains why.
+
+## 5. The actions of an override
+
+| Icon | What it does |
+|---|---|
+| Pencil | Opens the override in the form to change its dates. The user or the group can not be changed. |
+| Copy | Opens the form with the dates of the override, to give the same dates to another user or group. |
+| Bin | Deletes the override, after a confirmation. The student goes back to the dates of the activity and of their groups. |
+
+## Users the override does not affect
+
+An override of a user who can not take part in the activity, or who already acts outside its dates, such as a teacher, is dimmed and marked with an asterisk, and a note under the list says that it has no effect. See [Teachers are never affected](page:concepts/which-dates-apply#teachers-are-never-affected).

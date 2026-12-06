@@ -1,0 +1,46 @@
+---
+title: Forums
+summary: What each date of a forum override does, what the student sees, and how to close a forum for everyone except some students.
+order: 30
+---
+
+The forum's own **cut-off date** blocks posting for everyone. An override lets a student or a group post after it, inside their own dates.
+
+| Date | What it does |
+|---|---|
+| **Allow posting from** | The extension starts on this date. Before it, the student follows the forum cut-off date. Without it, the extension starts when the forum closes. |
+| **Due date** | Only changes the date the student sees, like the forum due date: posting is still allowed after it. |
+| **Cut-off date** | The student can post after the forum cut-off date until this one. Without it, they can post with no limit. |
+
+## What the student sees
+
+The student sees their own dates in the header of the forum, and the notice "The cut-off date for posting to this forum is reached" is hidden while they can post.
+
+<Screenshot src="asset:student-forum-marked.webp" alt="The forum seen by a student with an extension: their own due date, marked as 1, and the button Add discussion topic, marked as 2" caption="A student with an extension: their own due date (1), and they can add discussions (2)." url="/mod/forum/view.php" />
+
+A student whose extension starts later is told when they can post, and sees when posting opens for them.
+
+<Screenshot src="asset:student-forum-later-marked.webp" alt="The forum seen by a student whose extension starts later: the notice of when they can post, marked as 1, and their own dates, marked as 2" caption="A student whose extension starts later: when they will be able to post (1) and their own dates (2)." url="/mod/forum/view.php" />
+
+A student without an override sees the forum as Moodle shows it to everyone.
+
+<Screenshot src="asset:student-forum-closed-marked.webp" alt="The forum seen by a student without an override, with the notice that the cut-off date is reached, marked as 1" caption="A student without an override: the forum is closed for them (1)." url="/mod/forum/view.php" />
+
+Their own dates are also on the course page, in the calendar, on the timeline and in the mobile app.
+
+<Screenshot src="asset:student-course-marked.webp" alt="The course page seen by a student with overrides: the due date of the forum, marked as 1, and the dates of the workshop, marked as 2" caption="The course page shows the student's own dates of the forum (1) and of the workshop (2)." url="/course/view.php" />
+
+<Screenshot src="asset:student-calendar-marked.webp" alt="The upcoming events of a student with overrides: the due date of the forum, marked as 1, and the submissions deadline of the workshop, marked as 2" caption="The calendar shows the student's own due date (1) and submissions deadline (2)." url="/calendar/view.php?view=upcoming" />
+
+## Close a forum for everyone except some students
+
+<Steps>
+1. In the settings of the forum, set the **Cut-off date** in the past.
+2. On the [Overrides page](page:guides/overrides-page), add an override for each student or group who can still post, with a **Cut-off date** in the future, or none to let them post with no limit.
+</Steps>
+
+## Good to know
+
+- The forum checks the cut-off date when a post is sent, for every student. If the student's own cut-off date passes while they are writing, the post is refused with "You are not allowed to post to this forum".
+- An override that starts before the forum cut-off date seems to do nothing: everyone can post until then, so the override only matters after it. See [Which dates a student gets](page:concepts/which-dates-apply).
+- Other notices of the forum, such as the one of a locked discussion, stay visible.

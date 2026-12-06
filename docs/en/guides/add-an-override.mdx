@@ -1,0 +1,51 @@
+---
+title: Add or change an override
+summary: The form of an override, its buttons, the checks it makes, and the warnings about dates that can not give more time.
+order: 20
+---
+
+The form opens from **Add user override**, **Add group override**, or the pencil or the copy icon of an override, on the [Overrides page](page:guides/overrides-page). It is the same for users and groups.
+
+![The form of a forum override, with its parts numbered](asset:form-forum-marked.webp)
+
+| # | Part | What it is for |
+|---|---|---|
+| 1 | **Override user** or **Override group** | Whom the override is for. |
+| 2 | The dates | The dates of the activity the override can set. |
+| 3 | **Revert to activity defaults** | Sets every date back to the one of the activity. |
+| 4 | The buttons | Save, save and add another, or leave. |
+
+## 1. The user or the group
+
+Search the user by name or email, or choose the group. The list holds the users who can take part in the activity, or the groups of the course, that you can access. A user or a group has at most one override in each activity, and it can not be changed once the override is saved: to give the same dates to someone else, copy the override.
+
+## 2. The dates
+
+Each date starts as the one of the activity. Enable a date to override it and set its value. A date equal to the one of the activity is not saved, as it changes nothing, and at least one date must differ.
+
+| Activity | Dates |
+|---|---|
+| Forum | **Allow posting from**, **Due date**, **Cut-off date** |
+| Workshop | **Open for submissions from**, **Submissions deadline**, **Open for assessment from**, **Deadline for assessment** |
+
+What each date does is in [Forums](page:guides/forum) and [Workshops](page:guides/workshop). The form checks the dates as the settings of the activity do: in a forum, the cut-off date must be later than the date posting is allowed from and can not be earlier than the due date, and the due date can not be earlier than the date posting is allowed from; in a workshop, the phases can not overlap.
+
+## 3. Revert to activity defaults
+
+Sets every date of the form back to the one of the activity. Nothing is saved until you save.
+
+## 4. The buttons
+
+- **Save** saves the override and goes back to the list.
+- **Save and enter another override** saves it and opens the form again, with the same dates, for another user or group.
+- **Cancel** goes back to the list without saving.
+
+The override applies at once: the student gets or loses the extension without waiting for cron.
+
+## Warnings about dates with no effect
+
+An override can only give more time. A date that can not, such as a cut-off date earlier than the forum one, is saved anyway, and a warning after saving says which date it is and why it has no effect. The list marks the date with an icon.
+
+![The list of overrides after saving an override whose cut-off date is earlier than the forum one: the warning is marked as 1 and the icon next to the date as 2](asset:saved-warning-marked.webp)
+
+To give the student more time, edit the override and set a date later than the one of the activity. See [Which dates a student gets](page:concepts/which-dates-apply).

@@ -1,0 +1,51 @@
+---
+title: La página Excepciones
+summary: La lista de las excepciones de usuario y de grupo de un foro o un taller, y lo que se puede hacer con cada una.
+order: 10
+---
+
+Cada foro y cada taller tiene una página **Excepciones**, en el menú **Más** de la actividad, donde el cuestionario y la tarea tienen las suyas. Enumera las excepciones de la actividad, una lista para usuarios y otra para grupos. Necesita `local/modoverrides:viewoverrides` para verla, y `local/modoverrides:manageoverrides` para cambiarla (consulte [Ajustes y capacidades](page:reference/settings-and-capabilities)).
+
+<Screenshot src="asset:navigation-marked.webp" alt="El menú Más de un foro, abierto, con Excepciones marcado como 1" caption="La página Excepciones está en el menú Más de la actividad." url="/mod/forum/view.php" />
+
+![La página Excepciones de un foro, con sus partes numeradas](asset:overrides-users-marked.webp)
+
+| # | Parte | Para qué sirve |
+|---|---|---|
+| 1 | [La lista mostrada](#1-la-lista-mostrada) | Cambiar entre las excepciones de usuario y las de grupo. |
+| 2 | [Agregar una excepción](#2-agregar-una-excepción) | Abrir el formulario de una nueva excepción. |
+| 3 | [Las fechas de una excepción](#3-las-fechas-de-una-excepción) | Las fechas que fija la excepción, y solo esas. |
+| 4 | [Una fecha sin efecto](#4-una-fecha-sin-efecto) | El icono de una fecha que no puede dar más tiempo. |
+| 5 | [Las acciones de una excepción](#5-las-acciones-de-una-excepción) | Editar, duplicar o eliminar la excepción. |
+
+## 1. La lista mostrada
+
+**Excepciones de usuario** enumera las excepciones de usuarios concretos, y **Excepciones de grupo** las de grupos. La página se abre en las excepciones de grupo cuando el curso tiene grupos, y en las de usuario cuando no tiene.
+
+![Las excepciones de grupo de un foro](asset:overrides-groups.webp)
+
+En grupos separados, un profesor que no puede acceder a todos los grupos solo ve las excepciones de los grupos y usuarios a los que puede acceder.
+
+## 2. Agregar una excepción
+
+**Agregar excepción de usuario** o **Agregar excepción de grupo** abre el formulario de una nueva excepción. Consulte [Añadir o cambiar una excepción](page:guides/add-an-override). El botón no está disponible, y un mensaje indica por qué, cuando ningún usuario puede participar en la actividad o no hay ningún grupo al que tenga acceso.
+
+## 3. Las fechas de una excepción
+
+Cada fila muestra las fechas que fija la excepción. Una fecha que no fija sigue a la actividad, y no aparece. Consulte [Qué fechas recibe un estudiante](page:concepts/which-dates-apply).
+
+## 4. Una fecha sin efecto
+
+Una fecha que no puede dar más tiempo al estudiante, como una fecha límite anterior a la del foro, se guarda pero no tiene efecto. La sigue un icono, cuya información emergente explica por qué.
+
+## 5. Las acciones de una excepción
+
+| Icono | Qué hace |
+|---|---|
+| Lápiz | Abre la excepción en el formulario para cambiar sus fechas. El usuario o el grupo no se puede cambiar. |
+| Copiar | Abre el formulario con las fechas de la excepción, para dar las mismas fechas a otro usuario o grupo. |
+| Papelera | Elimina la excepción, tras una confirmación. El estudiante vuelve a las fechas de la actividad y de sus grupos. |
+
+## Usuarios a los que la excepción no afecta
+
+Una excepción de un usuario que no puede participar en la actividad, o que ya actúa fuera de sus fechas, como un profesor, aparece atenuada y marcada con un asterisco, y una nota bajo la lista indica que no tiene efecto. Consulte [Los profesores nunca se ven afectados](page:concepts/which-dates-apply#los-profesores-nunca-se-ven-afectados).
