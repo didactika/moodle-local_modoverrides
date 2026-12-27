@@ -6,6 +6,5 @@
     "en": "User and group date overrides, like the quiz and assignment ones, for forums and workshops.",
     "es": "Excepciones de fechas por usuario y por grupo, como las del cuestionario y la tarea, para foros y talleres."
   },
-  "directory": { "published": "auto", "url": null },
-  "translations": { "source": "l10n" }
+  "directory": { "published": "auto", "url": null }
 }
