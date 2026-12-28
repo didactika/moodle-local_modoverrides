@@ -489,23 +489,27 @@ class override_manager {
     }
 
     /**
-     * Deletes the overrides of a group in every activity, and synchronises the affected activities.
+     * Deletes the overrides of a group in every activity, synchronises the affected activities and triggers the deleted
+     * event of each override.
      *
      * @param int $groupid The group id.
      */
     public static function delete_for_group(int $groupid): void {
         global $DB;
 
-        $overrides = $DB->get_records(self::TABLE, ['groupid' => $groupid], '', 'id, cmid');
+        $overrides = $DB->get_records(self::TABLE, ['groupid' => $groupid], '', 'id, cmid, userid, groupid');
         self::delete_records(array_keys($overrides));
         foreach (array_unique(array_column($overrides, 'cmid')) as $cmid) {
             access_sync::sync_cm((int) $cmid);
             calendar::update_events((int) $cmid);
         }
+        self::fire_deleted_events($overrides);
     }
 
     /**
      * Deletes the overrides of a course module. Its role assignments go with its context.
+     *
+     * No deleted events are triggered: the activity is gone, and its own deletion is already logged.
      *
      * @param int $cmid The course module id.
      */
@@ -515,21 +519,60 @@ class override_manager {
     }
 
     /**
-     * Deletes the overrides of a user in every activity. Core removes their role assignments when the user is deleted.
+     * Deletes the overrides of a user in every activity and their calendar events, and triggers the deleted event of each
+     * override. Core removes their role assignments when the user is deleted.
      *
      * @param int $userid The user id.
      */
     public static function delete_for_user(int $userid): void {
         global $DB;
-        self::delete_records($DB->get_fieldset(self::TABLE, 'id', ['userid' => $userid]));
+
+        $overrides = $DB->get_records(self::TABLE, ['userid' => $userid], '', 'id, cmid, userid, groupid');
+        self::delete_records(array_keys($overrides));
+        calendar::delete_user_events($userid);
+        self::fire_deleted_events($overrides);
     }
 
     /**
      * Deletes the overrides whose course module no longer exists. Their role assignments went with the context.
+     *
+     * No deleted events are triggered: the activities are gone, and their deletion is already logged.
      */
     public static function delete_orphans(): void {
         global $DB;
         self::delete_records($DB->get_fieldset_select(self::TABLE, 'id', 'cmid NOT IN (SELECT id FROM {course_modules})'));
+    }
+
+    /**
+     * Triggers the deleted event of overrides of any activity, already deleted.
+     *
+     * The activities that no longer exist are skipped. An error in an activity is reported, and the events of the other
+     * activities are still triggered.
+     *
+     * @param stdClass[] $overrides The deleted overrides, each with id, cmid, userid and groupid.
+     */
+    private static function fire_deleted_events(array $overrides): void {
+        $activities = [];
+        foreach ($overrides as $override) {
+            $activities[(int) $override->cmid][] = $override;
+        }
+
+        foreach ($activities as $cmid => $activityoverrides) {
+            try {
+                $cm = get_coursemodule_from_id('', $cmid);
+                if (!$cm) {
+                    continue;
+                }
+                $manager = new self(get_fast_modinfo($cm->course)->get_cm($cmid));
+                foreach ($activityoverrides as $override) {
+                    $userid = empty($override->userid) ? null : (int) $override->userid;
+                    $groupid = empty($override->groupid) ? null : (int) $override->groupid;
+                    $manager->fire_event((int) $override->id, 'deleted', $userid, $groupid);
+                }
+            } catch (\Throwable $e) {
+                debugging('local_modoverrides: ' . $e->getMessage(), DEBUG_DEVELOPER, $e->getTrace());
+            }
+        }
     }
 
     /**

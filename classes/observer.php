@@ -147,12 +147,11 @@ class observer {
     }
 
     /**
-     * Deletes the overrides of a deleted user. Core already removes their roles.
+     * Deletes the overrides of a deleted user and their calendar events. Core already removes their roles.
      *
      * @param user_deleted $event
      */
     public static function user_deleted(user_deleted $event): void {
         override_manager::delete_for_user((int) $event->objectid);
-        calendar::delete_user_events((int) $event->objectid);
     }
 }

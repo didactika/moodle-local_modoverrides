@@ -27,5 +27,5 @@ Design: [README](../../../design/use-cases/deleteOverride/README.md)
 | Test | Covers | Location | Result |
 | --- | --- | --- | --- |
 | A teacher deletes an override | main flow | `tests/behat/manage_overrides.feature:36` | passing |
-| Deleting removes the role | RN-005 | `tests/local/override_manager_test.php:209` | passing |
+| Deleting removes the role | RN-005 | `tests/local/override_manager_test.php:210` | passing |
 | No automated test | A1, A2 |  | not run |

@@ -19,7 +19,9 @@ Design: [README](../../../design/use-cases/deleteObsoleteOverrides/README.md)
 
 | Element | Kind | Location | Verified |
 | --- | --- | --- | --- |
-| `override_manager::delete_for_group` | method | `classes/local/override_manager.php:496` | yes |
+| `override_manager::delete_for_group` | method | `classes/local/override_manager.php:497` | yes |
+| `override_manager::delete_for_user` | method | `classes/local/override_manager.php:527` | yes |
+| `override_manager::fire_deleted_events` | method | `classes/local/override_manager.php:554` | yes |
 | `observer::course_module_deleted` | method | `classes/observer.php:95` | yes |
 | `observer::course_content_deleted` | method | `classes/observer.php:109` | yes |
 | `observer::user_deleted` | method | `classes/observer.php:154` | yes |
@@ -35,4 +37,7 @@ Design: [README](../../../design/use-cases/deleteObsoleteOverrides/README.md)
 | Course deleted | main flow | `tests/local/hook_callbacks_test.php:170` | passing |
 | User deleted | main flow | `tests/local/hook_callbacks_test.php:155` | passing |
 | Course reset | A1 | `tests/local/calendar_test.php:180` | passing |
+| Deleted events of a group | main flow | `tests/local/override_manager_test.php:247` | passing |
+| Deleted events of a user | main flow | `tests/local/override_manager_test.php:276` | passing |
+| Missing activity skipped | A3 | `tests/local/override_manager_test.php:304` | passing |
 | No automated test | A2 |  | not run |

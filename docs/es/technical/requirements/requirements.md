@@ -13,9 +13,9 @@ Los requisitos se leyeron en el código. Su prioridad es una propuesta hasta que
 
 | ID | Requisito | Prioridad | Origen | Confirmado por | Casos de uso |
 | --- | --- | --- | --- | --- | --- |
-| RF-001 | Un profesor ve las excepciones de usuario y de grupo de un foro o un taller. | Debe | `classes/local/override_manager.php:574` | Q-002 | UC-001 |
+| RF-001 | Un profesor ve las excepciones de usuario y de grupo de un foro o un taller. | Debe | `classes/local/override_manager.php:617` | Q-002 | UC-001 |
 | RF-002 | Un profesor da a un usuario o grupo otras fechas en un foro o un taller. | Debe | `classes/local/override_manager.php:359` | Q-002 | UC-002 |
-| RF-003 | Un profesor cambia una excepción. | Debe | `classes/local/override_manager.php:587` | Q-002 | UC-003 |
+| RF-003 | Un profesor cambia una excepción. | Debe | `classes/local/override_manager.php:630` | Q-002 | UC-003 |
 | RF-004 | Un profesor copia una excepción a otro usuario o grupo. | Podría | `classes/form/edit_override_form.php:245` | Q-002 | UC-004 |
 | RF-005 | Un profesor borra una excepción. | Debe | `classes/local/override_manager.php:451` | Q-002 | UC-005 |
 | RF-006 | Un estudiante ve sus fechas en la actividad, el curso y el calendario. | Debe | `classes/local/hook_callbacks.php:43` | Q-002 | UC-006 |
@@ -26,7 +26,7 @@ Los requisitos se leyeron en el código. Su prioridad es una propuesta hasta que
 | RF-011 | Otro sistema borra excepciones. | Debería | `db/services.php:50` | Q-002 | UC-011 |
 | RF-012 | Las ampliaciones empiezan y acaban al alcanzarse sus fechas. | Debe | `classes/task/sync_overrides.php:46` | Q-002 | UC-012 |
 | RF-013 | Las ampliaciones siguen los cambios de grupos, actividad, fase y matrícula. | Debe | `db/hooks.php:27`, `db/events.php:27` | Q-002 | UC-013 |
-| RF-014 | Las excepciones obsoletas se borran. | Debe | `classes/observer.php:139`, `classes/local/override_manager.php:496` | Q-002 | UC-014 |
+| RF-014 | Las excepciones obsoletas se borran. | Debe | `classes/observer.php:139`, `classes/local/override_manager.php:497` | Q-002 | UC-014 |
 | RF-015 | Los eventos de calendario de las excepciones se mantienen correctos. | Debería | `classes/local/calendar.php:135` | Q-002 | UC-015 |
 | RF-016 | La copia y la restauración conservan las excepciones de foros y talleres. | Debería | `backup/moodle2/backup_local_modoverrides_plugin.class.php:38` | Q-002 | UC-016, UC-017 |
 | RF-017 | Las excepciones de usuario se exportan y borran con las solicitudes de privacidad. | Debe | `classes/privacy/provider.php:88` | Q-002 | UC-018, UC-019 |

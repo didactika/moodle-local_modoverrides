@@ -22,6 +22,14 @@ its own $plugin->release line -- no need to reconcile entries across branches.
 
 ## [Unreleased]
 
+## [1.0.1-m503] - 2026-12-28
+
+### Fixed
+
+- Log the deleted event of each override removed because its group or user is deleted.
+- Show an invalid override error when a duplication is requested without an override, instead of failing with a PHP error.
+- Give the menu of the overrides page its own id, as it shared it with the list of overrides.
+
 ## [1.0.0-m503]
 
 ### Added
