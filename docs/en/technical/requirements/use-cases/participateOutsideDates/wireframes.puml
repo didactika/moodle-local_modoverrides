@@ -1,0 +1,10 @@
+@startsalt
+{+
+  <b>Test forum</b>
+  [Add discussion topic]
+  {#
+    Discussion | Started by
+    Late discussion | Ana Ruiz
+  }
+}
+@endsalt

@@ -1,0 +1,21 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 40
+skinparam ranksep 45
+top to bottom direction
+
+state "restoreOverrides" as restoreOverrides {
+  state target <<choice>>
+  state "Excepción creada" as Created
+  state "Aplicada" as Applied
+  [*] -down[bold]-> target : Profesor: restaura
+  target -right[dashed]-> Applied : [sin usuario] A1
+  target -right[dashed]-> Applied : [sin grupo] A2
+  target -down[bold]-> Created : [encontrado]
+  Created -down[bold]-> Applied
+  Applied -down[bold]-> [*]
+}
+
+@enduml

@@ -1,0 +1,24 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
+
+actor "Moodle" as A
+participant "hook_callbacks / observer" as obs
+participant "access_sync" as sync
+participant "calendar" as cal
+
+A -> obs : hook or event
+alt group members
+  obs -> sync : sync_users() (A2 caught)
+else activity updated
+  obs -> sync : sync_cm()
+  obs -> cal : update_events(true) (A1)
+else phase switched
+  obs -> sync : sync_cm()
+else enrolled again
+  obs -> sync : sync_user()
+end
+
+@enduml

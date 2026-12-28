@@ -1,0 +1,27 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 40
+skinparam ranksep 45
+top to bottom direction
+
+state "openOverrides" as openOverrides {
+  state "Activity page" as Activity
+  state supported <<choice>>
+  state "Only accessible ones" as Filtered
+  state "User overrides listed" as Users
+  state "Group overrides listed" as Groups
+  [*] -down[bold]-> Activity
+  Activity -down[bold]-> supported : Teacher: selects Overrides
+  supported -right[dashed]-> [*] : error: [another activity] A2
+  supported -left[dashed]-> [*] : [quiz, assignment, lesson] A1
+  supported -down[bold]-> Users : [forum, workshop]
+  supported -right[dashed]-> Filtered : [separate groups] A4
+  Filtered -down-> Users
+  Users -left[dashed]-> [*] : [no one to add] A3
+  Users -down[bold]-> Groups : selects Group overrides
+  Groups -down[bold]-> [*]
+}
+
+@enduml

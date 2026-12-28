@@ -1,0 +1,47 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty members
+hide circle
+skinparam nodesep 25
+skinparam ranksep 60
+top to bottom direction
+
+entity "local_modoverrides" as o {
+  * id : int <<PK>>
+  --
+  * cmid : int <<FK>>
+  groupid : int <<FK>>
+  userid : int <<FK>>
+}
+entity "local_modoverrides_date" as d {
+  * id : int <<PK>>
+  --
+  * overrideid : int <<FK>>
+  * name : char(100)
+  * value : int
+}
+entity "course_modules (Moodle)" as cm {
+  * id : int <<PK>>
+}
+entity "role_assignments (Moodle)" as ra {
+  * contextid : int
+  * userid : int
+  * component : local_modoverrides
+}
+entity "evento (Moodle)" as ev {
+  * modulename, instance
+  userid, groupid
+  * priority : int
+}
+
+cm ||-down-o{ o : tiene
+o ||-down-o{ d : fija
+o ||-down-o{ ra : puede dar
+o ||-left-o{ ev : se muestra con
+
+note bottom of d
+  Único: overrideid, name
+end note
+
+@enduml

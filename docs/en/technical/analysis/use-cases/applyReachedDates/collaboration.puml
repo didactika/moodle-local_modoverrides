@@ -1,0 +1,32 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
+top to bottom direction
+
+actor "Scheduler" as actor1
+
+package "Upkeep" as pkg {
+  rectangle "External systems" <<externalLayer>> {
+    boundary "Scheduler" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "ApplyReachedDatesController" as ApplyReachedDatesController
+    control "ExtensionController" as ExtensionController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity "Override" as Override
+    entity "Activity" as Activity
+    entity "Extension" as Extension
+  }
+}
+
+actor1 -down-> view : 1: every minute
+view -down-> ApplyReachedDatesController : 2: applyReachedDates()
+ApplyReachedDatesController -down-> Override : 3: findWithDateReached(period)
+ApplyReachedDatesController -down-> Activity : 4: findWithDateReached(period)
+ApplyReachedDatesController -right-> ExtensionController : 5: applyRole(activity)
+ExtensionController -down-> Extension : 6: grantOrRevoke(user)
+
+@enduml

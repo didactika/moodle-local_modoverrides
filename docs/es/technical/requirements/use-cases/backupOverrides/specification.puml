@@ -1,0 +1,23 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 40
+skinparam ranksep 45
+top to bottom direction
+
+state "backupOverrides" as backupOverrides {
+  state kind <<choice>>
+  state data <<choice>>
+  state "Solo las de grupo" as Groups
+  state "Copia con excepciones" as Done
+  [*] -down[bold]-> kind : Profesor: hace la copia
+  kind -right[dashed]-> [*] : [otra actividad] A2
+  kind -down[bold]-> data : [foro, taller]
+  data -down[dashed]-> Groups : [sin usuarios] A1
+  data -down[bold]-> Done : [con usuarios]
+  Groups -down-> [*]
+  Done -down[bold]-> [*]
+}
+
+@enduml

@@ -1,0 +1,8 @@
+@startsalt
+{+
+  <b>Confirm</b>
+  Are you sure you want to delete the override for user Ana Ruiz?
+  --
+  {[Cancel] | [Continue]}
+}
+@endsalt

@@ -1,0 +1,19 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
+
+actor "Profesor" as A
+participant "copia de Moodle" as bk
+participant "backup_local_modoverrides_plugin" as p
+
+A -> bk : copia
+bk -> p : define_module_plugin_structure()
+alt A2 otra actividad
+  p --> bk : vacía
+else
+  p --> bk : overrides, dates (A1 solo grupos)
+end
+
+@enduml

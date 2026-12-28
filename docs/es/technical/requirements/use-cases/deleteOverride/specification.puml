@@ -1,0 +1,21 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 40
+skinparam ranksep 45
+top to bottom direction
+
+state "deleteOverride" as deleteOverride {
+  state "Confirmando" as Confirm
+  state access <<choice>>
+  state "Excepción borrada" as Deleted
+  [*] -down[bold]-> access : Profesor: selecciona borrar
+  access -right[dashed]-> [*] : error: [sin acceso] A1
+  access -down[bold]-> Confirm : [accesible]
+  Confirm -down[bold]-> Deleted : selecciona Continuar
+  Confirm -right[dotted]-> [*] : cancelar A2
+  Deleted -down[bold]-> [*]
+}
+
+@enduml

@@ -1,0 +1,23 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Planificador" as A_Scheduler
+
+rectangle "local_modoverrides" {
+  package "Mantenimiento" {
+    usecase "Aplicar las fechas que se alcanzan" as UC_applyReachedDates
+    usecase "Reparar los eventos de calendario de las excepciones" as UC_repairCalendarEvents
+  }
+}
+
+A_Scheduler --> UC_applyReachedDates
+A_Scheduler --> UC_repairCalendarEvents
+
+legend
+  No dibujados: 17 casos de uso de otros actores
+end legend
+
+@enduml

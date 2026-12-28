@@ -1,0 +1,19 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
+
+actor "Integración" as A
+participant "get_overrides" as ws
+participant "override_handler" as h
+database "Moodle" as db
+
+A -> ws : courseid, cmid | idnumber
+ws -> ws : validate_parameters() (A1)
+ws -> h : get_handler() (A2, A3, A4)
+h -> db : get_all_overrides(), get_defaults()
+ws -> h : can_view()
+ws --> A : overrides, settings, inherited
+
+@enduml

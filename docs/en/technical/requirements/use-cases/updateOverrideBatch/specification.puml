@@ -1,0 +1,25 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 40
+skinparam ranksep 45
+top to bottom direction
+
+state "updateOverrideBatch" as updateOverrideBatch {
+  state count <<choice>>
+  state "Reading the current overrides" as Reading
+  state "Merging and saving" as Saving
+  state each <<choice>>
+  state "Ids returned" as Done
+  [*] -down[bold]-> count : Integration: update_overrides
+  count -right[dashed]-> [*] : error: [more than 100] A1
+  count -down[bold]-> Reading : [up to 100]
+  Reading -down[bold]-> Saving
+  Saving -down[bold]-> each
+  each -right[dashed]-> [*] : error: [one fails] A2
+  each -down[bold]-> Done : [all changed]
+  Done -down[bold]-> [*]
+}
+
+@enduml

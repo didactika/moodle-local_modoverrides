@@ -1,0 +1,28 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Administrador" as A_Administrator
+actor "Profesor" as A_Teacher
+
+rectangle "local_modoverrides" {
+  package "Datos del sitio" {
+    usecase "Incluir las excepciones de una actividad en una copia" as UC_backupOverrides
+    usecase "Restaurar una actividad con sus excepciones" as UC_restoreOverrides
+    usecase "Exportar los datos de excepciones de una persona" as UC_exportOverrideData
+    usecase "Borrar los datos de excepciones de personas" as UC_deleteOverrideData
+  }
+}
+
+A_Teacher --> UC_backupOverrides
+A_Teacher --> UC_restoreOverrides
+A_Administrator --> UC_exportOverrideData
+A_Administrator --> UC_deleteOverrideData
+
+legend
+  No dibujados: 15 casos de uso de otros paquetes
+end legend
+
+@enduml

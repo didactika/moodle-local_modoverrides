@@ -1,0 +1,53 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty members
+hide circle
+skinparam nodesep 80
+skinparam ranksep 60
+top to bottom direction
+
+
+package "Nivel 1 - Núcleo" <<level1>> {
+  class "Excepción" as Override {
+    cmid
+    userid
+    groupid
+  }
+}
+package "Nivel 2 - Estructural" <<level2>> {
+  class "Fecha de excepción" as OverrideDate {
+    name
+    value
+  }
+  class "Actividad del curso" as Activity {
+    modname
+    dates
+  }
+  class "Ampliación" as Extension {
+    roleid
+    userid
+    component
+  }
+}
+package "Nivel 3 - Detalle" <<level3>> {
+  class "Fechas del usuario" as DateWindow {
+    dates
+  }
+  class "Evento de calendario" as CalendarEvent {
+    priority
+    visible
+    timestart
+  }
+}
+
+Override "1" *-down- "1..*" OverrideDate : fija
+Activity "1" o-down- "0..*" Override : tiene
+Override "0..*" .down.> "0..*" DateWindow : decide
+Activity "1" .down.> "0..*" DateWindow : valores
+DateWindow "1" .down.> "0..1" Extension : justifica
+Override "1" -down- "0..*" CalendarEvent : se muestra con
+DateWindow -[hidden]down- CalendarEvent
+OverrideDate -[hidden]down- Extension
+
+@enduml

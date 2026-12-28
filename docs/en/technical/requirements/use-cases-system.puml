@@ -1,0 +1,25 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "System" as A_System
+
+rectangle "local_modoverrides" {
+  package "Upkeep" {
+    usecase "Apply the overrides again after a change" as UC_reapplyOverrides
+    usecase "Delete the overrides that no longer apply" as UC_deleteObsoleteOverrides
+    usecase "Repair the calendar events of the overrides" as UC_repairCalendarEvents
+  }
+}
+
+A_System --> UC_reapplyOverrides
+A_System --> UC_deleteObsoleteOverrides
+A_System --> UC_repairCalendarEvents
+
+legend
+  Not drawn: 16 use cases of other actors
+end legend
+
+@enduml

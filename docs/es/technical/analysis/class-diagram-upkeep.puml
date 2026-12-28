@@ -1,0 +1,33 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 25
+skinparam ranksep 90
+left to right direction
+
+package "Mantenimiento" {
+  rectangle "Frontera" <<viewLayer>> {
+    boundary Scheduler
+    boundary Moodle
+  }
+  rectangle "Control" <<controlLayer>> {
+    control ApplyReachedDatesController
+    control ExtensionController
+    control ReapplyOverridesController
+    control CalendarEventController
+    control OverrideController
+  }
+}
+
+Scheduler --> ApplyReachedDatesController
+Scheduler --> ExtensionController
+Moodle --> ReapplyOverridesController
+Moodle --> ExtensionController
+Moodle --> CalendarEventController
+Moodle --> OverrideController
+
+legend
+  Sin dibujar: las entidades
+end legend
+
+@enduml

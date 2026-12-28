@@ -1,0 +1,10 @@
+@startsalt
+{+
+  <b>Foro de prueba</b>
+  [Añadir un nuevo tema de debate]
+  {#
+    Debate | Comenzado por
+    Debate tardío | Ana Ruiz
+  }
+}
+@endsalt

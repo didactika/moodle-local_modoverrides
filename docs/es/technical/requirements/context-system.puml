@@ -1,0 +1,23 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 70
+skinparam ranksep 45
+top to bottom direction
+title Contexto - Sistema
+
+state "CAMBIO_ANUNCIADO" as CHANGE_ANNOUNCED
+state "ACCESOS_AL_DIA" as ACCESS_UPDATED
+state "EXCEPCIONES_DEPURADAS" as OVERRIDES_CLEANED
+state "EVENTOS_CORRECTOS" as EVENTS_RIGHT
+
+[*] -down-> CHANGE_ANNOUNCED
+CHANGE_ANNOUNCED -down-> ACCESS_UPDATED : reapplyOverrides
+CHANGE_ANNOUNCED -down-> OVERRIDES_CLEANED : deleteObsoleteOverrides
+CHANGE_ANNOUNCED -down-> EVENTS_RIGHT : repairCalendarEvents
+ACCESS_UPDATED -down-> [*]
+OVERRIDES_CLEANED -down-> [*]
+EVENTS_RIGHT -down-> [*]
+
+@enduml

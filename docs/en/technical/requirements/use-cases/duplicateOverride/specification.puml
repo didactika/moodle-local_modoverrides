@@ -1,0 +1,26 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 40
+skinparam ranksep 45
+top to bottom direction
+
+state "duplicateOverride" as duplicateOverride {
+  state "Choosing another override user" as Choosing
+  state can <<choice>>
+  state valid <<choice>>
+  state "Copy saved" as Saved
+  state "Errors shown" as Wrong
+  [*] -down[bold]-> can : Teacher: selects copy
+  can -right[dashed]-> [*] : error: [none to choose] A1
+  can -down[bold]-> Choosing : [someone to choose]
+  Choosing -down[bold]-> valid : selects Save
+  Choosing -right[dotted]-> [*] : cancel A3
+  valid -right[dashed]-> Wrong : error: [wrong data] A2
+  Wrong -up-> Choosing
+  valid -down[bold]-> Saved : [valid]
+  Saved -down[bold]-> [*]
+}
+
+@enduml

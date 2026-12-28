@@ -1,0 +1,32 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 40
+skinparam ranksep 45
+top to bottom direction
+
+state "createOverride" as createOverride {
+  state "Eligiendo el usuario de la excepción y fechas" as Filling
+  state can <<choice>>
+  state valid <<choice>>
+  state "Excepción guardada" as Saved
+  state "Errores a la vista" as Wrong
+  [*] -down[bold]-> can : Profesor: selecciona Agregar
+  can -right[dashed]-> [*] : error: [no hay a quién] A1
+  can -down[bold]-> Filling : [hay a quién]
+  Filling -down[bold]-> valid : selecciona Guardar
+  Filling -left[dashed]-> Filling : Volver a los valores A3
+  Filling -right[dotted]-> [*] : cancelar A4
+  valid -right[dashed]-> Wrong : error: [datos erróneos] A2
+  Wrong -up-> Filling
+  valid -down[bold]-> Saved : [válida]
+  Saved -right[dashed]-> [*] : aviso: fecha sin efecto A5
+  Saved -up[dashed]-> Filling : [Guardar e introducir otra] A6
+  Saved -down[bold]-> [*]
+  note right of Saved
+    Rol y calendario al día
+  end note
+}
+
+@enduml

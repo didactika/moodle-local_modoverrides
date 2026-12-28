@@ -1,0 +1,19 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
+
+actor "Teacher" as A
+participant "Moodle backup" as bk
+participant "backup_local_modoverrides_plugin" as p
+
+A -> bk : backup
+bk -> p : define_module_plugin_structure()
+alt A2 other activity
+  p --> bk : empty
+else
+  p --> bk : overrides, dates (A1 groups only)
+end
+
+@enduml

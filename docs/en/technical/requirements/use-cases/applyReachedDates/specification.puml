@@ -1,0 +1,20 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 40
+skinparam ranksep 45
+top to bottom direction
+
+state "applyReachedDates" as applyReachedDates {
+  state "Finding activities" as Finding
+  state run <<choice>>
+  state "Roles up to date" as Done
+  [*] -down[bold]-> Finding : Scheduler: every minute
+  Finding -down[bold]-> run
+  run -right[dashed]-> [*] : error: [run fails] A1
+  run -down[bold]-> Done : [synced]
+  Done -down[bold]-> [*]
+}
+
+@enduml

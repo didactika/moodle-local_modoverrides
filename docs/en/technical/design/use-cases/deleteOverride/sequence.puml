@@ -1,0 +1,26 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
+
+actor "Teacher" as A
+participant "overridedelete.php" as page
+participant "override_manager" as om
+participant "access_sync /\ncalendar" as sync
+
+A -> page : id
+page -> om : can_view_override()
+alt A1 not accessible
+  page --> A : invalidoverrideid
+else
+  page --> A : confirmation
+  A -> page : confirm, sesskey (or A2 cancel)
+  page -> om : delete_overrides()
+  om -> sync : sync_cm()
+  om -> cal : update_events()
+  om -> om : fire_event(deleted)
+  page --> A : list
+end
+
+@enduml

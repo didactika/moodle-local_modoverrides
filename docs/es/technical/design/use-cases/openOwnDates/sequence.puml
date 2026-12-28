@@ -1,0 +1,25 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
+
+actor "Estudiante" as A
+participant "hook_callbacks" as hook
+participant "access_sync" as sync
+participant "window" as win
+participant "adaptador" as ad
+
+A -> hook : before_http_headers
+alt página del curso
+  hook -> sync : get_windows_in_course()
+  sync -> win : resolve()
+  hook -> ad : show_dates_in_course()
+else página de la actividad
+  hook -> sync : check_current_user()
+  sync -> win : resolve()
+  hook -> ad : show_dates_on_page() (A2, A3)
+end
+hook --> A : sus fechas; A1, A4: las de la actividad
+
+@enduml

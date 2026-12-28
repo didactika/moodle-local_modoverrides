@@ -1,0 +1,24 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 40
+skinparam ranksep 45
+top to bottom direction
+
+state "repairCalendarEvents" as repairCalendarEvents {
+  state own <<choice>>
+  state "Comprobando eventos" as Checking
+  state right <<choice>>
+  state "Eventos reparados" as Done
+  [*] -down[bold]-> own : Sistema: evento cambiado
+  [*] -right[bold]-> Checking : Planificador: cada hora
+  own -right[dashed]-> [*] : [cambio propio] A2
+  own -down[bold]-> Checking : [ajeno]
+  Checking -down[bold]-> right
+  right -right[dashed]-> [*] : [ya correctos] A1
+  right -down[bold]-> Done : [distintos]
+  Done -down[bold]-> [*]
+}
+
+@enduml

@@ -1,0 +1,28 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Administrator" as A_Administrator
+actor "Teacher" as A_Teacher
+
+rectangle "local_modoverrides" {
+  package "SiteData" {
+    usecase "Include the overrides of an activity in a backup" as UC_backupOverrides
+    usecase "Restore an activity with its overrides" as UC_restoreOverrides
+    usecase "Export the override data of a person" as UC_exportOverrideData
+    usecase "Delete the override data of people" as UC_deleteOverrideData
+  }
+}
+
+A_Teacher --> UC_backupOverrides
+A_Teacher --> UC_restoreOverrides
+A_Administrator --> UC_exportOverrideData
+A_Administrator --> UC_deleteOverrideData
+
+legend
+  Not drawn: 15 use cases of other packages
+end legend
+
+@enduml

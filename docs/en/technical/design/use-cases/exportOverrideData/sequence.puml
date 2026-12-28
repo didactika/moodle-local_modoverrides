@@ -1,0 +1,22 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
+
+actor "Administrator" as A
+participant "Moodle privacy" as m
+participant "provider" as p
+database "Moodle" as db
+
+A -> m : request
+m -> p : get_contexts_for_userid()
+p -> db : user overrides
+alt A1 none
+  p --> m : no context
+else
+  m -> p : export_user_data()
+  p --> m : dates per activity
+end
+
+@enduml

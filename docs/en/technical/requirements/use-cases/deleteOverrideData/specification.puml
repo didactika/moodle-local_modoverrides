@@ -1,0 +1,23 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 40
+skinparam ranksep 45
+top to bottom direction
+
+state "deleteOverrideData" as deleteOverrideData {
+  state scope <<choice>>
+  state "Activity purged" as All
+  state "Data of several deleted" as Several
+  state "Data of one deleted" as One
+  [*] -down[bold]-> scope : Administrator: deletion request
+  scope -down[dashed]-> All : [whole activity] A1
+  scope -left[dashed]-> Several : [several people] A2
+  scope -down[bold]-> One : [one person]
+  All -down-> [*]
+  Several -down-> [*]
+  One -down[bold]-> [*]
+}
+
+@enduml

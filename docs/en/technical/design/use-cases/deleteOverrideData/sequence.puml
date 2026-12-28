@@ -1,0 +1,24 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
+
+actor "Administrator" as A
+participant "Moodle privacy" as m
+participant "provider" as p
+participant "override_manager" as om
+participant "access_sync /\ncalendar" as s
+
+A -> m : request
+alt one person
+  m -> p : delete_data_for_user()
+else A1 whole activity
+  m -> p : delete_data_for_all_users_in_context()
+else A2 several
+  m -> p : delete_data_for_users()
+end
+p -> om : delete_records()
+p -> s : sync_cm(), update_events()
+
+@enduml

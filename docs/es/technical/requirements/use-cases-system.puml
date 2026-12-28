@@ -1,0 +1,25 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Sistema" as A_System
+
+rectangle "local_modoverrides" {
+  package "Mantenimiento" {
+    usecase "Volver a aplicar las excepciones tras un cambio" as UC_reapplyOverrides
+    usecase "Borrar las excepciones que ya no corresponden" as UC_deleteObsoleteOverrides
+    usecase "Reparar los eventos de calendario de las excepciones" as UC_repairCalendarEvents
+  }
+}
+
+A_System --> UC_reapplyOverrides
+A_System --> UC_deleteObsoleteOverrides
+A_System --> UC_repairCalendarEvents
+
+legend
+  No dibujados: 16 casos de uso de otros actores
+end legend
+
+@enduml

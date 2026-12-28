@@ -1,0 +1,30 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
+
+actor "Teacher" as A
+participant "overrideedit.php" as page
+participant "edit_override_form" as form
+participant "override_manager" as om
+participant "access_sync /\ncalendar" as sync
+
+A -> page : action=adduser | addgroup
+page -> form : defaults (A1)
+A -> form : user or group, dates
+alt A4 cancel
+  form --> A : list
+else A3 resetbutton
+  page --> A : form with the defaults
+else
+  form -> om : validate_data()
+  om --> form : A2 errors
+  page -> om : save_override()
+  om -> sync : sync_user(), update_events()
+  om -> om : fire_event(created)
+  page -> om : get_ineffective_dates() (A5)
+  page --> A : list, or a copy (A6)
+end
+
+@enduml

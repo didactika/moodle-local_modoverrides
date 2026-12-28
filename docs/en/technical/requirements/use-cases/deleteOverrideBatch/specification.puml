@@ -1,0 +1,23 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 40
+skinparam ranksep 45
+top to bottom direction
+
+state "deleteOverrideBatch" as deleteOverrideBatch {
+  state count <<choice>>
+  state each <<choice>>
+  state "Deleting" as Deleting
+  state "Ids returned" as Done
+  [*] -down[bold]-> count : Integration: delete_overrides
+  count -right[dashed]-> [*] : error: [more than 100] A1
+  count -down[bold]-> each : [up to 100]
+  each -right[dashed]-> [*] : error: [no override] A2
+  each -down[bold]-> Deleting : [found]
+  Deleting -down[bold]-> Done
+  Done -down[bold]-> [*]
+}
+
+@enduml

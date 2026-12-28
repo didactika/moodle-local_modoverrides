@@ -1,0 +1,30 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
+top to bottom direction
+
+actor "Integration" as actor1
+
+package "Web services" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary "OverridesApi" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "ActivityController" as ActivityController
+    control "OverrideController" as OverrideController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity "Activity" as Activity
+    entity "Override" as Override
+  }
+}
+
+actor1 -down-> view : 1: getOverrides(course, activity)
+view -down-> ActivityController : 2: findActivity(course, activity)
+ActivityController -down-> Activity : 3: getDates() : dates
+view -down-> OverrideController : 4: listOverrides(activity, filter)
+OverrideController -down-> Override : 5: findByActivity(activity)
+
+@enduml

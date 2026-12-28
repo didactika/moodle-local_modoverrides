@@ -1,0 +1,9 @@
+@startsalt
+{+
+  <b>Test forum</b>
+  Opened: date
+  Due: date
+  --
+  [Add discussion topic]
+}
+@endsalt

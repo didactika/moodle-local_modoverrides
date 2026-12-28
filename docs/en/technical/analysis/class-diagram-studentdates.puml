@@ -1,0 +1,31 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 25
+skinparam ranksep 90
+left to right direction
+
+package "Student dates" {
+  rectangle "Boundary" <<viewLayer>> {
+    boundary OpenOwnDatesView
+    boundary ParticipateOutsideDatesView
+  }
+  rectangle "Control" <<controlLayer>> {
+    control DateWindowController
+    control CalendarEventController
+    control ActivityController
+    control ExtensionController
+  }
+}
+
+OpenOwnDatesView --> DateWindowController
+OpenOwnDatesView --> CalendarEventController
+ParticipateOutsideDatesView --> ActivityController
+ParticipateOutsideDatesView --> ExtensionController
+ParticipateOutsideDatesView --> DateWindowController
+
+legend
+  Not drawn: the entities
+end legend
+
+@enduml

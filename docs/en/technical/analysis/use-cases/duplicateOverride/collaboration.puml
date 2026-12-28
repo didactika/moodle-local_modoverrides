@@ -1,0 +1,27 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
+top to bottom direction
+
+actor "Teacher" as actor1
+
+package "Overrides" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary "DuplicateOverrideView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "OverrideController" as OverrideController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity "Override" as Override
+  }
+}
+
+actor1 -down-> view : 1: copy and choose whom
+view -down-> OverrideController : 2: getOverride(override)
+view -down-> OverrideController : 3: saveOverride(target, dates)
+OverrideController -down-> Override : 4: create(target, dates)
+
+@enduml

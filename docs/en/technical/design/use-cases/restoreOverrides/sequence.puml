@@ -1,0 +1,22 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
+
+actor "Teacher" as A
+participant "Moodle restore" as rs
+participant "restore_local_modoverrides_plugin" as p
+participant "access_sync / calendar" as s
+
+A -> rs : restore
+loop each override
+  rs -> p : process_local_modoverrides_override()
+  p -> p : skip if unmapped (A1, A2)
+  rs -> p : process_local_modoverrides_date()
+  p -> p : apply_date_offset()
+end
+rs -> p : after_restore_module()
+p -> s : sync_cm(), update_events()
+
+@enduml

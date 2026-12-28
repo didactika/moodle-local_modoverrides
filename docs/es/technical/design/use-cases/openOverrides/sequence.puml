@@ -1,0 +1,26 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
+
+actor "Profesor" as A
+participant "overrides.php" as page
+participant "adapters" as ad
+participant "override_manager" as om
+database "Moodle" as db
+
+A -> page : cmid, mode
+page -> ad : require_supported()
+alt A1 actividad del núcleo
+  ad --> A : redirect
+else A2 sin excepciones
+  ad --> A : activitynotsupported
+else
+  page -> om : require_read_capability()
+  page -> db : excepciones de usuarios o grupos accesibles (A4)
+  page -> om : add_dates(), get_ineffective_dates()
+  page --> A : lista; A3 sin añadir
+end
+
+@enduml

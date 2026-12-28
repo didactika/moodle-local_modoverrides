@@ -1,0 +1,27 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Integration" as A_Integration
+
+rectangle "local_modoverrides" {
+  package "Integration" {
+    usecase "Read the overrides of an activity from another system" as UC_readOverrides
+    usecase "Create overrides from another system" as UC_createOverrideBatch
+    usecase "Change overrides from another system" as UC_updateOverrideBatch
+    usecase "Delete overrides from another system" as UC_deleteOverrideBatch
+  }
+}
+
+A_Integration --> UC_readOverrides
+A_Integration --> UC_createOverrideBatch
+A_Integration --> UC_updateOverrideBatch
+A_Integration --> UC_deleteOverrideBatch
+
+legend
+  Not drawn: 15 use cases of other packages
+end legend
+
+@enduml

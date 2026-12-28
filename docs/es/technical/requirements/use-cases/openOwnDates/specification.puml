@@ -1,0 +1,29 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 40
+skinparam ranksep 45
+top to bottom direction
+
+state "openOwnDates" as openOwnDates {
+  state "Curso con sus fechas" as Course
+  state applies <<choice>>
+  state "Aviso de inicio posterior" as Later
+  state "Actividad con sus fechas" as Activity
+  state "Aviso de entrega propia" as Due
+  state "Calendario con sus eventos" as Calendar
+  [*] -down[bold]-> applies : Estudiante: abre el curso
+  applies -right[dashed]-> [*] : [sin excepción] A1
+  applies -left[dashed]-> [*] : error: [fallo] A4
+  applies -down[bold]-> Course : [se aplica]
+  Course -down[bold]-> Activity : abre la actividad
+  Course -right[dashed]-> Later : [empieza más tarde] A2
+  Course -left[dashed]-> Due : [entrega propia] A3
+  Later -down-> [*]
+  Due -down-> [*]
+  Activity -down[bold]-> Calendar : abre el calendario
+  Calendar -down[bold]-> [*]
+}
+
+@enduml

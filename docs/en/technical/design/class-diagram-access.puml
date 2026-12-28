@@ -1,0 +1,39 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam nodesep 30
+skinparam ranksep 50
+top to bottom direction
+
+class hook_callbacks
+class observer
+class sync_overrides
+class access_sync {
+  {static} sync_cm()
+  {static} check_current_user()
+  {static} get_windows_in_course()
+}
+class calendar {
+  {static} update_events()
+  {static} needs_repair()
+}
+class roles {
+  {static} create()
+  {static} delete()
+}
+class window
+
+hook_callbacks -down-> access_sync
+observer -down-> access_sync
+sync_overrides -down-> access_sync
+observer -down-> calendar
+access_sync -down-> roles
+access_sync -down-> window
+
+legend
+  Not drawn: the adapters, repair_events, check_events
+end legend
+
+@enduml

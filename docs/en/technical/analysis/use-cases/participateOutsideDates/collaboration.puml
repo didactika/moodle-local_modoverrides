@@ -1,0 +1,34 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
+top to bottom direction
+
+actor "Student" as actor1
+
+package "Student dates" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary "ParticipateOutsideDatesView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "ActivityController" as ActivityController
+    control "ExtensionController" as ExtensionController
+    control "DateWindowController" as DateWindowController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity "Activity" as Activity
+    entity "Override" as Override
+    entity "Extension" as Extension
+  }
+}
+
+actor1 -down-> view : 1: opens or sends
+view -down-> ActivityController : 2: findActivity(request)
+ActivityController -down-> Activity : 3: getDates() : dates
+view -down-> ExtensionController : 4: checkUser(user, activity)
+ExtensionController -right-> DateWindowController : 5: getDates(user, activity)
+DateWindowController -down-> Override : 6: findForUser(user)
+ExtensionController -down-> Extension : 7: grantOrRevoke(user)
+
+@enduml

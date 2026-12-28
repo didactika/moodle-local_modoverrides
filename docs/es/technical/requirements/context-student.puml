@@ -1,0 +1,17 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 70
+skinparam ranksep 45
+top to bottom direction
+title Contexto - Estudiante
+
+state "FECHAS_A_LA_VISTA" as DATES_SHOWN
+state "APORTACION_ENVIADA" as CONTRIBUTION_SENT
+
+[*] -down-> DATES_SHOWN : openOwnDates
+DATES_SHOWN -down-> CONTRIBUTION_SENT : participateOutsideDates
+CONTRIBUTION_SENT -down-> [*]
+
+@enduml

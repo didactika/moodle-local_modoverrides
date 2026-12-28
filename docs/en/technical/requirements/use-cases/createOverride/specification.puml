@@ -1,0 +1,32 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 40
+skinparam ranksep 45
+top to bottom direction
+
+state "createOverride" as createOverride {
+  state "Choosing the override user and dates" as Filling
+  state can <<choice>>
+  state valid <<choice>>
+  state "Override saved" as Saved
+  state "Errors shown" as Wrong
+  [*] -down[bold]-> can : Teacher: selects Add override
+  can -right[dashed]-> [*] : error: [none to choose] A1
+  can -down[bold]-> Filling : [someone to choose]
+  Filling -down[bold]-> valid : selects Save
+  Filling -left[dashed]-> Filling : Revert A3
+  Filling -right[dotted]-> [*] : cancel A4
+  valid -right[dashed]-> Wrong : error: [wrong data] A2
+  Wrong -up-> Filling
+  valid -down[bold]-> Saved : [valid]
+  Saved -right[dashed]-> [*] : warning: date with no effect A5
+  Saved -up[dashed]-> Filling : [Save and enter another] A6
+  Saved -down[bold]-> [*]
+  note right of Saved
+    Role and calendar updated
+  end note
+}
+
+@enduml

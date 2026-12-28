@@ -1,0 +1,25 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 25
+skinparam ranksep 90
+left to right direction
+
+package "Web services" {
+  rectangle "Boundary" <<viewLayer>> {
+    boundary OverridesApi
+  }
+  rectangle "Control" <<controlLayer>> {
+    control ActivityController
+    control OverrideController
+  }
+}
+
+OverridesApi --> ActivityController
+OverridesApi --> OverrideController
+
+legend
+  Not drawn: the entities
+end legend
+
+@enduml

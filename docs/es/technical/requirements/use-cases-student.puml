@@ -1,0 +1,23 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Estudiante" as A_Student
+
+rectangle "local_modoverrides" {
+  package "Fechas del estudiante" {
+    usecase "Ver mis fechas" as UC_openOwnDates
+    usecase "Publicar o enviar fuera de las fechas de la actividad" as UC_participateOutsideDates
+  }
+}
+
+A_Student --> UC_openOwnDates
+A_Student --> UC_participateOutsideDates
+
+legend
+  No dibujados: 17 casos de uso de otros actores
+end legend
+
+@enduml

@@ -1,0 +1,38 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 25
+skinparam ranksep 70
+left to right direction
+
+package "Activity overrides" {
+  rectangle "Control" <<controlLayer>> {
+    control OverrideController
+    control ActivityController
+    control ExtensionController
+    control CalendarEventController
+    control DateWindowController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity "Activity" as Activity
+    entity "Override" as Override
+    entity "DateWindow" as DateWindow
+    entity "Extension" as Extension
+    entity "CalendarEvent" as CalendarEvent
+    entity "OverrideDate" as OverrideDate
+  }
+}
+
+OverrideController --> Override
+OverrideController --> OverrideDate
+ActivityController --> Activity
+DateWindowController --> DateWindow
+ExtensionController --> Extension
+CalendarEventController --> CalendarEvent
+
+legend
+  Not drawn: the boundaries and the two controls of the
+scheduled work, in the diagram of each package
+end legend
+
+@enduml

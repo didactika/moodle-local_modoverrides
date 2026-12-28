@@ -1,0 +1,35 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Teacher" as A_Teacher
+
+rectangle "local_modoverrides" {
+  package "Overrides" {
+    usecase "See the overrides of an activity" as UC_openOverrides
+    usecase "Add an override" as UC_createOverride
+    usecase "Change an override" as UC_editOverride
+    usecase "Copy an override to someone else" as UC_duplicateOverride
+    usecase "Delete an override" as UC_deleteOverride
+  }
+  package "SiteData" {
+    usecase "Include the overrides of an activity in a backup" as UC_backupOverrides
+    usecase "Restore an activity with its overrides" as UC_restoreOverrides
+  }
+}
+
+A_Teacher --> UC_openOverrides
+A_Teacher --> UC_createOverride
+A_Teacher --> UC_editOverride
+A_Teacher --> UC_duplicateOverride
+A_Teacher --> UC_deleteOverride
+A_Teacher --> UC_backupOverrides
+A_Teacher --> UC_restoreOverrides
+
+legend
+  Not drawn: 12 use cases of other actors
+end legend
+
+@enduml

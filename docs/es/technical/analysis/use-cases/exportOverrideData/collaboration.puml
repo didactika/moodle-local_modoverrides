@@ -1,0 +1,26 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
+top to bottom direction
+
+actor "Administrador" as actor1
+
+package "Datos del sitio" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary "PrivacyApi" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "OverrideController" as OverrideController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity "Excepción" as Override
+  }
+}
+
+actor1 -down-> view : 1: solicitud de acceso
+view -down-> OverrideController : 2: exportUserData(user)
+OverrideController -down-> Override : 3: findByUser(user)
+
+@enduml

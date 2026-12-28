@@ -1,0 +1,21 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 40
+skinparam ranksep 45
+top to bottom direction
+
+state "restoreOverrides" as restoreOverrides {
+  state target <<choice>>
+  state "Override created" as Created
+  state "Applied" as Applied
+  [*] -down[bold]-> target : Teacher: restores
+  target -right[dashed]-> Applied : [user missing] A1
+  target -right[dashed]-> Applied : [group missing] A2
+  target -down[bold]-> Created : [mapped]
+  Created -down[bold]-> Applied
+  Applied -down[bold]-> [*]
+}
+
+@enduml

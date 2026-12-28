@@ -1,0 +1,27 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 40
+skinparam ranksep 45
+top to bottom direction
+
+state "editOverride" as editOverride {
+  state "Editing, override user fixed" as Editing
+  state access <<choice>>
+  state valid <<choice>>
+  state "Override changed" as Saved
+  state "Errors shown" as Wrong
+  [*] -down[bold]-> access : Teacher: selects edit
+  access -right[dashed]-> [*] : error: [not accessible] A1
+  access -down[bold]-> Editing : [accessible]
+  Editing -down[bold]-> valid : selects Save
+  Editing -left[dashed]-> Editing : Revert A4
+  Editing -right[dotted]-> [*] : cancel A3
+  valid -right[dashed]-> Wrong : error: [wrong data] A2
+  Wrong -up-> Editing
+  valid -down[bold]-> Saved : [valid]
+  Saved -down[bold]-> [*]
+}
+
+@enduml

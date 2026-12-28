@@ -1,0 +1,30 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Administrator" as A_Administrator
+actor "Integration" as A_Integration
+actor "Scheduler" as A_Scheduler
+actor "Student" as A_Student
+actor "System" as A_System
+actor "Teacher" as A_Teacher
+
+rectangle "local_modoverrides" {
+  rectangle "Overrides\n5 use cases" as P_Overrides
+  rectangle "StudentDates\n2 use cases" as P_StudentDates
+  rectangle "Integration\n4 use cases" as P_Integration
+  rectangle "Upkeep\n4 use cases" as P_Upkeep
+  rectangle "SiteData\n4 use cases" as P_SiteData
+}
+
+A_Teacher --> P_Overrides
+A_Student --> P_StudentDates
+A_Integration --> P_Integration
+A_Scheduler --> P_Upkeep
+A_System --> P_Upkeep
+A_Teacher --> P_SiteData
+A_Administrator --> P_SiteData
+
+@enduml

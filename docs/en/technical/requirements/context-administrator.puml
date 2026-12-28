@@ -1,0 +1,20 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 70
+skinparam ranksep 45
+top to bottom direction
+title Context - Administrator
+
+state "REQUEST_OPEN" as REQUEST_OPEN
+state "DATA_EXPORTED" as DATA_EXPORTED
+state "DATA_DELETED" as DATA_DELETED
+
+[*] -down-> REQUEST_OPEN
+REQUEST_OPEN -down-> DATA_EXPORTED : exportOverrideData
+REQUEST_OPEN -down-> DATA_DELETED : deleteOverrideData
+DATA_EXPORTED -down-> [*]
+DATA_DELETED -down-> [*]
+
+@enduml
