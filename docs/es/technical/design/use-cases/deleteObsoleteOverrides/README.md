@@ -19,7 +19,9 @@ Análisis: [README](../../../analysis/use-cases/deleteObsoleteOverrides/README.m
 
 | Elemento de diseño | Tipo | Código |
 | --- | --- | --- |
-| `override_manager::delete_for_group` | método | `classes/local/override_manager.php:496` |
+| `override_manager::delete_for_group` | método | `classes/local/override_manager.php:497` |
+| `override_manager::delete_for_user` | método | `classes/local/override_manager.php:527` |
+| `override_manager::fire_deleted_events` | método | `classes/local/override_manager.php:554` |
 | `observer::course_module_deleted` | método | `classes/observer.php:95` |
 | `observer::course_content_deleted` | método | `classes/observer.php:109` |
 | `observer::user_deleted` | método | `classes/observer.php:154` |
@@ -34,7 +36,7 @@ Análisis: [README](../../../analysis/use-cases/deleteObsoleteOverrides/README.m
 
 | Operación | Entrada | Salida | Errores |
 | --- | --- | --- | --- |
-| `db/events.php`, `db/hooks.php` | lo borrado | excepciones quitadas | errores de grupo capturados |
+| `db/events.php`, `db/hooks.php` | lo borrado | excepciones quitadas; eventos de borrado de las de un grupo o un usuario | errores de grupo capturados; errores al registrar una actividad anotados |
 
 ## Datos que toca
 

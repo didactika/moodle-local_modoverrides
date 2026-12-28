@@ -19,7 +19,9 @@ Analysis: [README](../../../analysis/use-cases/deleteObsoleteOverrides/README.md
 
 | Design element | Kind | Code target |
 | --- | --- | --- |
-| `override_manager::delete_for_group` | method | `classes/local/override_manager.php:496` |
+| `override_manager::delete_for_group` | method | `classes/local/override_manager.php:497` |
+| `override_manager::delete_for_user` | method | `classes/local/override_manager.php:527` |
+| `override_manager::fire_deleted_events` | method | `classes/local/override_manager.php:554` |
 | `observer::course_module_deleted` | method | `classes/observer.php:95` |
 | `observer::course_content_deleted` | method | `classes/observer.php:109` |
 | `observer::user_deleted` | method | `classes/observer.php:154` |
@@ -34,7 +36,7 @@ Analysis: [README](../../../analysis/use-cases/deleteObsoleteOverrides/README.md
 
 | Operation | Input | Output | Errors |
 | --- | --- | --- | --- |
-| `db/events.php`, `db/hooks.php` | deleted subject | overrides removed | group errors caught |
+| `db/events.php`, `db/hooks.php` | deleted subject | overrides removed; deleted events for those of a group or a user | group errors caught; errors logging an activity reported |
 
 ## Data touched
 

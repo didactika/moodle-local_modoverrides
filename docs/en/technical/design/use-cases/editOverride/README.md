@@ -21,7 +21,7 @@ Analysis: [README](../../../analysis/use-cases/editOverride/README.md)
 | --- | --- | --- |
 | `overrideedit.php` | page | `overrideedit.php:62` |
 | `override_manager::save_override` | method | `classes/local/override_manager.php:359` |
-| `override_manager::can_view_override` | method | `classes/local/override_manager.php:587` |
+| `override_manager::can_view_override` | method | `classes/local/override_manager.php:630` |
 
 ## Sequence
 

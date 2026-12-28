@@ -33,6 +33,7 @@ Requisitos: [README](../../../requirements/use-cases/deleteObsoleteOverrides/REA
 | --- | --- |
 | A1 | `deleteAll` sin eventos. |
 | A2 | La función del gancho lo captura. |
+| A3 | OverrideController salta esa actividad y sigue con la siguiente. |
 
 ## Colaboración
 

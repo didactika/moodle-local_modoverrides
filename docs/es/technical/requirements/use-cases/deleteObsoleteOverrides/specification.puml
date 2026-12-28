@@ -11,13 +11,16 @@ state "deleteObsoleteOverrides" as deleteObsoleteOverrides {
   state kind <<choice>>
   state "Todo el curso vaciado" as Course
   state "Excepciones quitadas" as Removed
+  state "Borrados registrados" as Logged
   [*] -down[bold]-> Announced : Sistema: borrado o reinicio
   Announced -down[bold]-> kind
   kind -right[dashed]-> [*] : error: [falla en grupo] A2
   kind -left[dashed]-> Course : [reinicio del curso] A1
   kind -down[bold]-> Removed : [borradas]
   Course -down-> [*]
-  Removed -down[bold]-> [*]
+  Removed -down[bold]-> Logged : [grupo o usuario]
+  Removed -right-> [*]
+  Logged -down[bold]-> [*]
 }
 
 @enduml

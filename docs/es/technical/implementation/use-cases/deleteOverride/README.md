@@ -27,5 +27,5 @@ Diseño: [README](../../../design/use-cases/deleteOverride/README.md)
 | Prueba | Cubre | Ubicación | Resultado |
 | --- | --- | --- | --- |
 | Un profesor borra una excepción | flujo principal | `tests/behat/manage_overrides.feature:36` | pasa |
-| Borrar quita el rol | RN-005 | `tests/local/override_manager_test.php:211` | pasa |
+| Borrar quita el rol | RN-005 | `tests/local/override_manager_test.php:212` | pasa |
 | Sin prueba automática | A1, A2 |  | sin ejecutar |

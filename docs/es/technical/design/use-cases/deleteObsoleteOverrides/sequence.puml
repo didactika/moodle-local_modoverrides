@@ -12,6 +12,7 @@ participant "calendar" as cal
 A -> obs : gancho o evento
 alt grupo borrado
   obs -> om : delete_for_group() (A2 capturado)
+  om -> om : fire_deleted_events()
 else actividad borrada
   obs -> om : delete_for_cm()
 else contenido borrado
@@ -19,7 +20,8 @@ else contenido borrado
   obs -> cal : delete_orphan_events()
 else usuario borrado
   obs -> om : delete_for_user()
-  obs -> cal : delete_user_events()
+  om -> cal : delete_user_events()
+  om -> om : fire_deleted_events()
 else A1 reinicio de curso
   obs -> om : delete_all_overrides()
   obs -> cal : update_events(true)

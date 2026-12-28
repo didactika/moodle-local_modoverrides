@@ -33,7 +33,7 @@ Design: [README](../../../design/use-cases/createOverride/README.md)
 | A teacher adds, edits and deletes an override | main flow | `tests/behat/manage_overrides.feature:36` | passing |
 | The form validates the dates as the forum does | A2 | `tests/behat/manage_overrides.feature:59` | passing |
 | A group override of a workshop, with the warning about phases | main flow, RN-007 | `tests/behat/manage_overrides.feature:74` | passing |
-| Validation errors of the data | A2, RN-001, RN-002 | `tests/local/override_manager_test.php:103` | passing |
-| A second override for the same user is refused | RN-001 | `tests/local/override_manager_test.php:123` | passing |
-| A user override gives the role | RN-005 | `tests/local/override_manager_test.php:176` | passing |
+| Validation errors of the data | A2, RN-001, RN-002 | `tests/local/override_manager_test.php:104` | passing |
+| A second override for the same user is refused | RN-001 | `tests/local/override_manager_test.php:124` | passing |
+| A user override gives the role | RN-005 | `tests/local/override_manager_test.php:177` | passing |
 | No automated test | A1, A3, A4, A5, A6 |  | not run |

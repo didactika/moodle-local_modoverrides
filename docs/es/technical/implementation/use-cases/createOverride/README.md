@@ -33,7 +33,7 @@ Diseño: [README](../../../design/use-cases/createOverride/README.md)
 | Un profesor añade, edita y borra una excepción | flujo principal | `tests/behat/manage_overrides.feature:36` | pasa |
 | El formulario valida las fechas como el foro | A2 | `tests/behat/manage_overrides.feature:59` | pasa |
 | Una excepción de grupo en un taller, con el aviso de las fases | flujo principal, RN-007 | `tests/behat/manage_overrides.feature:74` | pasa |
-| Errores de validación de los datos | A2, RN-001, RN-002 | `tests/local/override_manager_test.php:103` | pasa |
-| Se rechaza una segunda excepción del mismo usuario | RN-001 | `tests/local/override_manager_test.php:123` | pasa |
-| Una excepción de usuario da el rol | RN-005 | `tests/local/override_manager_test.php:176` | pasa |
+| Errores de validación de los datos | A2, RN-001, RN-002 | `tests/local/override_manager_test.php:104` | pasa |
+| Se rechaza una segunda excepción del mismo usuario | RN-001 | `tests/local/override_manager_test.php:124` | pasa |
+| Una excepción de usuario da el rol | RN-005 | `tests/local/override_manager_test.php:177` | pasa |
 | Sin prueba automática | A1, A3, A4, A5, A6 |  | sin ejecutar |

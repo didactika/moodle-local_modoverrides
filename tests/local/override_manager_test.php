@@ -19,6 +19,7 @@ declare(strict_types=1);
 namespace local_modoverrides\local;
 
 use local_modoverrides\event\group_override_created;
+use local_modoverrides\event\group_override_deleted;
 use local_modoverrides\event\user_override_created;
 use local_modoverrides\event\user_override_deleted;
 use local_modoverrides\event\user_override_updated;
@@ -227,5 +228,95 @@ final class override_manager_test extends \advanced_testcase {
     public function test_delete_missing_override(): void {
         $this->expectException(\invalid_parameter_exception::class);
         $this->manager->delete_overrides_by_id([-1]);
+    }
+
+    /**
+     * Creates another forum in the course, and returns its manager.
+     *
+     * @return override_manager
+     */
+    private function create_other_manager(): override_manager {
+        $forum = $this->getDataGenerator()->create_module('forum', [
+            'course' => $this->course->id,
+            'cutoffdate' => self::FORUM_CUTOFF,
+        ]);
+        return new override_manager(get_fast_modinfo($this->course)->get_cm($forum->cmid));
+    }
+
+    /**
+     * Tests deleting a group fires one deleted event for each of its overrides, in the context of its activity.
+     */
+    public function test_delete_group_fires_events(): void {
+        global $CFG;
+        require_once($CFG->dirroot . '/group/lib.php');
+        $other = $this->create_other_manager();
+        $group = $this->getDataGenerator()->create_group(['courseid' => $this->course->id]);
+        $data = ['groupid' => $group->id, 'cutoffdate' => self::NOW + DAYSECS];
+        $expected = [
+            $this->manager->save_override($data) => (int) $this->manager->cm->id,
+            $other->save_override($data) => (int) $other->cm->id,
+        ];
+        $sink = $this->redirectEvents();
+
+        groups_delete_group($group->id);
+
+        $events = array_filter($sink->get_events(), fn($event): bool => $event instanceof group_override_deleted);
+        $actual = [];
+        foreach ($events as $event) {
+            $actual[(int) $event->objectid] = (int) $event->contextinstanceid;
+            $this->assertSame((int) $group->id, (int) $event->other['groupid']);
+            $this->assertStringContainsString("for the group with id '{$group->id}'", $event->get_description());
+            $this->assertSame((int) $event->contextinstanceid, (int) $event->get_url()->param('cmid'));
+        }
+        $this->assertCount(2, $events);
+        $this->assertEquals($expected, $actual);
+    }
+
+    /**
+     * Tests deleting the overrides of a deleted user fires one deleted event for each, in the context of its activity.
+     */
+    public function test_delete_user_fires_events(): void {
+        $other = $this->create_other_manager();
+        $student = $this->getDataGenerator()->create_and_enrol($this->course, 'student');
+        $data = ['userid' => $student->id, 'cutoffdate' => self::NOW + DAYSECS];
+        $expected = [
+            $this->manager->save_override($data) => (int) $this->manager->cm->id,
+            $other->save_override($data) => (int) $other->cm->id,
+        ];
+        $sink = $this->redirectEvents();
+
+        delete_user($student);
+        override_manager::delete_for_user((int) $student->id);
+
+        $events = array_filter($sink->get_events(), fn($event): bool => $event instanceof user_override_deleted);
+        $actual = [];
+        foreach ($events as $event) {
+            $actual[(int) $event->objectid] = (int) $event->contextinstanceid;
+            $this->assertSame((int) $student->id, (int) $event->relateduserid);
+            $this->assertStringContainsString("for the user with id '{$student->id}'", $event->get_description());
+            $this->assertSame((int) $event->contextinstanceid, (int) $event->get_url()->param('cmid'));
+        }
+        $this->assertCount(2, $events);
+        $this->assertEquals($expected, $actual);
+    }
+
+    /**
+     * Tests an override of an activity that no longer exists is deleted without an event, and the others still fire.
+     */
+    public function test_delete_for_group_skips_missing_activity(): void {
+        global $DB;
+        $other = $this->create_other_manager();
+        $group = $this->getDataGenerator()->create_group(['courseid' => $this->course->id]);
+        $data = ['groupid' => $group->id, 'cutoffdate' => self::NOW + DAYSECS];
+        $this->manager->save_override($data);
+        $id = $other->save_override($data);
+        $DB->delete_records('course_modules', ['id' => $this->manager->cm->id]);
+        $sink = $this->redirectEvents();
+
+        override_manager::delete_for_group((int) $group->id);
+
+        $events = array_filter($sink->get_events(), fn($event): bool => $event instanceof group_override_deleted);
+        $this->assertSame([$id], array_values(array_map(fn($event): int => (int) $event->objectid, $events)));
+        $this->assertFalse($DB->record_exists(override_manager::TABLE, ['groupid' => $group->id]));
     }
 }

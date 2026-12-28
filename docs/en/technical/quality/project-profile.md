@@ -12,7 +12,7 @@ sourceOfTruth: code
 | Project | `local_modoverrides` |
 | Documentation language | English and Spanish |
 | Direction | code -> documentation |
-| Release | 1.0.0-m405 (`version.php:32`) |
+| Release | 1.0.1-m405 (`version.php:32`) |
 
 ## Project objective
 

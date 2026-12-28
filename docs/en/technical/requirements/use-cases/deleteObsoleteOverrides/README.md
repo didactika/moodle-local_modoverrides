@@ -53,6 +53,7 @@ How it is done: [Troubleshooting](page:guides/troubleshooting).
 | --- | --- | --- |
 | 1 | Announces the deletion of a group, activity, course content or user. | Deletes the overrides that depend on it, with their dates. |
 | 2 |  | Updates roles and calendar where the activity remains. |
+| 3 |  | Logs the deletion of each override removed with a group or a user. |
 
 ## Alternative flows
 
@@ -60,6 +61,7 @@ How it is done: [Troubleshooting](page:guides/troubleshooting).
 | --- | --- | --- | --- | --- |
 | A1 | 1 | A course is reset. | Deletes every override of its activities, without a log for each. | Step 2 |
 | A2 | 1 | A group is deleted and the plugin fails. | Reports it without stopping the deletion. | End |
+| A3 | 3 | An activity no longer exists, or logging its overrides fails. | Skips it, reporting a failure, and logs those of the other activities. | End |
 
 ## Business rules
 

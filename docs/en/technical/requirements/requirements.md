@@ -13,9 +13,9 @@ The requirements were read in the code. Their priority is a proposal until someo
 
 | ID | Requirement | Priority | Origin | Confirmed by | Use cases |
 | --- | --- | --- | --- | --- | --- |
-| RF-001 | A teacher sees the user and group overrides of a forum or a workshop. | Must | `classes/local/override_manager.php:574` | Q-002 | UC-001 |
+| RF-001 | A teacher sees the user and group overrides of a forum or a workshop. | Must | `classes/local/override_manager.php:617` | Q-002 | UC-001 |
 | RF-002 | A teacher gives a user or a group other dates in a forum or a workshop. | Must | `classes/local/override_manager.php:359` | Q-002 | UC-002 |
-| RF-003 | A teacher changes an override. | Must | `classes/local/override_manager.php:587` | Q-002 | UC-003 |
+| RF-003 | A teacher changes an override. | Must | `classes/local/override_manager.php:630` | Q-002 | UC-003 |
 | RF-004 | A teacher copies an override to another user or group. | Could | `classes/form/edit_override_form.php:245` | Q-002 | UC-004 |
 | RF-005 | A teacher deletes an override. | Must | `classes/local/override_manager.php:451` | Q-002 | UC-005 |
 | RF-006 | A student sees their own dates in the activity, the course page and the calendar. | Must | `classes/local/hook_callbacks.php:43` | Q-002 | UC-006 |
@@ -26,7 +26,7 @@ The requirements were read in the code. Their priority is a proposal until someo
 | RF-011 | Another system deletes overrides. | Should | `db/services.php:50` | Q-002 | UC-011 |
 | RF-012 | Extensions start and end as their dates are reached. | Must | `classes/task/sync_overrides.php:46` | Q-002 | UC-012 |
 | RF-013 | Extensions follow group, activity, phase and enrolment changes. | Must | `db/hooks.php:27`, `db/events.php:27` | Q-002 | UC-013 |
-| RF-014 | Obsolete overrides are deleted. | Must | `classes/observer.php:139`, `classes/local/override_manager.php:496` | Q-002 | UC-014 |
+| RF-014 | Obsolete overrides are deleted. | Must | `classes/observer.php:139`, `classes/local/override_manager.php:497` | Q-002 | UC-014 |
 | RF-015 | The calendar events of the overrides stay right. | Should | `classes/local/calendar.php:135` | Q-002 | UC-015 |
 | RF-016 | Backup and restore keep the overrides of forums and workshops. | Should | `backup/moodle2/backup_local_modoverrides_plugin.class.php:38` | Q-002 | UC-016, UC-017 |
 | RF-017 | The user overrides are exported and deleted by privacy requests. | Must | `classes/privacy/provider.php:88` | Q-002 | UC-018, UC-019 |
