@@ -63,7 +63,7 @@ class overrides_actions implements renderable, templatable {
             $useroverridesurl->out(false) => get_string('useroverrides', 'local_modoverrides'),
             $groupoverridesurl->out(false) => get_string('groupoverrides', 'local_modoverrides'),
         ];
-        $overridesnav = new url_select($menu, $currenturl->out(false), null, 'modoverrides');
+        $overridesnav = new url_select($menu, $currenturl->out(false), null, 'modoverridesmenu');
 
         $templatecontext = ['overridesnav' => $overridesnav->export_for_template($output)];
 

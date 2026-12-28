@@ -21,7 +21,7 @@ Diseño: [README](../../../design/use-cases/openOverrides/README.md)
 | --- | --- | --- | --- |
 | `overrides.php` | página | `overrides.php:39` | sí |
 | `adapters::require_supported` | método | `classes/local/adapters.php:79` | sí |
-| `override_manager::require_read_capability` | método | `classes/local/override_manager.php:574` | sí |
+| `override_manager::require_read_capability` | método | `classes/local/override_manager.php:617` | sí |
 | `override_manager::get_ineffective_dates` | método | `classes/local/override_manager.php:338` | sí |
 | `overrides_actions` | salida | `classes/output/overrides_actions.php:35` | sí |
 
