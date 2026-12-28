@@ -1,0 +1,24 @@
+{
+  "name": "uninstall",
+  "session": {
+    "username": "moadmin",
+    "passwordEnv": "DOCS_PASSWORD"
+  },
+  "path": "/admin/plugins.php?lang={lang}",
+  "actions": [
+    {
+      "action": "waitForIdle"
+    }
+  ],
+  "crop": "tr:has-text(\"local_modoverrides\") >> nth=0",
+  "padding": 0,
+  "callouts": [
+    {
+      "selector": "a[href*=\"uninstall=local_modoverrides\"]",
+      "side": "left"
+    }
+  ],
+  "hide": [
+    "[data-region=footer-container-popover]"
+  ]
+}

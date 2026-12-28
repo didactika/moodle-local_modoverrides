@@ -1,10 +1,43 @@
 {
   "kind": "plugin",
   "slug": "local-modoverrides",
-  "title": { "en": "Activity overrides", "es": "Excepciones de actividad" },
+  "title": {
+    "en": "Activity overrides",
+    "es": "Excepciones de actividad"
+  },
   "summary": {
     "en": "User and group date overrides, like the quiz and assignment ones, for forums and workshops.",
     "es": "Excepciones de fechas por usuario y por grupo, como las del cuestionario y la tarea, para foros y talleres."
   },
-  "directory": { "published": "auto", "url": null }
+  "directory": {
+    "published": "auto",
+    "url": null
+  },
+  "redirects": {
+    "guides/add-an-override": "guides/teachers/add-an-override",
+    "guides/overrides-page": "guides/teachers/overrides-page",
+    "guides/forum": "guides/teachers/forum",
+    "guides/workshop": "guides/teachers/workshop",
+    "reference/settings-and-capabilities": "reference/settings"
+  },
+  "standard": {
+    "actors": [
+      "teachers",
+      "students",
+      "administrators",
+      "developers"
+    ],
+    "paths": {
+      "getting-started/first-steps": "getting-started/quick-start"
+    },
+    "external": [
+      "technical"
+    ],
+    "brand": "didactika",
+    "languages": [
+      "en",
+      "es"
+    ],
+    "base": "origin/MOODLE_405_STABLE"
+  }
 }
