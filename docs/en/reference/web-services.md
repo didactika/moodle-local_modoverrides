@@ -1,7 +1,7 @@
 ---
 title: Web services
 summary: Get, create, update and delete overrides from other systems, in forums and workshops, and in quizzes, assignments and lessons.
-order: 20
+order: 40
 ---
 
 Four functions get, create, update and delete the user and group overrides of an activity. They work in forums and workshops, and in quizzes, assignments and lessons through their own Moodle overrides, so another system can manage every override with the same calls. Add them to an external service and authorise a user who has the capability of the activity.

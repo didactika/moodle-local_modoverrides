@@ -1,0 +1,30 @@
+{
+  "name": "student-course",
+  "session": {
+    "username": "mostudent",
+    "passwordEnv": "DOCS_PASSWORD"
+  },
+  "path": "/course/view.php?name=MO-POET&lang={lang}",
+  "actions": [
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "dismissTours"
+    }
+  ],
+  "crop": ".course-content",
+  "callouts": [
+    {
+      "selector": ".activity-item:has-text(\"Reading journal\") .activity-dates >> visible=true",
+      "side": "right"
+    },
+    {
+      "selector": ".activity-item:has-text(\"Poetry portfolio\") .activity-dates >> visible=true",
+      "side": "right"
+    }
+  ],
+  "hide": [
+    "[data-region=footer-container-popover]"
+  ]
+}

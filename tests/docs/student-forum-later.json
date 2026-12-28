@@ -1,0 +1,43 @@
+{
+  "name": "student-forum-later",
+  "session": {
+    "username": "mostudent2",
+    "passwordEnv": "DOCS_PASSWORD"
+  },
+  "path": "/course/view.php?name=MO-POET&lang={lang}",
+  "actions": [
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "dismissTours"
+    },
+    {
+      "action": "click",
+      "selector": ".activity-item a.aalink:has-text(\"Reading journal\")"
+    },
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "dismissTours"
+    }
+  ],
+  "crop": [
+    "#page-header",
+    "#region-main"
+  ],
+  "callouts": [
+    {
+      "selector": ".alert-info:has-text(\"2027\"), .alert-info:has-text(\"2026\")",
+      "side": "left"
+    },
+    {
+      "selector": ".activity-header .activity-dates",
+      "side": "right"
+    }
+  ],
+  "hide": [
+    "[data-region=footer-container-popover]"
+  ]
+}

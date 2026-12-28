@@ -1,0 +1,77 @@
+{
+  "name": "override-warning",
+  "path": "/course/view.php?name=MO-POET&lang={lang}",
+  "actions": [
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "dismissTours"
+    },
+    {
+      "action": "click",
+      "selector": ".activity-item a.aalink:has-text(\"Reading journal\")"
+    },
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "dismissTours"
+    },
+    {
+      "action": "click",
+      "selector": ".secondary-navigation .dropdown-toggle >> visible=true",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": ".secondary-navigation a[href*=\"local/modoverrides/overrides.php\"] >> visible=true"
+    },
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "click",
+      "selector": "#modoverrides tr:has-text(\"Sara Montalb\") a[href*=\"overrideedit\"] >> nth=0"
+    },
+    {
+      "action": "click",
+      "selector": "#id_submitbutton"
+    },
+    {
+      "action": "waitFor",
+      "selector": ".alert-warning"
+    },
+    {
+      "action": "waitForIdle"
+    }
+  ],
+  "viewport": {
+    "width": 1280,
+    "height": 1500
+  },
+  "crop": [
+    ".alert-warning",
+    ".tertiary-navigation",
+    "#modoverrides"
+  ],
+  "callouts": [
+    {
+      "selector": ".alert-warning",
+      "side": "left"
+    },
+    {
+      "selector": "#modoverrides tr:has(.text-warning) td.colvalue",
+      "side": "right"
+    }
+  ],
+  "hide": [
+    "[data-region=footer-container-popover]"
+  ],
+  "padding": {
+    "top": 4,
+    "right": 16,
+    "bottom": 16,
+    "left": 16
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "name": "student-workshop",
+  "session": {
+    "username": "mostudent",
+    "passwordEnv": "DOCS_PASSWORD"
+  },
+  "path": "/course/view.php?name=MO-POET&lang={lang}",
+  "actions": [
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "dismissTours"
+    },
+    {
+      "action": "click",
+      "selector": ".activity-item a.aalink:has-text(\"Poetry portfolio\")"
+    },
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "dismissTours"
+    }
+  ],
+  "viewport": {
+    "width": 1280,
+    "height": 1100
+  },
+  "crop": [
+    "#page-header",
+    "#region-main"
+  ],
+  "callouts": [
+    {
+      "selector": ".activity-header .activity-dates",
+      "side": "right"
+    },
+    {
+      "selector": {
+        "en": "li:has-text(\"Time restrictions do not apply to you\") >> nth=0",
+        "es": "li:has-text(\"no se le aplican\") >> nth=0"
+      },
+      "side": "right"
+    }
+  ],
+  "hide": [
+    "[data-region=footer-container-popover]"
+  ]
+}

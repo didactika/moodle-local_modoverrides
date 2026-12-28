@@ -1,0 +1,7 @@
+{
+  "baseUrl": "http://localhost:8405",
+  "session": {
+    "username": "moteacher",
+    "passwordEnv": "DOCS_PASSWORD"
+  }
+}

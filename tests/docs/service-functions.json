@@ -1,0 +1,24 @@
+{
+  "name": "service-functions",
+  "session": {
+    "username": "moadmin",
+    "passwordEnv": "DOCS_PASSWORD"
+  },
+  "path": "/admin/settings.php?section=externalservices&lang={lang}",
+  "actions": [
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "click",
+      "selector": "tr:has-text(\"Override sync\") a[href*=\"service_functions.php\"]"
+    },
+    {
+      "action": "waitForIdle"
+    }
+  ],
+  "crop": "#region-main",
+  "hide": [
+    "[data-region=footer-container-popover]"
+  ]
+}

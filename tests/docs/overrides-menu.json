@@ -1,0 +1,39 @@
+{
+  "name": "overrides-menu",
+  "path": "/course/view.php?name=MO-POET&lang={lang}",
+  "actions": [
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "dismissTours"
+    },
+    {
+      "action": "click",
+      "selector": ".activity-item a.aalink:has-text(\"Reading journal\")"
+    },
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "dismissTours"
+    },
+    {
+      "action": "click",
+      "selector": ".secondary-navigation .dropdown-toggle >> visible=true",
+      "optional": true
+    }
+  ],
+  "crop": [
+    ".secondary-navigation",
+    ".secondary-navigation .dropdown-menu >> visible=true"
+  ],
+  "callouts": [
+    {
+      "selector": ".secondary-navigation a[href*=\"local/modoverrides\"] >> visible=true"
+    }
+  ],
+  "hide": [
+    "[data-region=footer-container-popover]"
+  ]
+}

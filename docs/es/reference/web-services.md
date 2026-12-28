@@ -1,7 +1,7 @@
 ---
 title: Servicios web
 summary: Obtener, crear, actualizar y eliminar excepciones desde otros sistemas, en foros y talleres, y en cuestionarios, tareas y lecciones.
-order: 20
+order: 40
 ---
 
 Cuatro funciones obtienen, crean, actualizan y eliminan las excepciones de usuario y de grupo de una actividad. Funcionan en foros y talleres, y en cuestionarios, tareas y lecciones a través de sus propias excepciones de Moodle, así que otro sistema puede gestionar todas las excepciones con las mismas llamadas. Añádalas a un servicio externo y autorice a un usuario que tenga la capacidad de la actividad.

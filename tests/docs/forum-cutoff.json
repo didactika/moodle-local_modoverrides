@@ -1,0 +1,63 @@
+{
+  "name": "forum-cutoff",
+  "path": "/course/view.php?name=MO-POET&lang={lang}",
+  "actions": [
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "dismissTours"
+    },
+    {
+      "action": "click",
+      "selector": ".activity-item a.aalink:has-text(\"Reading journal\")"
+    },
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "dismissTours"
+    },
+    {
+      "action": "click",
+      "selector": ".secondary-navigation .dropdown-toggle >> visible=true",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": ".secondary-navigation a[href*=\"course/modedit.php\"] >> visible=true"
+    },
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "click",
+      "selector": "[href=\"#id_availabilitycontainer\"]"
+    },
+    {
+      "action": "waitFor",
+      "selector": "#id_cutoffdate_enabled"
+    },
+    {
+      "action": "waitForStable",
+      "selector": "#id_availabilitycontainer.show"
+    }
+  ],
+  "viewport": {
+    "width": 1280,
+    "height": 1000
+  },
+  "crop": [
+    "[href=\"#id_availabilitycontainer\"]",
+    "#id_availabilitycontainer"
+  ],
+  "callouts": [
+    {
+      "selector": "#fitem_id_cutoffdate",
+      "side": "left"
+    }
+  ],
+  "hide": [
+    "[data-region=footer-container-popover]"
+  ]
+}

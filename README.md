@@ -15,7 +15,7 @@
 
 </div>
 
-Activity overrides (`local_modoverrides`) is a Moodle local plugin that gives forums and workshops the user and group overrides that quizzes and assignments already have. A teacher opens the **Overrides** tab of the activity, chooses a user or a group and sets their own dates. Those students can then post or submit after the activity dates, and they see their own dates in the activity, on the course page, in the calendar and in the mobile app.
+Activity overrides (`local_modoverrides`) is a Moodle local plugin that gives forums and workshops the user and group overrides that quizzes and assignments already have. A teacher opens the **Overrides** page from the activity menu, chooses a user or a group and sets their own dates. Those students can then post or submit after the activity dates, and they see their own dates on the activity page, on the course page and in the calendar.
 
 > [!NOTE]
 > **Overrides give students more time, never less.** Everyone can post in a forum until the forum cut-off date, so an override only takes effect after it: the student can keep posting until their own cut-off date. Give the override a cut-off date later than the forum one.
@@ -24,7 +24,7 @@ Activity overrides (`local_modoverrides`) is a Moodle local plugin that gives fo
 
 ## Overview
 
-Quizzes and assignments let a teacher give one student more time, or open the activity later for one group. Forums and workshops do not: their dates are the same for everyone. Activity overrides adds the same overrides to them, with the same tab, form and list as the quiz and the assignment.
+Quizzes and assignments let a teacher give one student more time, or open the activity later for one group. Forums and workshops do not: their dates are the same for everyone. Activity overrides adds the same overrides to them, with the same page, form and list as the quiz and the assignment.
 
 | Activity | Dates of an override | What the student can do with them |
 |---|---|---|
@@ -41,9 +41,9 @@ Other activities, such as choice, feedback, SCORM or database, check their dates
 
 ### Features
 
-- **The Overrides tab** of the forum and the workshop, in the same place as in the quiz and the assignment, with user and group overrides that can be added, edited, duplicated and deleted.
+- **The Overrides page** of the forum and the workshop, in the same place as in the quiz and the assignment, with user and group overrides that can be added, edited, duplicated and deleted.
 - **Warnings about ineffective dates**, after saving and in the list of overrides, for dates that can not extend the activity dates.
-- **Each student's own dates** in the activity header, on the course page, in the calendar, on the timeline and in the mobile app.
+- **Each student's own dates** in the activity header, on the course page, in the calendar and on the timeline.
 - **Forum notices that fit the student.** A student with an extension does not see "The cut-off date for posting to this forum is reached", and a student whose dates start later is told when they can post.
 - **Extensions on time**, applied when the student opens the activity, even if cron is late.
 - **Web services** to get, create, update and delete overrides of forums and workshops, and also of quizzes, assignments and lessons through their own Moodle overrides.
@@ -73,6 +73,8 @@ git clone --branch MOODLE_405_STABLE https://github.com/didactika/moodle-local_m
 php admin/cli/upgrade.php --non-interactive
 ```
 
+From Moodle 5.1 the plugin directory is `public/local/modoverrides`.
+
 The installation creates the **Activity dates extended** role, which the plugin assigns by itself (see [How it works](#how-it-works)).
 
 ## Usage
@@ -88,7 +90,7 @@ The list shows each override with its dates, and an icon marks the dates that ha
 
 ### 2. What the student sees
 
-The student sees their own dates wherever Moodle shows the activity dates: the activity header, the course page, the calendar, the timeline and the mobile app. While their own dates allow it, they can post or submit as if the activity were still open.
+The student sees their own dates in the activity header, on the course page, in the calendar and on the timeline. In the mobile app, the calendar events show their own dates, and the dates shown on the activity are the ones of the activity. While their own dates allow it, they can post or submit as if the activity were still open.
 
 ### Forum
 
@@ -117,7 +119,7 @@ Each activity has an adapter in `classes/local/adapter` that gives its dates, th
 
 ## Configuration
 
-The plugin has no settings: everything is done in the **Overrides** tab of each activity.
+The plugin has no settings: everything is done on the **Overrides** page of each activity.
 
 ### Capabilities
 
@@ -178,13 +180,13 @@ php admin/tool/behat/cli/init.php
 vendor/bin/behat --config /path/to/behatdata/behatrun/behat/behat.yml --tags=@local_modoverrides
 ```
 
-The Behat scenarios check the Overrides tab, the form and the list, the activities without overrides of the plugin, and that a student with an override sees their own dates and can post or submit after the activity dates, with the forum notice hidden only for them. Overrides can be created in Behat with `the following "local_modoverrides > overrides" exist`, by `activity` (ID number), `user` (username) or `group` (ID number), and the dates they set.
+The Behat scenarios check the Overrides page, the form and the list, the activities without overrides of the plugin, and that a student with an override sees their own dates and can post or submit after the activity dates, with the forum notice hidden only for them. Overrides can be created in Behat with `the following "local_modoverrides > overrides" exist`, by `activity` (ID number), `user` (username) or `group` (ID number), and the dates they set.
 
 ## Troubleshooting
 
 | Problem | Possible cause |
 |---|---|
-| The **Overrides** tab is missing | The activity is not a forum or a workshop, or you do not have `local/modoverrides:viewoverrides` |
+| The **Overrides** page is not in the activity menu | The activity is not a forum or a workshop, or you do not have `local/modoverrides:viewoverrides` |
 | A quiz, assignment or lesson opens its own overrides page | Expected: those activities have overrides in Moodle, and the plugin sends you to them |
 | "This activity does not support overrides" | The activity is neither supported by the plugin nor has overrides of its own in Moodle |
 | A date of an override is marked with a warning icon | It can not extend the activity dates, such as a cut-off date earlier than the forum one, so it has no effect. The icon explains why |

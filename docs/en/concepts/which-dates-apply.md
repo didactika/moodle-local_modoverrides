@@ -16,7 +16,7 @@ An override can extend the dates of an activity, never restrict them. Everyone c
 | Workshop start dates | They are earlier than the dates of the workshop |
 | Workshop deadlines | They are later than the dates of the workshop, and the workshop is still in that phase |
 
-A date that would give less time is still saved, but it has no effect: the teacher sees a warning when saving it and an icon next to it in the list of overrides. See [Warnings about dates with no effect](page:guides/add-an-override#warnings-about-dates-with-no-effect).
+A date that would give less time is still saved, but it has no effect: the teacher sees a warning when saving it and an icon next to it in the list of overrides. See [Warnings about dates with no effect](page:guides/teachers/add-an-override#warnings-about-dates-with-no-effect).
 
 To close a forum for everyone except some students or groups, set the forum cut-off date in the past and add overrides for them.
 
