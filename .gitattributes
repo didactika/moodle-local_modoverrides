@@ -20,6 +20,8 @@ js/esm/build/** linguist-generated=true
 # repository but out of the plugin.
 /docs            export-ignore
 /rup.config.json export-ignore
+# The recipes and example data of the documentation captures.
+/tests/docs      export-ignore
 # The plugins keep their languages in the repository (en, es, pt, it, fr); the release zip carries English only, as
 # the Moodle plugins directory expects (other languages reach Moodle through AMOS). Every language folder is left out
 # and English is let back in, so a language added later never reaches a release by being missed here.
