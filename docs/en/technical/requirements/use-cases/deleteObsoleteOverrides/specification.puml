@@ -11,13 +11,16 @@ state "deleteObsoleteOverrides" as deleteObsoleteOverrides {
   state kind <<choice>>
   state "Whole course cleared" as Course
   state "Overrides removed" as Removed
+  state "Deletions logged" as Logged
   [*] -down[bold]-> Announced : System: deletion or reset
   Announced -down[bold]-> kind
   kind -right[dashed]-> [*] : error: [group deletion fails] A2
   kind -left[dashed]-> Course : [course reset] A1
   kind -down[bold]-> Removed : [deleted]
   Course -down-> [*]
-  Removed -down[bold]-> [*]
+  Removed -down[bold]-> Logged : [group or user]
+  Removed -right-> [*]
+  Logged -down[bold]-> [*]
 }
 
 @enduml

@@ -59,7 +59,7 @@ $manager = new override_manager($cm);
 $context = $manager->context;
 $manager->require_manage_capability();
 
-if ($override && !$manager->can_view_override($override)) {
+if (($action === 'duplicate' && !$override) || ($override && !$manager->can_view_override($override))) {
     throw new moodle_exception('invalidoverrideid', 'local_modoverrides');
 }
 if ($override) {

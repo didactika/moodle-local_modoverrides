@@ -33,6 +33,7 @@ Requirements: [README](../../../requirements/use-cases/deleteObsoleteOverrides/R
 | --- | --- |
 | A1 | `deleteAll` without events. |
 | A2 | The hook callback catches it. |
+| A3 | OverrideController skips that activity and goes on with the next one. |
 
 ## Collaboration
 

@@ -53,6 +53,7 @@ Cómo se hace: [Solución de problemas](page:guides/troubleshooting).
 | --- | --- | --- |
 | 1 | Anuncia el borrado de un grupo, actividad, contenido de curso o usuario. | Borra las excepciones que dependen de ello, con sus fechas. |
 | 2 |  | Actualiza roles y calendario donde la actividad continúa. |
+| 3 |  | Registra el borrado de cada excepción quitada con un grupo o un usuario. |
 
 ## Flujos alternativos
 
@@ -60,6 +61,7 @@ Cómo se hace: [Solución de problemas](page:guides/troubleshooting).
 | --- | --- | --- | --- | --- |
 | A1 | 1 | Se reinicia un curso. | Borra todas las excepciones de sus actividades, sin un registro por cada una. | Paso 2 |
 | A2 | 1 | Se borra un grupo y el plugin falla. | Lo anota sin detener el borrado. | Fin |
+| A3 | 3 | Una actividad ya no existe, o falla el registro de sus excepciones. | La salta, anotando el fallo, y registra las de las demás actividades. | Fin |
 
 ## Reglas de negocio
 

@@ -30,7 +30,7 @@ Análisis: [README](../../../analysis/use-cases/duplicateOverride/README.md)
 
 | Operación | Entrada | Salida | Errores |
 | --- | --- | --- | --- |
-| `overrideedit.php` | `id`, `action=duplicate` | una excepción nueva | errores de validación |
+| `overrideedit.php` | `id`, `action=duplicate` | una excepción nueva | `invalidoverrideid` sin `id`; errores de validación |
 
 ## Datos que toca
 

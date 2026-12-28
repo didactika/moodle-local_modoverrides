@@ -21,7 +21,7 @@ Design: [README](../../../design/use-cases/editOverride/README.md)
 | --- | --- | --- | --- |
 | `overrideedit.php` | page | `overrideedit.php:62` | yes |
 | `override_manager::save_override` | method | `classes/local/override_manager.php:359` | yes |
-| `override_manager::can_view_override` | method | `classes/local/override_manager.php:587` | yes |
+| `override_manager::can_view_override` | method | `classes/local/override_manager.php:630` | yes |
 
 ## Tests
 

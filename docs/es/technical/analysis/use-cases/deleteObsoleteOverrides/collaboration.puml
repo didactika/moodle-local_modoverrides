@@ -30,5 +30,6 @@ OverrideController -right-> ExtensionController : 4: applyRole(activity)
 ExtensionController -down-> Extension : 5: revoke(user)
 OverrideController -right-> CalendarEventController : 6: updateEvents(activity)
 CalendarEventController -down-> CalendarEvent : 7: delete()
+OverrideController -up-> view : 8: log(override)
 
 @enduml

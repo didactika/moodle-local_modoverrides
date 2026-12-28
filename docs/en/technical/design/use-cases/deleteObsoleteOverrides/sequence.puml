@@ -12,6 +12,7 @@ participant "calendar" as cal
 A -> obs : hook or event
 alt group deleted
   obs -> om : delete_for_group() (A2 caught)
+  om -> om : fire_deleted_events()
 else activity deleted
   obs -> om : delete_for_cm()
 else course content deleted
@@ -19,7 +20,8 @@ else course content deleted
   obs -> cal : delete_orphan_events()
 else user deleted
   obs -> om : delete_for_user()
-  obs -> cal : delete_user_events()
+  om -> cal : delete_user_events()
+  om -> om : fire_deleted_events()
 else A1 course reset
   obs -> om : delete_all_overrides()
   obs -> cal : update_events(true)
