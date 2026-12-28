@@ -1,0 +1,70 @@
+{
+  "name": "overrides-users",
+  "path": "/course/view.php?name=MO-POET&lang={lang}",
+  "actions": [
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "dismissTours"
+    },
+    {
+      "action": "click",
+      "selector": ".activity-item a.aalink:has-text(\"Reading journal\")"
+    },
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "dismissTours"
+    },
+    {
+      "action": "click",
+      "selector": ".secondary-navigation .dropdown-toggle >> visible=true",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": ".secondary-navigation a[href*=\"local/modoverrides/overrides.php\"] >> visible=true"
+    },
+    {
+      "action": "waitForIdle"
+    }
+  ],
+  "crop": "#region-main",
+  "callouts": [
+    {
+      "selector": "select[name=jump], .urlselect select",
+      "side": "top"
+    },
+    {
+      "selector": ".tertiary-navigation button[type=submit]",
+      "side": "right"
+    },
+    {
+      "selector": "#modoverrides tbody tr:first-child td.colvalue",
+      "side": "top"
+    },
+    {
+      "selector": "#modoverrides tr:has(.text-warning) td.colvalue",
+      "side": "right"
+    },
+    {
+      "selector": "#modoverrides tbody tr:first-child td.colaction",
+      "side": "right"
+    }
+  ],
+  "viewport": {
+    "width": 1280,
+    "height": 1000
+  },
+  "hide": [
+    "[data-region=footer-container-popover]"
+  ],
+  "padding": {
+    "top": 4,
+    "right": 16,
+    "bottom": 16,
+    "left": 16
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "name": "workshop-form",
+  "path": "/course/view.php?name=MO-POET&lang={lang}",
+  "actions": [
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "dismissTours"
+    },
+    {
+      "action": "click",
+      "selector": ".activity-item a.aalink:has-text(\"Poetry portfolio\")"
+    },
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "dismissTours"
+    },
+    {
+      "action": "click",
+      "selector": ".secondary-navigation .dropdown-toggle >> visible=true",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": ".secondary-navigation a[href*=\"local/modoverrides/overrides.php\"] >> visible=true"
+    },
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "click",
+      "selector": ".tertiary-navigation button[type=submit]"
+    },
+    {
+      "action": "waitFor",
+      "selector": "#id_submissionend_enabled"
+    },
+    {
+      "action": "waitForIdle"
+    }
+  ],
+  "viewport": {
+    "width": 1280,
+    "height": 1000
+  },
+  "crop": "#region-main form.mform",
+  "callouts": [
+    {
+      "selector": "#region-main form.mform .alert-warning",
+      "side": "left"
+    },
+    {
+      "selector": "#fitem_id_submissionend",
+      "side": "left"
+    }
+  ],
+  "hide": [
+    "[data-region=footer-container-popover]"
+  ],
+  "padding": {
+    "top": 0,
+    "right": 16,
+    "bottom": 16,
+    "left": 16
+  }
+}

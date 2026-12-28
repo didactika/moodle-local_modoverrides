@@ -21,7 +21,7 @@ Only the plugin assigns the role: it can not be assigned by hand.
 
 ## The dates the student sees
 
-The student sees their own dates wherever Moodle shows the dates of the activity: its header, the course page, the calendar, the timeline and the mobile app.
+The student sees their own dates on the activity page, on the course page, in the calendar and on the timeline. In the mobile app, the calendar events show their own dates, and the dates shown on the activity are the ones of the activity.
 
 Like quiz and assignment overrides, each date of an override with a calendar event gets its own event for the user or the group, so Moodle shows each student their own date. When the activity, or a restore, rebuilds the events of an activity with overrides, the plugin repairs them on the next cron, and the scheduled task **Check the calendar events of activity overrides** checks every activity with overrides once an hour.
 

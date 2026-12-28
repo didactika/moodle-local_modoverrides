@@ -1,0 +1,56 @@
+{
+  "name": "permissions",
+  "session": {
+    "username": "moadmin",
+    "passwordEnv": "DOCS_PASSWORD"
+  },
+  "path": "/course/view.php?name=MO-POET&lang={lang}",
+  "actions": [
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "dismissTours"
+    },
+    {
+      "action": "click",
+      "selector": ".activity-item a.aalink:has-text(\"Reading journal\")"
+    },
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "dismissTours"
+    },
+    {
+      "action": "click",
+      "selector": ".secondary-navigation .dropdown-toggle >> visible=true",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": ".secondary-navigation a[href*=\"admin/roles/permissions.php\"] >> visible=true"
+    },
+    {
+      "action": "waitForIdle"
+    }
+  ],
+  "crop": [
+    "tr:has-text(\"local/modoverrides:manageoverrides\")",
+    "tr:has-text(\"local/modoverrides:viewoverrides\")"
+  ],
+  "callouts": [
+    {
+      "selector": "tr:has-text(\"local/modoverrides:viewoverrides\") a >> nth=0",
+      "side": "right"
+    },
+    {
+      "selector": "tr:has-text(\"local/modoverrides:manageoverrides\") a >> nth=0",
+      "side": "right"
+    }
+  ],
+  "hide": [
+    "[data-region=footer-container-popover]"
+  ],
+  "padding": 0
+}

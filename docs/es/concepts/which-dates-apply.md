@@ -16,7 +16,7 @@ Una excepción puede ampliar las fechas de una actividad, nunca restringirlas. T
 | Fechas de inicio del taller | Son anteriores a las del taller |
 | Fechas límite del taller | Son posteriores a las del taller, y el taller sigue en esa fase |
 
-Una fecha que daría menos tiempo se guarda igualmente, pero no tiene efecto: el profesor ve un aviso al guardarla y un icono junto a ella en la lista de excepciones. Consulte [Avisos sobre fechas sin efecto](page:guides/add-an-override#avisos-sobre-fechas-sin-efecto).
+Una fecha que daría menos tiempo se guarda igualmente, pero no tiene efecto: el profesor ve un aviso al guardarla y un icono junto a ella en la lista de excepciones. Consulte [Avisos sobre fechas sin efecto](page:guides/teachers/add-an-override#avisos-sobre-fechas-sin-efecto).
 
 Para cerrar un foro a todos salvo a algunos estudiantes o grupos, ponga la fecha límite del foro en el pasado y añada excepciones para ellos.
 

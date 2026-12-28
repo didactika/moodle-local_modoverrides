@@ -1,0 +1,38 @@
+{
+  "name": "student-calendar",
+  "session": {
+    "username": "mostudent",
+    "passwordEnv": "DOCS_PASSWORD"
+  },
+  "path": "/calendar/view.php?view=upcoming&lang={lang}",
+  "actions": [
+    {
+      "action": "waitForIdle"
+    },
+    {
+      "action": "dismissTours"
+    }
+  ],
+  "crop": [
+    ".event:has-text(\"Reading journal\")",
+    ".event:has-text(\"Poetry portfolio\") >> nth=0"
+  ],
+  "callouts": [
+    {
+      "selector": ".event:has-text(\"Reading journal\") .description .row >> nth=0",
+      "side": "right"
+    },
+    {
+      "selector": ".event:has-text(\"Poetry portfolio\") .description .row >> nth=0",
+      "side": "right"
+    }
+  ],
+  "hide": [
+    "[data-region=footer-container-popover]"
+  ],
+  "viewport": {
+    "width": 1280,
+    "height": 1600
+  },
+  "padding": 8
+}

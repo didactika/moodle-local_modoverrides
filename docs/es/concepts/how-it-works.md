@@ -21,7 +21,7 @@ Solo el plugin asigna el rol: no se puede asignar manualmente.
 
 ## Las fechas que ve el estudiante
 
-El estudiante ve sus propias fechas en todas partes donde Moodle muestra las fechas de la actividad: su cabecera, la página del curso, el calendario, la línea de tiempo y la aplicación móvil.
+El estudiante ve sus propias fechas en la página de la actividad, en la página del curso, en el calendario y en la línea de tiempo. En la aplicación móvil, los eventos del calendario muestran sus fechas, y las fechas que aparecen en la actividad son las de la actividad.
 
 Como en las excepciones del cuestionario y de la tarea, cada fecha de una excepción con evento de calendario recibe su propio evento para el usuario o el grupo, así que Moodle muestra a cada estudiante su propia fecha. Cuando la actividad, o una restauración, reconstruye los eventos de una actividad con excepciones, el plugin los repara en el siguiente cron, y la tarea programada **Revisar los eventos de calendario de las excepciones de actividad** revisa cada hora todas las actividades con excepciones.
 
