@@ -1,0 +1,24 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
+
+actor "Integration" as A
+participant "delete_overrides" as ws
+participant "override_function" as base
+participant "override_handler" as h
+
+A -> ws : overrides[]
+ws -> base : process() (A1)
+loop each override
+  base -> h : get_handler(), delete()
+  h -> h : delete_override()
+end
+alt A2 no override
+  base --> A : wsoverrideerror (rollback)
+else
+  base --> A : cmid, modname, id
+end
+
+@enduml

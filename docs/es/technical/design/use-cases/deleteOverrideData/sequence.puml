@@ -1,0 +1,24 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
+
+actor "Administrador" as A
+participant "privacidad de Moodle" as m
+participant "provider" as p
+participant "override_manager" as om
+participant "access_sync /\ncalendar" as s
+
+A -> m : solicitud
+alt una persona
+  m -> p : delete_data_for_user()
+else A1 toda la actividad
+  m -> p : delete_data_for_all_users_in_context()
+else A2 varias
+  m -> p : delete_data_for_users()
+end
+p -> om : delete_records()
+p -> s : sync_cm(), update_events()
+
+@enduml

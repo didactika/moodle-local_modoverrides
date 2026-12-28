@@ -1,0 +1,34 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
+top to bottom direction
+
+actor "Sistema" as actor1
+
+package "Mantenimiento" as pkg {
+  rectangle "Sistemas externos" <<externalLayer>> {
+    boundary "Moodle" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "ReapplyOverridesController" as ReapplyOverridesController
+    control "ExtensionController" as ExtensionController
+    control "CalendarEventController" as CalendarEventController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity "Excepción" as Override
+    entity "Ampliación" as Extension
+    entity "Evento de calendario" as CalendarEvent
+  }
+}
+
+actor1 -down-> view : 1: cambio
+view -down-> ReapplyOverridesController : 2: reapplyOverrides(change)
+ReapplyOverridesController -down-> Override : 3: findAffected(change)
+ReapplyOverridesController -right-> ExtensionController : 4: applyRole(activity, users)
+ExtensionController -down-> Extension : 5: grantOrRevoke(user)
+ReapplyOverridesController -down-> CalendarEventController : 6: repairEvents(activity)
+CalendarEventController -down-> CalendarEvent : 7: recreate()
+
+@enduml

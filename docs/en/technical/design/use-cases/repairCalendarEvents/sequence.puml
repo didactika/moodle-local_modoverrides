@@ -1,0 +1,24 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
+
+actor "Moodle" as A
+participant "observer" as obs
+participant "repair_events /\ncheck_events" as task
+participant "calendar" as cal
+
+A -> obs : calendar_event_*
+obs -> cal : is_updating() (A2)
+obs -> task : queue(cmid)
+A -> task : cron
+task -> cal : needs_repair()
+alt different
+  task -> cal : update_events(cmid, true)
+  cal -> A : refresh_module_events()
+else A1 already right
+  cal --> task : false
+end
+
+@enduml

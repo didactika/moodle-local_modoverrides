@@ -1,0 +1,30 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
+top to bottom direction
+
+actor "System" as actor1
+
+package "Upkeep" as pkg {
+  rectangle "External systems" <<externalLayer>> {
+    boundary "Moodle" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "CalendarEventController" as CalendarEventController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity "Override" as Override
+    entity "Activity" as Activity
+    entity "CalendarEvent" as CalendarEvent
+  }
+}
+
+actor1 -down-> view : 1: event changed
+view -down-> CalendarEventController : 2: repairEvents(activity)
+CalendarEventController -down-> Override : 3: findByActivity(activity)
+CalendarEventController -down-> CalendarEvent : 4: compareExpected()
+CalendarEventController -down-> Activity : 5: refreshEvents()
+
+@enduml

@@ -1,0 +1,30 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
+top to bottom direction
+
+actor "Integración" as actor1
+
+package "Servicios web" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary "OverridesApi" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "ActivityController" as ActivityController
+    control "OverrideController" as OverrideController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity "Actividad del curso" as Activity
+    entity "Excepción" as Override
+  }
+}
+
+actor1 -down-> view : 1: updateOverrides(overrides)
+view -down-> ActivityController : 2: findActivity(course, activity)
+ActivityController -down-> Activity : 3: getDates() : dates
+view -down-> OverrideController : 4: saveOverride(override, settings)
+OverrideController -down-> Override : 5: merge(settings)
+
+@enduml

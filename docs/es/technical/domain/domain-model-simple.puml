@@ -1,0 +1,24 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty members
+hide circle
+skinparam nodesep 45
+skinparam ranksep 60
+top to bottom direction
+
+class "Actividad del curso" as Activity
+class "Excepción" as Override
+class "Fecha de excepción" as OverrideDate
+class "Fechas del usuario" as DateWindow
+class "Ampliación" as Extension
+class "Evento de calendario" as CalendarEvent
+
+Override "1" *-down- "1..*" OverrideDate : fija
+Activity "1" o-down- "0..*" Override : tiene
+Override "0..*" .down.> "0..*" DateWindow : decide
+Activity "1" .down.> "0..*" DateWindow : valores
+DateWindow "1" .down.> "0..1" Extension : justifica
+Override "1" -down- "0..*" CalendarEvent : se muestra con
+
+@enduml

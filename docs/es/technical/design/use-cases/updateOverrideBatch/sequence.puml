@@ -1,0 +1,24 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
+
+actor "Integración" as A
+participant "update_overrides" as ws
+participant "override_function" as base
+participant "override_handler" as h
+
+A -> ws : overrides[]
+ws -> base : process() (A1)
+loop cada excepción
+  base -> h : get_handler(), update()
+  h -> h : get_override(), merge, save()
+end
+alt A2 falla una
+  base --> A : wsoverrideerror (se deshace todo)
+else
+  base --> A : cmid, modname, id
+end
+
+@enduml

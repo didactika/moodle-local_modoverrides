@@ -1,0 +1,33 @@
+entity,operation,use_case,reason
+Override,list,openOverrides;readOverrides,
+Override,open,editOverride,
+Override,create,createOverride;duplicateOverride;createOverrideBatch;restoreOverrides,
+Override,edit,editOverride;updateOverrideBatch,
+Override,delete,deleteOverride;deleteOverrideBatch;deleteObsoleteOverrides;deleteOverrideData,
+Override,relate Activity,createOverride;createOverrideBatch,
+Override,unrelate Activity,deleteOverride;deleteObsoleteOverrides,
+OverrideDate,list,,"Saved, read and deleted with its override"
+OverrideDate,open,,"Saved, read and deleted with its override"
+OverrideDate,create,,"Saved, read and deleted with its override"
+OverrideDate,edit,,"Saved, read and deleted with its override"
+OverrideDate,delete,,"Saved, read and deleted with its override"
+Activity,list,,"Belongs to Moodle; the plugin does not create, change or delete activities"
+Activity,open,openOwnDates;participateOutsideDates,
+Activity,create,,"Belongs to Moodle; the plugin does not create, change or delete activities"
+Activity,edit,,"Belongs to Moodle; the plugin does not create, change or delete activities"
+Activity,delete,,"Belongs to Moodle; the plugin does not create, change or delete activities"
+DateWindow,list,,"Computed when needed, not stored"
+DateWindow,open,openOwnDates,
+DateWindow,create,,"Computed when needed, not stored"
+DateWindow,edit,,"Computed when needed, not stored"
+DateWindow,delete,,"Computed when needed, not stored"
+Extension,list,,No page lists the role assignments of the plugin
+Extension,open,participateOutsideDates,
+Extension,create,participateOutsideDates;applyReachedDates;reapplyOverrides;createOverride,
+Extension,edit,,"A role assignment is given or removed, never changed"
+Extension,delete,participateOutsideDates;applyReachedDates;reapplyOverrides;deleteOverride,
+CalendarEvent,list,openOwnDates,
+CalendarEvent,open,openOwnDates,
+CalendarEvent,create,createOverride;repairCalendarEvents,
+CalendarEvent,edit,,Events that differ are deleted and created again
+CalendarEvent,delete,deleteOverride;repairCalendarEvents,

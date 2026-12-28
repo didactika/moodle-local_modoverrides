@@ -1,0 +1,10 @@
+@startsalt
+{+
+  <b>Excepciones de usuario</b>
+  {^Excepciones de usuario    ^} | [Agregar excepción de usuario]
+  {#
+    Usuario | Excepciones | . | Acción
+    Ana Ruiz | Fecha límite | fecha | editar, copiar, borrar
+  }
+}
+@endsalt

@@ -1,0 +1,20 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 40
+skinparam ranksep 45
+top to bottom direction
+
+state "applyReachedDates" as applyReachedDates {
+  state "Buscando actividades" as Finding
+  state run <<choice>>
+  state "Roles al día" as Done
+  [*] -down[bold]-> Finding : Planificador: cada minuto
+  Finding -down[bold]-> run
+  run -right[dashed]-> [*] : error: [falla] A1
+  run -down[bold]-> Done : [sincronizado]
+  Done -down[bold]-> [*]
+}
+
+@enduml

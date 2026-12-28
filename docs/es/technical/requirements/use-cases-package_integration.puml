@@ -1,0 +1,27 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Integración" as A_Integration
+
+rectangle "local_modoverrides" {
+  package "Servicios web" {
+    usecase "Leer las excepciones de una actividad desde otro sistema" as UC_readOverrides
+    usecase "Crear excepciones desde otro sistema" as UC_createOverrideBatch
+    usecase "Cambiar excepciones desde otro sistema" as UC_updateOverrideBatch
+    usecase "Borrar excepciones desde otro sistema" as UC_deleteOverrideBatch
+  }
+}
+
+A_Integration --> UC_readOverrides
+A_Integration --> UC_createOverrideBatch
+A_Integration --> UC_updateOverrideBatch
+A_Integration --> UC_deleteOverrideBatch
+
+legend
+  No dibujados: 15 casos de uso de otros paquetes
+end legend
+
+@enduml

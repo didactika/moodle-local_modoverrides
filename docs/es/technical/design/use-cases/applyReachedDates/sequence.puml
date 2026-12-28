@@ -1,0 +1,22 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
+
+actor "Planificador" as A
+participant "sync_overrides" as task
+participant "access_sync" as sync
+database "Moodle" as db
+
+A -> task : execute()
+task -> db : lastsynctime
+task -> db : get_cmids_to_sync(from, to)
+loop cada actividad
+  task -> sync : sync_cm()
+  sync -> db : role_assign() / role_unassign()
+end
+task -> db : guarda lastsynctime = to
+note over task : A1: no se guarda la hora
+
+@enduml

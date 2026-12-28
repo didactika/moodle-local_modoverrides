@@ -1,0 +1,18 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 40
+skinparam ranksep 45
+top to bottom direction
+
+state "exportOverrideData" as exportOverrideData {
+  state has <<choice>>
+  state "Data exported" as Done
+  [*] -down[bold]-> has : Administrator: access request
+  has -right[dashed]-> [*] : [group overrides only] A1
+  has -down[bold]-> Done : [user overrides]
+  Done -down[bold]-> [*]
+}
+
+@enduml

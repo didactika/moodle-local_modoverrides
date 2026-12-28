@@ -1,0 +1,23 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 40
+skinparam ranksep 45
+top to bottom direction
+
+state "createOverrideBatch" as createOverrideBatch {
+  state count <<choice>>
+  state "Saving one by one" as Saving
+  state each <<choice>>
+  state "Ids returned" as Done
+  [*] -down[bold]-> count : Integration: create_overrides
+  count -right[dashed]-> [*] : error: [more than 100] A1
+  count -down[bold]-> Saving : [up to 100]
+  Saving -down[bold]-> each
+  each -right[dashed]-> [*] : error: [one fails] A2
+  each -down[bold]-> Done : [all saved]
+  Done -down[bold]-> [*]
+}
+
+@enduml

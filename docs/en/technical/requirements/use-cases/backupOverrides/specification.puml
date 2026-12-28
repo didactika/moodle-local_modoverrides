@@ -1,0 +1,23 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 40
+skinparam ranksep 45
+top to bottom direction
+
+state "backupOverrides" as backupOverrides {
+  state kind <<choice>>
+  state data <<choice>>
+  state "Group overrides only" as Groups
+  state "Backup with overrides" as Done
+  [*] -down[bold]-> kind : Teacher: backs up
+  kind -right[dashed]-> [*] : [other activity] A2
+  kind -down[bold]-> data : [forum, workshop]
+  data -down[dashed]-> Groups : [no user data] A1
+  data -down[bold]-> Done : [user data]
+  Groups -down-> [*]
+  Done -down[bold]-> [*]
+}
+
+@enduml

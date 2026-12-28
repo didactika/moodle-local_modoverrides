@@ -1,0 +1,32 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
+
+actor "Integration" as A
+participant "create_overrides" as ws
+participant "override_function" as base
+participant "override_handler" as h
+database "Moodle" as db
+
+A -> ws : overrides[]
+ws -> base : process()
+alt A1 more than 100
+  base --> A : wstoomanyoverrides
+else
+  base -> db : begin transaction
+  loop each override
+    base -> h : get_handler(), create()
+    h -> db : plugin, quiz, assign or lesson
+  end
+  alt A2 one fails
+    base -> db : rollback
+    base -> h : purge_cache()
+    base --> A : wsoverrideerror
+  else
+    base --> A : cmid, modname, id
+  end
+end
+
+@enduml

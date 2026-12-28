@@ -1,0 +1,14 @@
+@startsalt
+{+
+  <b>Override</b>
+  {
+    Override user | "Ana Ruiz"
+    Allow posting from | [ ] Enable | "date      "
+    Due date | [X] Enable | "date      "
+    Cut-off date | [X] Enable | "date      "
+  }
+  --
+  {[Revert to activity defaults]}
+  {[Save] | [Save and enter another override] | [Cancel]}
+}
+@endsalt

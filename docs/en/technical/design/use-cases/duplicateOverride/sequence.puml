@@ -1,0 +1,26 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
+
+actor "Teacher" as A
+participant "overrideedit.php" as page
+participant "edit_override_form" as form
+participant "override_manager" as om
+
+A -> page : id, action=duplicate
+page -> om : can_view_override(), add_dates()
+page -> form : dates, without user or group
+alt A1 none to choose
+  form --> A : usersnone | groupsnone
+else A3 cancel
+  form --> A : list
+else
+  A -> form : user or group
+  form -> om : validate_data() (A2)
+  page -> om : save_override()
+  page --> A : list
+end
+
+@enduml

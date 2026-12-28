@@ -1,0 +1,26 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 40
+skinparam ranksep 45
+top to bottom direction
+
+state "duplicateOverride" as duplicateOverride {
+  state "Eligiendo otro usuario de la excepción" as Choosing
+  state can <<choice>>
+  state valid <<choice>>
+  state "Copia guardada" as Saved
+  state "Errores a la vista" as Wrong
+  [*] -down[bold]-> can : Profesor: selecciona copiar
+  can -right[dashed]-> [*] : error: [no hay a quién] A1
+  can -down[bold]-> Choosing : [hay a quién]
+  Choosing -down[bold]-> valid : selecciona Guardar
+  Choosing -right[dotted]-> [*] : cancelar A3
+  valid -right[dashed]-> Wrong : error: [datos erróneos] A2
+  Wrong -up-> Choosing
+  valid -down[bold]-> Saved : [válida]
+  Saved -down[bold]-> [*]
+}
+
+@enduml

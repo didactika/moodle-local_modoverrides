@@ -1,0 +1,23 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Administrador" as A_Administrator
+
+rectangle "local_modoverrides" {
+  package "Datos del sitio" {
+    usecase "Exportar los datos de excepciones de una persona" as UC_exportOverrideData
+    usecase "Borrar los datos de excepciones de personas" as UC_deleteOverrideData
+  }
+}
+
+A_Administrator --> UC_exportOverrideData
+A_Administrator --> UC_deleteOverrideData
+
+legend
+  No dibujados: 17 casos de uso de otros actores
+end legend
+
+@enduml

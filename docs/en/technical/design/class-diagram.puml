@@ -1,0 +1,28 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 50
+top to bottom direction
+
+package "Entry points" as entry {
+  rectangle "pages, forms" as pages
+  rectangle "external" as ext
+  rectangle "hooks, observers, tasks" as triggers
+}
+package "local_modoverrides\\local" as local {
+  rectangle "override_manager, window" as om
+  rectangle "override_handler" as handlers
+  rectangle "access_sync, calendar, roles" as access
+  rectangle "adapter" as adapters
+}
+
+pages -down-> om
+ext -down-> handlers
+triggers -down-> access
+handlers -left-> om
+om -down-> access
+om -down-> adapters
+access -right-> adapters
+
+@enduml

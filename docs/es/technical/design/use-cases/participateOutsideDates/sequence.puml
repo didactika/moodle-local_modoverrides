@@ -1,0 +1,27 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
+
+actor "Estudiante" as A
+participant "require_login()" as login
+participant "hook_\ncallbacks" as hook
+participant "access_sync" as sync
+participant "roles de Moodle" as role
+
+A -> login : página, formulario o servicio web
+login -> hook : after_require_login(cm)
+hook -> hook : get_request_cm() (A4)
+hook -> sync : check_current_user()
+sync -> sync : resolve(), is_extended()
+alt permitido ahora
+  sync -> role : role_assign()
+else A1, A2, A3
+  sync -> role : role_unassign()
+end
+sync -> role : reload_all_capabilities()
+note over hook : A5: error capturado y anotado
+login --> A : permisos
+
+@enduml

@@ -1,0 +1,37 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 12
+skinparam ranksep 55
+top to bottom direction
+
+package "local_modoverrides" {
+  component "Pages and form" as pages
+  component "Web services\nclasses/external" as ws
+  component "Hooks, observers, tasks" as triggers
+  component "Overrides and access\nclasses/local" as core
+  component "Backup and privacy" as data
+  component "hide_notice\namd/src" as js
+}
+package "Moodle" {
+  component "Hooks and events" as events
+  component "Roles and calendar" as roles
+  component "quiz, assign, lesson" as mods
+  database "Database" as db
+}
+component "Another system" as other
+
+other -down-> ws
+events -down-> triggers
+triggers -down-> core
+pages -down-> core
+pages -down-> js
+js -[hidden]down- core
+data -[hidden]down- pages
+ws -down-> core
+ws -down-> mods
+data -down-> core
+core -down-> roles
+core -down-> db
+
+@enduml

@@ -1,0 +1,41 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 25
+skinparam ranksep 90
+left to right direction
+
+package "Overrides" {
+  rectangle "Boundary" <<viewLayer>> {
+    boundary OpenOverridesView
+    boundary CreateOverrideView
+    boundary EditOverrideView
+    boundary DuplicateOverrideView
+    boundary DeleteOverrideView
+  }
+  rectangle "Control" <<controlLayer>> {
+    control OverrideController
+    control ActivityController
+    control ExtensionController
+    control CalendarEventController
+  }
+}
+
+OpenOverridesView --> OverrideController
+OpenOverridesView --> ActivityController
+CreateOverrideView --> OverrideController
+CreateOverrideView --> ExtensionController
+CreateOverrideView --> CalendarEventController
+EditOverrideView --> OverrideController
+EditOverrideView --> ExtensionController
+EditOverrideView --> CalendarEventController
+DuplicateOverrideView --> OverrideController
+DeleteOverrideView --> OverrideController
+DeleteOverrideView --> ExtensionController
+DeleteOverrideView --> CalendarEventController
+
+legend
+  Not drawn: the entities
+end legend
+
+@enduml

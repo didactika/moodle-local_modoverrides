@@ -1,0 +1,29 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 40
+skinparam ranksep 45
+top to bottom direction
+
+state "openOwnDates" as openOwnDates {
+  state "Course page with own dates" as Course
+  state applies <<choice>>
+  state "Later start noticed" as Later
+  state "Activity with own dates" as Activity
+  state "Own due date noticed" as Due
+  state "Calendar with own events" as Calendar
+  [*] -down[bold]-> applies : Student: opens the course
+  applies -right[dashed]-> [*] : [no override] A1
+  applies -left[dashed]-> [*] : error: [failure] A4
+  applies -down[bold]-> Course : [applies]
+  Course -down[bold]-> Activity : opens the activity
+  Course -right[dashed]-> Later : [starts later] A2
+  Course -left[dashed]-> Due : [own due date] A3
+  Later -down-> [*]
+  Due -down-> [*]
+  Activity -down[bold]-> Calendar : opens the calendar
+  Calendar -down[bold]-> [*]
+}
+
+@enduml

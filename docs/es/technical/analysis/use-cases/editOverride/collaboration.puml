@@ -1,0 +1,34 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
+top to bottom direction
+
+actor "Profesor" as actor1
+
+package "Excepciones" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary "EditOverrideView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "OverrideController" as OverrideController
+    control "ExtensionController" as ExtensionController
+    control "CalendarEventController" as CalendarEventController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity "Excepción" as Override
+    entity "Ampliación" as Extension
+    entity "Evento de calendario" as CalendarEvent
+  }
+}
+
+actor1 -down-> view : 1: fechas nuevas
+view -down-> OverrideController : 2: saveOverride(override, dates)
+OverrideController -down-> Override : 3: replaceDates(dates)
+OverrideController -right-> ExtensionController : 4: applyRole(override)
+ExtensionController -down-> Extension : 5: grantOrRevoke(user)
+OverrideController -right-> CalendarEventController : 6: updateEvents(activity)
+CalendarEventController -down-> CalendarEvent : 7: replaceChanged()
+
+@enduml

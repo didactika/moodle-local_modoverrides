@@ -1,0 +1,10 @@
+@startsalt
+{+
+  <b>User overrides</b>
+  {^User overrides    ^} | [Add user override]
+  {#
+    User | Overrides | . | Action
+    Ana Ruiz | Cut-off date | date | edit, copy, delete
+  }
+}
+@endsalt

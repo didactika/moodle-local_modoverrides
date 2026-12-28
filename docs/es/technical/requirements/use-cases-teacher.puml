@@ -1,0 +1,35 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Profesor" as A_Teacher
+
+rectangle "local_modoverrides" {
+  package "Excepciones" {
+    usecase "Ver las excepciones de una actividad" as UC_openOverrides
+    usecase "Añadir una excepción" as UC_createOverride
+    usecase "Cambiar una excepción" as UC_editOverride
+    usecase "Copiar una excepción a otro" as UC_duplicateOverride
+    usecase "Borrar una excepción" as UC_deleteOverride
+  }
+  package "Datos del sitio" {
+    usecase "Incluir las excepciones de una actividad en una copia" as UC_backupOverrides
+    usecase "Restaurar una actividad con sus excepciones" as UC_restoreOverrides
+  }
+}
+
+A_Teacher --> UC_openOverrides
+A_Teacher --> UC_createOverride
+A_Teacher --> UC_editOverride
+A_Teacher --> UC_duplicateOverride
+A_Teacher --> UC_deleteOverride
+A_Teacher --> UC_backupOverrides
+A_Teacher --> UC_restoreOverrides
+
+legend
+  No dibujados: 12 casos de uso de otros actores
+end legend
+
+@enduml

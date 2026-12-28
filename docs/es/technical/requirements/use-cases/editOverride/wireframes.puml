@@ -1,0 +1,14 @@
+@startsalt
+{+
+  <b>Excepción</b>
+  {
+    Usuario de la excepción | "Ana Ruiz"
+    Permitir publicar desde | [ ] Habilitar | "fecha      "
+    Fecha de entrega | [X] Habilitar | "fecha      "
+    Fecha límite | [X] Habilitar | "fecha      "
+  }
+  --
+  {[Volver a los valores de la actividad]}
+  {[Guardar] | [Guardar e introducir otra excepción] | [Cancelar]}
+}
+@endsalt

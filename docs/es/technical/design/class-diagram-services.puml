@@ -1,0 +1,42 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam nodesep 30
+skinparam ranksep 50
+top to bottom direction
+
+abstract class override_function {
+  MAX_OVERRIDES
+  process()
+  get_handler()
+}
+class get_overrides
+class create_overrides
+class update_overrides
+class delete_overrides
+abstract class "override_handler\base" as base {
+  create()
+  update()
+  delete()
+}
+class plugin
+class quiz
+class assign
+class lesson
+
+override_function <|-down- get_overrides
+override_function <|-down- create_overrides
+override_function <|-up- update_overrides
+override_function <|-up- delete_overrides
+override_function -right-> base
+create_overrides -[hidden]down- base
+base <|-down- plugin
+base <|-down- quiz
+base <|-down- assign
+base <|-down- lesson
+plugin -down-> override_manager
+quiz -down-> "mod_quiz\\override_manager"
+
+@enduml

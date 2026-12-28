@@ -1,0 +1,38 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 25
+skinparam ranksep 70
+left to right direction
+
+package "Excepciones de actividad" {
+  rectangle "Control" <<controlLayer>> {
+    control OverrideController
+    control ActivityController
+    control ExtensionController
+    control CalendarEventController
+    control DateWindowController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity "Actividad del curso" as Activity
+    entity "Excepción" as Override
+    entity "Fechas del usuario" as DateWindow
+    entity "Ampliación" as Extension
+    entity "Evento de calendario" as CalendarEvent
+    entity "Fecha de excepción" as OverrideDate
+  }
+}
+
+OverrideController --> Override
+OverrideController --> OverrideDate
+ActivityController --> Activity
+DateWindowController --> DateWindow
+ExtensionController --> Extension
+CalendarEventController --> CalendarEvent
+
+legend
+  Sin dibujar: las fronteras y los dos controles del trabajo
+programado, en el diagrama de cada paquete
+end legend
+
+@enduml

@@ -1,0 +1,21 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 70
+skinparam ranksep 45
+top to bottom direction
+title Contexto - Integración
+
+state "EXCEPCIONES_SIN_LEER" as OVERRIDES_UNKNOWN
+state "EXCEPCIONES_LEIDAS" as OVERRIDES_READ
+state "EXCEPCIONES_GUARDADAS" as OVERRIDES_SAVED
+
+[*] -down-> OVERRIDES_UNKNOWN
+OVERRIDES_UNKNOWN -down-> OVERRIDES_READ : readOverrides
+OVERRIDES_READ -down-> OVERRIDES_SAVED : createOverrideBatch
+OVERRIDES_READ -down-> OVERRIDES_SAVED : updateOverrideBatch
+OVERRIDES_SAVED -up-> OVERRIDES_READ : deleteOverrideBatch
+OVERRIDES_SAVED -down-> [*]
+
+@enduml

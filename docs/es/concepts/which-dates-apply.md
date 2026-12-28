@@ -30,4 +30,4 @@ Un estudiante de varios grupos con excepciones recibe el inicio más temprano y 
 
 ## Los profesores nunca se ven afectados
 
-Los usuarios que pueden ver o gestionar las excepciones (`local/modoverrides:viewoverrides` o `local/modoverrides:manageoverrides`) y los administradores del sitio ya actúan fuera de las fechas de la actividad, así que sus excepciones no se aplican. Lo mismo ocurre con un usuario que no puede participar en la actividad, por ejemplo porque una restricción de acceso se la oculta. En la lista de excepciones de usuario, sus excepciones aparecen atenuadas y marcadas con un asterisco, con una nota bajo la lista.
+Los usuarios que pueden ver o gestionar las excepciones (`local/modoverrides:viewoverrides` o `local/modoverrides:manageoverrides`) y los administradores del sitio ya actúan fuera de las fechas de la actividad, así que sus excepciones no se aplican. Tampoco tiene efecto la excepción de un usuario que no puede participar en la actividad, por ejemplo porque una restricción de acceso se la oculta. En la lista de excepciones de usuario, sus excepciones aparecen atenuadas y marcadas con un asterisco, con una nota bajo la lista.

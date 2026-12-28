@@ -30,4 +30,4 @@ A student in several groups with overrides gets the earliest start and the lates
 
 ## Teachers are never affected
 
-Users who can view or manage the overrides (`local/modoverrides:viewoverrides` or `local/modoverrides:manageoverrides`) and site administrators already act outside the activity dates, so their overrides are not applied. The same happens to a user who can not take part in the activity, for example because an access restriction hides it from them. In the list of user overrides, their overrides are dimmed and marked with an asterisk, with a note under the list.
+Users who can view or manage the overrides (`local/modoverrides:viewoverrides` or `local/modoverrides:manageoverrides`) and site administrators already act outside the activity dates, so their overrides are not applied. An override of a user who can not take part in the activity, for example because an access restriction hides it from them, has no effect either. In the list of user overrides, their overrides are dimmed and marked with an asterisk, with a note under the list.

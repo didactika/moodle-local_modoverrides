@@ -1,0 +1,23 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Scheduler" as A_Scheduler
+
+rectangle "local_modoverrides" {
+  package "Upkeep" {
+    usecase "Apply the dates that are reached" as UC_applyReachedDates
+    usecase "Repair the calendar events of the overrides" as UC_repairCalendarEvents
+  }
+}
+
+A_Scheduler --> UC_applyReachedDates
+A_Scheduler --> UC_repairCalendarEvents
+
+legend
+  Not drawn: 17 use cases of other actors
+end legend
+
+@enduml

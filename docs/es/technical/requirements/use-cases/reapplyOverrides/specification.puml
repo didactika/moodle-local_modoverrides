@@ -1,0 +1,23 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 40
+skinparam ranksep 45
+top to bottom direction
+
+state "reapplyOverrides" as reapplyOverrides {
+  state "Cambio recibido" as Received
+  state kind <<choice>>
+  state "Calendario reparado además" as Repaired
+  state "Roles al día" as Done
+  [*] -down[bold]-> Received : Sistema: grupo, actividad, fase, matrícula
+  Received -down[bold]-> kind
+  kind -right[dashed]-> [*] : error: [falla en grupos] A2
+  kind -left[dashed]-> Repaired : [actividad actualizada] A1
+  kind -down[bold]-> Done : [sincronizado]
+  Repaired -down-> Done
+  Done -down[bold]-> [*]
+}
+
+@enduml

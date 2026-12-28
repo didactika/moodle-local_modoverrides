@@ -1,0 +1,9 @@
+@startsalt
+{+
+  <b>Foro de prueba</b>
+  Abierto: fecha
+  Pendiente: fecha
+  --
+  [Añadir un nuevo tema de debate]
+}
+@endsalt

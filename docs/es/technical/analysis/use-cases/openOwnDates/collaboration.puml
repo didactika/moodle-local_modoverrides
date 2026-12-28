@@ -1,0 +1,32 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
+top to bottom direction
+
+actor "Estudiante" as actor1
+
+package "Fechas del estudiante" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary "OpenOwnDatesView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "DateWindowController" as DateWindowController
+    control "CalendarEventController" as CalendarEventController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity "Excepción" as Override
+    entity "Actividad del curso" as Activity
+    entity "Evento de calendario" as CalendarEvent
+  }
+}
+
+actor1 -down-> view : 1: abre curso o actividad
+view -down-> DateWindowController : 2: getDates(user, activity)
+DateWindowController -down-> Override : 3: findForUser(user)
+DateWindowController -down-> Activity : 4: getDates() : dates
+view -down-> CalendarEventController : 5: findForUser(user)
+CalendarEventController -down-> CalendarEvent : 6: findByPriority(user)
+
+@enduml

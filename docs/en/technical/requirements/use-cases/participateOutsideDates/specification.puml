@@ -1,0 +1,28 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 40
+skinparam ranksep 45
+top to bottom direction
+
+state "participateOutsideDates" as participateOutsideDates {
+  state found <<choice>>
+  state "Activity found by adapter" as Searched
+  state applies <<choice>>
+  state "Extended: acts in the activity" as Extended
+  state "Sending" as Sending
+  [*] -down[bold]-> found : Student: opens the activity
+  found -right[dashed]-> Searched : [on posting] A4
+  found -down[bold]-> applies
+  Searched -down-> applies
+  applies -right[dashed]-> [*] : [not now] A1
+  applies -right[dashed]-> [*] : [exempt, not enrolled] A2
+  applies -left[dashed]-> [*] : [other phase] A3
+  applies -left[dashed]-> [*] : error: [check fails] A5
+  applies -down[bold]-> Extended : [allowed]
+  Extended -down[bold]-> Sending : posts or submits
+  Sending -down[bold]-> [*]
+}
+
+@enduml

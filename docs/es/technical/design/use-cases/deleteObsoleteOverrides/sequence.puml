@@ -1,0 +1,28 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
+
+actor "Moodle" as A
+participant "hook_callbacks / observer" as obs
+participant "override_manager" as om
+participant "calendar" as cal
+
+A -> obs : gancho o evento
+alt grupo borrado
+  obs -> om : delete_for_group() (A2 capturado)
+else actividad borrada
+  obs -> om : delete_for_cm()
+else contenido borrado
+  obs -> om : delete_orphans()
+  obs -> cal : delete_orphan_events()
+else usuario borrado
+  obs -> om : delete_for_user()
+  obs -> cal : delete_user_events()
+else A1 reinicio de curso
+  obs -> om : delete_all_overrides()
+  obs -> cal : update_events(true)
+end
+
+@enduml

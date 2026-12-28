@@ -1,0 +1,23 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Student" as A_Student
+
+rectangle "local_modoverrides" {
+  package "StudentDates" {
+    usecase "See my own dates" as UC_openOwnDates
+    usecase "Post or submit outside the activity dates" as UC_participateOutsideDates
+  }
+}
+
+A_Student --> UC_openOwnDates
+A_Student --> UC_participateOutsideDates
+
+legend
+  Not drawn: 17 use cases of other packages
+end legend
+
+@enduml

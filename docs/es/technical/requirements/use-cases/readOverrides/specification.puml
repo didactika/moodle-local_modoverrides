@@ -1,0 +1,25 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 40
+skinparam ranksep 45
+top to bottom direction
+
+state "readOverrides" as readOverrides {
+  state params <<choice>>
+  state activity <<choice>>
+  state permission <<choice>>
+  state "Excepciones devueltas" as Listed
+  [*] -down[bold]-> params : Integración: get_overrides
+  params -right[dashed]-> [*] : error: [usuario y grupo] A1
+  params -left[dashed]-> [*] : error: [cmid o idnumber] A2
+  params -down[bold]-> activity
+  activity -right[dashed]-> [*] : error: [no admitida] A3
+  activity -down[bold]-> permission : [admitida]
+  permission -right[dashed]-> [*] : error: [sin capacidad] A4
+  permission -down[bold]-> Listed : [permitido]
+  Listed -down[bold]-> [*]
+}
+
+@enduml

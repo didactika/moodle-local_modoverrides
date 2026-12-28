@@ -1,0 +1,25 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 40
+skinparam ranksep 45
+top to bottom direction
+
+state "updateOverrideBatch" as updateOverrideBatch {
+  state count <<choice>>
+  state "Leyendo las excepciones actuales" as Reading
+  state "Combinando y guardando" as Saving
+  state each <<choice>>
+  state "Ids devueltos" as Done
+  [*] -down[bold]-> count : Integración: update_overrides
+  count -right[dashed]-> [*] : error: [más de 100] A1
+  count -down[bold]-> Reading : [hasta 100]
+  Reading -down[bold]-> Saving
+  Saving -down[bold]-> each
+  each -right[dashed]-> [*] : error: [falla una] A2
+  each -down[bold]-> Done : [todas cambiadas]
+  Done -down[bold]-> [*]
+}
+
+@enduml

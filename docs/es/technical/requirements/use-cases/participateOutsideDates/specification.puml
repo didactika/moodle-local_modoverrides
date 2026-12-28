@@ -1,0 +1,28 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 40
+skinparam ranksep 45
+top to bottom direction
+
+state "participateOutsideDates" as participateOutsideDates {
+  state found <<choice>>
+  state "Actividad hallada por el adaptador" as Searched
+  state applies <<choice>>
+  state "Ampliado: actúa en la actividad" as Extended
+  state "Enviando" as Sending
+  [*] -down[bold]-> found : Estudiante: abre la actividad
+  found -right[dashed]-> Searched : [al publicar] A4
+  found -down[bold]-> applies
+  Searched -down-> applies
+  applies -right[dashed]-> [*] : [ahora no] A1
+  applies -right[dashed]-> [*] : [exento, sin matrícula] A2
+  applies -left[dashed]-> [*] : [otra fase] A3
+  applies -left[dashed]-> [*] : error: [falla] A5
+  applies -down[bold]-> Extended : [permitido]
+  Extended -down[bold]-> Sending : publica o envía
+  Sending -down[bold]-> [*]
+}
+
+@enduml

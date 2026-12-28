@@ -1,0 +1,8 @@
+@startsalt
+{+
+  <b>Confirmar</b>
+  ¿Está seguro de que quiere eliminar la excepción del usuario Ana Ruiz?
+  --
+  {[Cancelar] | [Continuar]}
+}
+@endsalt
