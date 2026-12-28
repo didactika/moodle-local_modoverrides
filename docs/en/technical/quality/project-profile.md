@@ -1,0 +1,30 @@
+---
+id: PRF
+status: draft
+origin: code
+sourceOfTruth: code
+---
+
+# Project profile
+
+| Item | Value |
+| --- | --- |
+| Project | `local_modoverrides` |
+| Documentation language | English and Spanish |
+| Direction | code -> documentation |
+| Release | 1.0.0-m503 (`version.php:32`) |
+
+## Project objective
+
+Give users and groups their own dates in activities, and manage the overrides of activities from another system.
+
+## Scope
+
+In scope: what the [vision](../requirements/vision.md) says, on Moodle 5.3. The documentation covers the code of this branch and its automated tests.
+
+## Assumptions
+
+| ID | Assumption | Needs confirmation from |
+| --- | --- | --- |
+| S-001 | The priorities of the catalogue, read from the code and the change log (Q-002). | The product owner |
+| S-002 | The exposure of the risks, estimated from the code. | The product owner |

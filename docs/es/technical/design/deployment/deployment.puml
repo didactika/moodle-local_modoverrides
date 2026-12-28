@@ -1,0 +1,21 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+top to bottom direction
+
+node "Navegador o aplicación" as browser {
+  component "hide_notice" as front
+}
+node "Otro sistema" as other
+node "Servidor web y cron con PHP" as server {
+  component "Moodle 5.3" as moodle
+  component "local_modoverrides" as plugin
+}
+database "Base de datos de Moodle" as db
+
+browser -down-> server : HTTPS
+other -down-> server : REST
+moodle -right-> plugin : carga
+plugin -down-> db : tablas, roles, eventos
+
+@enduml
