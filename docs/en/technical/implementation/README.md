@@ -9,7 +9,7 @@ sourceOfTruth: code
 
 The [code map](./code-map.md) says where each concept of the model is in the code. Each use case has a card with its code and its tests.
 
-«A test marked as passing ran with the last automatic checks of the branch. A flow without an automated test is listed as not run.¦Una prueba marcada como «pasa» se ejecutó en las últimas comprobaciones automáticas de la rama. Un flujo sin prueba automática figura como «sin ejecutar».»
+A test marked as passing ran with the last automatic checks of the branch. A flow without an automated test is listed as not run.
 
 ## Use cases
 

@@ -53,7 +53,7 @@ How it is done: [Troubleshooting](page:guides/troubleshooting).
 | --- | --- | --- |
 | 1 | Announces the deletion of a group, activity, course content or user. | Deletes the overrides that depend on it, with their dates. |
 | 2 |  | Updates roles and calendar where the activity remains. |
-| 3 |  | Logs the deletion of each override removed with a group or a user. |
+| 3 |  | Logs the deletion of each override removed with a group or a user. Those removed with an activity get no log of their own, as the deletion of the activity is already logged. |
 
 ## Alternative flows
 

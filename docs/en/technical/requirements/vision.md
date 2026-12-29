@@ -25,8 +25,6 @@ The quiz, the assignment and the lesson let a teacher give a user or a group oth
 - One set of web services manages the overrides of five activity types.
 - Removing the plugin removes its overrides, events and role.
 
-How success is measured is not known yet: Q-001.
-
 ## Out of scope
 
 - Giving less time than the activity does: an override only extends.
