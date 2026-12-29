@@ -26,5 +26,4 @@ Dentro: lo que dice la [visión](../requirements/vision.md), en Moodle 4.5 a 5.2
 
 | ID | Supuesto | Debe confirmarlo |
 | --- | --- | --- |
-| S-001 | Las prioridades del catálogo, leídas del código y el registro de cambios (Q-002). | El responsable del producto |
-| S-002 | La exposición de los riesgos, estimada a partir del código. | El responsable del producto |
+| S-002 | La exposición de los riesgos. | El responsable del producto |

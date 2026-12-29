@@ -53,7 +53,7 @@ Cómo se hace: [Solución de problemas](page:guides/troubleshooting).
 | --- | --- | --- |
 | 1 | Anuncia el borrado de un grupo, actividad, contenido de curso o usuario. | Borra las excepciones que dependen de ello, con sus fechas. |
 | 2 |  | Actualiza roles y calendario donde la actividad continúa. |
-| 3 |  | Registra el borrado de cada excepción quitada con un grupo o un usuario. |
+| 3 |  | Registra el borrado de cada excepción quitada con un grupo o un usuario. Las quitadas con una actividad no tienen registro propio, porque el borrado de la actividad ya queda registrado. |
 
 ## Flujos alternativos
 

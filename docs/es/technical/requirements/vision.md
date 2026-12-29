@@ -25,8 +25,6 @@ El cuestionario, la tarea y la lección permiten dar a un usuario o grupo otras 
 - Un único conjunto de servicios web gestiona las excepciones de cinco tipos de actividad.
 - Al quitar el plugin desaparecen sus excepciones, eventos y rol.
 
-Cómo se mide el éxito aún no se sabe: Q-001.
-
 ## Fuera del alcance
 
 - Dar menos tiempo que la actividad: una excepción solo amplía.
